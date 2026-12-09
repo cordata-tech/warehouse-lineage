@@ -1,0 +1,58 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "warehouse-lineage"
+description = "OpenLineage events from the history a warehouse keeps about its own queries"
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.12"
+authors = [{ name = "Cordata", email = "contact@cordata.tech" }]
+keywords = ["openlineage", "data-lineage", "databricks", "snowflake", "unity-catalog"]
+dynamic = ["version"]
+classifiers = [
+    "Development Status :: 2 - Pre-Alpha",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Database",
+]
+
+# One runtime dependency, and it is the standard's own client: building events by hand
+# would mean tracking the spec ourselves and getting a field wrong quietly.
+dependencies = ["openlineage-python>=1.40"]
+
+[project.optional-dependencies]
+# ruff and codespell pinned exactly: a new release changes what they flag, and that
+# should arrive as a change here rather than as a red main.
+dev = ["pytest>=8", "ruff==0.17.2", "codespell==2.4.3"]
+
+[project.scripts]
+warehouse-lineage = "warehouse_lineage.__main__:main"
+
+[project.urls]
+Homepage = "https://cordata.tech"
+Source = "https://github.com/cordata-tech/warehouse-lineage"
+
+[tool.hatch.version]
+path = "src/warehouse_lineage/__init__.py"
+
+# Hatchling's default sdist is "everything git does not ignore", which sweeps in the
+# colocated `.jj` directory and its whole operation log. Listed explicitly, so a
+# directory added later has to be considered instead of shipping by default.
+[tool.hatch.build.targets.sdist]
+only-include = ["src", "tests", "CHANGELOG.md", "CONTRIBUTING.md", "README.md", "SECURITY.md", "LICENSE"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.codespell]
+# Captured rows and events are not prose.
+skip = "./.venv,./.git,./.jj,./build,./dist,*.json,*.jsonl,*.ndjson"

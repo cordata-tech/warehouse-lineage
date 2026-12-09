@@ -1,0 +1,29 @@
+# Who gets asked to review what.
+#
+# One maintainer today, so most of this is routing rather than gatekeeping. The paths
+# listed separately are the ones where a change is easy to make and expensive to get
+# wrong.
+
+*                                       @lhadhazy
+
+# How a dataset is named and how rows become runs. A name that stops matching what
+# dbt-ol or openlineage-spark write, or a run id derived differently, makes a reader
+# count the same table or the same run twice.
+/src/warehouse_lineage/databricks.py    @lhadhazy
+
+# PRODUCER: how a reader tells these events from ones emitted while the job ran.
+/src/warehouse_lineage/__init__.py      @lhadhazy
+
+# Releases. Pushing a `v*` tag publishes to PyPI, where a version can never be reused;
+# `dependencies` is a supply-chain path into every install.
+/.github/workflows/                     @lhadhazy
+/pyproject.toml                         @lhadhazy
+/CHANGELOG.md                           @lhadhazy
+
+# The rules every contributor and agent works to.
+/AGENTS.md                              @lhadhazy
+/CONTRIBUTING.md                        @lhadhazy
+/SECURITY.md                            @lhadhazy
+/CODE_OF_CONDUCT.md                     @lhadhazy
+/.github/pull_request_template.md       @lhadhazy
+/.github/ISSUE_TEMPLATE/                @lhadhazy

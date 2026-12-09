@@ -1,0 +1,70 @@
+name: Bug report
+description: warehouse-lineage wrote an event the warehouse's history does not support, or left out one it does
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you. The most valuable report this project can get is a run that names a
+        table differently from your other OpenLineage events, or work the history holds
+        that never became an event.
+
+        **History rows can be revealing.** Table names, user names and statement text can
+        say a lot about the data behind them. Share the smallest set of rows that shows the
+        problem, and rename anything you would not publish. A security problem goes to a
+        private advisory instead; see SECURITY.md.
+
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind of problem
+      options:
+        - A table is named differently from what dbt-ol or openlineage-spark write for it
+        - The same work became two runs, or two runs became one
+        - Work in the history never became an event
+        - A statement another producer reported was converted again
+        - A crash, or an error message that did not say what to do
+        - Something else
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: warehouse-lineage version, and the warehouse
+      description: "`pip show warehouse-lineage | grep Version`, and the warehouse and its edition"
+      placeholder: warehouse-lineage 0.1.0, Databricks on AWS, Premium
+    validations:
+      required: true
+
+  - type: textarea
+    id: command
+    attributes:
+      label: The command you ran
+      render: shell
+      placeholder: warehouse-lineage databricks table_lineage.jsonl --host dbc-….cloud.databricks.com --out events.jsonl
+    validations:
+      required: true
+
+  - type: textarea
+    id: happened
+    attributes:
+      label: What happened, and what you expected instead
+    validations:
+      required: true
+
+  - type: textarea
+    id: rows
+    attributes:
+      label: The rows and the event that show it
+      description: Optional, and the fastest route to a fix. Redacted is fine.
+      render: json
+
+  - type: dropdown
+    id: agent
+    attributes:
+      label: Did a coding agent help find or write this up? (optional)
+      description: Welcome either way; it tells us how to read the report.
+      options:
+        - "No"
+        - "Yes"
