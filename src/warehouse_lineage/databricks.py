@@ -29,12 +29,19 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 from openlineage.client.event_v2 import InputDataset, Job, OutputDataset, Run, RunEvent, RunState
-from openlineage.client.facet_v2 import job_type_job
+from openlineage.client.facet_v2 import dataset_type_dataset, job_type_job
 
 from warehouse_lineage import PRODUCER
 
-#: What `source_type` and `target_type` say of a dataset this writes.
-TABLES = frozenset({"TABLE", "VIEW", "MATERIALIZED_VIEW", "STREAMING_TABLE"})
+#: What `source_type` and `target_type` say of a dataset this writes, and how the
+#: standard `datasetType` facet says it: a reader working out where erased rows can still
+#: be needs to know that a view stores none, and a materialised view does.
+TABLES: Mapping[str, tuple[str, str | None]] = {
+    "TABLE": ("TABLE", None),
+    "VIEW": ("VIEW", None),
+    "MATERIALIZED_VIEW": ("VIEW", "MATERIALIZED"),
+    "STREAMING_TABLE": ("TABLE", "STREAMING"),
+}
 
 #: Statement types that read and write nothing. A lineage row from one of these naming a
 #: target is a view being read through, not written.
@@ -180,6 +187,16 @@ def is_reported(key: tuple[str, ...], said: Statement | None, reported: Reported
     )
 
 
+def dataset_facets(kind: str) -> dict:
+    """The `datasetType` facet for a table or view the lineage row named as *kind*."""
+    dataset_type, sub_type = TABLES[kind]
+    return {
+        "datasetType": dataset_type_dataset.DatasetTypeDatasetFacet(
+            datasetType=dataset_type, subType=sub_type, producer=PRODUCER
+        )
+    }
+
+
 def convert(
     rows: Iterable[dict],
     host: str,
@@ -209,13 +226,16 @@ def convert(
             continue
         inputs: set[str] = set()
         outputs: set[str] = set()
+        types: dict[str, str] = {}
         for row in group:
             for side, found in (("source", inputs), ("target", outputs)):
                 name = row.get(f"{side}_table_full_name")
-                if name is None and row.get(f"{side}_type") is None:
+                kind = row.get(f"{side}_type")
+                if name is None and kind is None:
                     continue  # a read writes nothing, and that is not a gap
-                if row.get(f"{side}_type") in TABLES and name:
+                if kind in TABLES and name:
                     found.add(name)
+                    types[name] = kind
                 else:
                     out.rows_not_tables += 1
         if said and said.type in READS:
@@ -243,8 +263,14 @@ def convert(
                     name=(said and said.name) or job_name(key),
                     facets=facets,
                 ),
-                inputs=[InputDataset(namespace=namespace, name=n) for n in sorted(inputs)],
-                outputs=[OutputDataset(namespace=namespace, name=n) for n in sorted(outputs)],
+                inputs=[
+                    InputDataset(namespace=namespace, name=n, facets=dataset_facets(types[n]))
+                    for n in sorted(inputs)
+                ],
+                outputs=[
+                    OutputDataset(namespace=namespace, name=n, facets=dataset_facets(types[n]))
+                    for n in sorted(outputs)
+                ],
                 producer=PRODUCER,
             )
         )

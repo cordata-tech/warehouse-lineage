@@ -92,6 +92,22 @@ def test_a_read_through_a_view_writes_nothing():
     assert names(without.outputs) == ["bi.top_customers"]
 
 
+def test_a_view_says_it_is_a_view():
+    # A view stores no rows, so a reader working out where erased data still lives has
+    # to know which datasets are views; the lineage row says so, and so does the event.
+    def types(event):
+        return {
+            d.name.removeprefix("workspace."): d.facets["datasetType"].datasetType
+            for d in (*event.inputs, *event.outputs)
+        }
+
+    jobs = by_job(converted())
+    [created] = jobs["qedro#76 top_customers"]
+    assert types(created) == {"bi.revenue_by_customer": "TABLE", "bi.top_customers": "VIEW"}
+    [read] = jobs["qedro#76 dashboard_read"]
+    assert types(read) == {"bi.revenue_by_customer": "TABLE", "bi.top_customers": "VIEW"}
+
+
 def test_an_erasure_says_it_was_a_delete():
     [erasure] = by_job(converted())["qedro#76 erasure"]
     assert erasure.job.facets["jobType"].jobType == "DELETE"

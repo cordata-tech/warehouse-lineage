@@ -50,6 +50,9 @@ $ warehouse-lineage databricks table_lineage.jsonl --host dbc-00000000-0000.clou
   reports every model and test of an invocation it ran, and no seed, so a seed's load stays
   in. The invocation matters because `dbt-ol` does not always give the right statement id:
   for a model that sets Unity Catalog tags it gives the `ALTER … SET TAGS` that ran last.
+- **Every table and view says which it is**, in the standard `datasetType` facet, from
+  the lineage row's own `source_type` or `target_type`. A view stores no rows of its own,
+  which matters to a reader working out where erased data can still be read.
 - **A row whose source or target is not a table or a view**, such as a path or a volume,
   adds no dataset. The count of those rows is printed, so the output says how much of the
   history it left out.

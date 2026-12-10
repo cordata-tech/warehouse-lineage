@@ -11,3 +11,6 @@
   facet and a name from dbt's tags or a leading comment, and `--reported` also leaves out
   the models and tests of every dbt invocation `dbt-ol` reported.
 - An event time written by a SQL client, with a space for the `T`, is read as Spark's is.
+- Every table and view carries the standard `datasetType` facet (`TABLE` or `VIEW`, a
+  materialised view as `VIEW` with `subType` `MATERIALIZED`), so a reader can tell that a
+  view stores no rows of its own.
