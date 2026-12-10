@@ -24,7 +24,14 @@ $ warehouse-lineage databricks tests/fixtures/databricks-15.4-lineage/table_line
 2 runs written; 0 left out as already reported; 4 rows naming something other than a table or view left out
 ```
 
-`--reported dbt-events/*.json` adds the events `dbt-ol` wrote for the same workspace.
+With the query history and the events `dbt-ol` wrote for the same work, on the capture in
+`tests/fixtures/databricks-sql-warehouse`:
+
+```console
+$ warehouse-lineage databricks table_lineage.jsonl --host dbc-00000000-0000.cloud.databricks.com \
+    --query-history query_history.jsonl --reported dbt-ol-events.jsonl --out events.jsonl
+12 runs written; 11 left out as already reported; 0 rows naming something other than a table or view left out
+```
 
 - **One run per run of an entity.** The rows of one job run, notebook run or SQL
   statement become one run, with every table it read as an input and every table it wrote
@@ -32,9 +39,17 @@ $ warehouse-lineage databricks tests/fixtures/databricks-15.4-lineage/table_line
 - **Tables are named as `dbt-ol` names them on Databricks:** `catalog.schema.table` in
   namespace `databricks://<workspace host>`. A converted run and a `dbt-ol` run that touch
   the same table therefore name the same dataset.
-- **`--reported` leaves out what another producer already sent.** `dbt-ol` gives each
-  model's run the statement id it ran as `externalQuery.externalQueryId`, and a statement
-  whose id one of those events carries is not converted again.
+- **`--query-history` says what each statement was**, from an export of
+  `system.query.history`. A `SELECT` writes nothing, although the lineage table records a
+  read through a view as a row from the view's table to the view. Each run's job carries
+  the statement's type (`DELETE`, `MERGE` …) in the standard `jobType` facet, and is named
+  from dbt's tags (`dbt.seed.customers`) or from a comment the statement starts with
+  (`-- nightly revenue refresh`).
+- **`--reported` leaves out what another producer already sent**, by the statement id in
+  `externalQuery.externalQueryId` and, with the query history, by dbt invocation: `dbt-ol`
+  reports every model and test of an invocation it ran, and no seed, so a seed's load stays
+  in. The invocation matters because `dbt-ol` does not always give the right statement id:
+  for a model that sets Unity Catalog tags it gives the `ALTER … SET TAGS` that ran last.
 - **A row whose source or target is not a table or a view**, such as a path or a volume,
   adds no dataset. The count of those rows is printed, so the output says how much of the
   history it left out.

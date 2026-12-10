@@ -86,8 +86,9 @@ Do you want that?"*
 
 - `src/warehouse_lineage/databricks.py`: rows to runs, and the ids other events report.
 - `src/warehouse_lineage/__main__.py`: the `warehouse-lineage` command.
-- `tests/`: `test_databricks.py` for the conversion, `test_reach.py` for what SECURITY.md
-  says the package can reach.
+- `tests/`: `test_databricks.py` for the conversion, `test_sql_warehouse.py` for a SQL
+  warehouse's history beside `dbt-ol`'s events, `test_reach.py` for what SECURITY.md says
+  the package can reach.
 - `tests/fixtures/`: real exports, each with a README.
 
 Python 3.12 is the floor; do not add workarounds for older versions.

@@ -32,7 +32,12 @@ def main(argv: list[str] | None = None) -> int:
         type=Path,
         nargs="*",
         default=[],
-        help="OpenLineage events already sent; a statement they report is left out",
+        help="OpenLineage events already sent; work they report is left out",
+    )
+    db.add_argument(
+        "--query-history",
+        type=Path,
+        help="rows of system.query.history, exported as JSON lines: what each statement was",
     )
     db.add_argument("--out", type=Path, help="write the events here instead of stdout")
     args = parser.parse_args(argv)
@@ -40,7 +45,8 @@ def main(argv: list[str] | None = None) -> int:
     converted = databricks.convert(
         databricks.read_rows(args.table_lineage),
         host=args.host,
-        reported=databricks.reported_ids(args.reported),
+        reported=databricks.read_reported(args.reported),
+        history=databricks.read_history(args.query_history) if args.query_history else None,
     )
     lines = "".join(Serde.to_json(event) + "\n" for event in converted.events)
     if args.out:

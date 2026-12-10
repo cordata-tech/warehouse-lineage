@@ -6,3 +6,8 @@
   `system.access.table_lineage`: one run per run of a job, notebook or statement, tables
   named as `dbt-ol` names them, and statements another producer already reported left
   out with `--reported`.
+- `--query-history` reads an export of `system.query.history`: a `SELECT` through a view no
+  longer reads as a write to it, each job carries its statement's type in the `jobType`
+  facet and a name from dbt's tags or a leading comment, and `--reported` also leaves out
+  the models and tests of every dbt invocation `dbt-ol` reported.
+- An event time written by a SQL client, with a space for the `T`, is read as Spark's is.
