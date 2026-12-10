@@ -8,7 +8,12 @@ them: Marquez, or [qedro](https://github.com/cordata-tech/qedro), which builds a
 Art. 30 record from lineage and is why this tool exists
 ([qedro#76](https://github.com/cordata-tech/qedro/issues/76)).
 
-It is pre-alpha and unreleased. Databricks is the first warehouse; Snowflake is next.
+It is pre-alpha, at its first release. Databricks is the first warehouse; Snowflake is
+next.
+
+```console
+$ pipx install warehouse-lineage
+```
 
 ## Databricks
 
