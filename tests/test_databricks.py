@@ -104,3 +104,12 @@ def test_the_command_writes_one_event_per_line(tmp_path, capsys):
     events = [json.loads(line) for line in out.read_text().splitlines()]
     assert len(events) == len(captured().events)
     assert "rows naming something other than a table" in capsys.readouterr().err
+
+
+def test_a_time_written_by_a_sql_client_reads_as_one_written_by_spark():
+    # The probe for qedro#76 exported its rows through the SQL connector, whose times
+    # have a space where ISO 8601 has a T; the client refused them as event times.
+    spark = statement_row("q1", "w.a.b", "w.a.c", at="2026-12-09T18:10:47.084Z")
+    client = statement_row("q2", "w.a.b", "w.a.d", at="2026-12-09 18:10:47.084000+00:00")
+    times = {e.job.name: e.eventTime for e in convert([spark, client], host=HOST).events}
+    assert times["databricks.statement.q1"] == times["databricks.statement.q2"]

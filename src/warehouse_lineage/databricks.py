@@ -18,6 +18,7 @@ import uuid
 from collections import defaultdict
 from collections.abc import Iterable, Iterator
 from dataclasses import dataclass, field
+from datetime import UTC, datetime
 from pathlib import Path
 
 from openlineage.client.event_v2 import InputDataset, Job, OutputDataset, Run, RunEvent, RunState
@@ -42,6 +43,17 @@ class Converted:
     rows_not_tables: int = 0
     #: Runs left out because another producer's events already report them.
     runs_reported: int = 0
+
+
+def event_time(row: dict) -> datetime:
+    """When the row was recorded, from either form an export writes it in.
+
+    Spark's JSON writer gives `2026-11-28T16:42:57.165Z`; a SQL client's rows, written
+    with `str()`, give `2026-12-09 18:10:47.084000+00:00`, which the OpenLineage client
+    refuses as an event time. Both read the same here.
+    """
+    at = datetime.fromisoformat(row["event_time"])
+    return at if at.tzinfo else at.replace(tzinfo=UTC)
 
 
 def run_key(row: dict) -> tuple[str, ...]:
@@ -93,7 +105,7 @@ def convert(rows: Iterable[dict], host: str, reported: frozenset[str] = frozense
         out.events.append(
             RunEvent(
                 eventType=RunState.COMPLETE,
-                eventTime=max(row["event_time"] for row in group),
+                eventTime=max(event_time(row) for row in group).isoformat(),
                 run=Run(runId=str(uuid.uuid5(uuid.NAMESPACE_URL, f"{namespace}/{'/'.join(key)}"))),
                 job=Job(namespace=namespace, name=job_name(key)),
                 inputs=[InputDataset(namespace=namespace, name=n) for n in sorted(inputs)],
