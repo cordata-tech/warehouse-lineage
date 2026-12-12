@@ -2,14 +2,22 @@
 
 ## Unreleased
 
+## 0.2.0 — 2026-12-12
+
+Snowflake.
+
 - `warehouse-lineage snowflake` writes OpenLineage events from an export of
   `ACCOUNT_USAGE.ACCESS_HISTORY` joined to `QUERY_HISTORY`: one run per statement, tables
   named as Snowflake stores them in the namespace `dbt-ol` gives, each with its
   `datasetType` and its statement's type in `jobType`, and with `--reported` the models
   and tests `dbt-ol` already sent left out, by query id and by invocation (qedro#76).
-- A `DELETE` or `MERGE` on Snowflake no longer reads as deriving its table from itself:
-  `ACCESS_HISTORY` lists the table it writes among what it read, and that read is left
-  out.
+  `ACCESS_HISTORY` lists the table a `DELETE` or `MERGE` writes among what it read; that
+  read is left out, so a table is not its own input.
+- A job is named from dbt's node, else the session's `QUERY_TAG`, else a leading comment;
+  Snowflake recorded statements sent through its Python connector without their leading
+  comments, so the README says to name work with `QUERY_TAG`.
+- The README says what the warehouses and the existing tools already do with lineage,
+  and how this tool differs.
 
 ## 0.1.0 — 2026-12-10
 

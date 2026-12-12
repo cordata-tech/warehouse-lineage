@@ -8,8 +8,7 @@ them: Marquez, or [qedro](https://github.com/cordata-tech/qedro), which builds a
 Art. 30 record from lineage and is why this tool exists
 ([qedro#76](https://github.com/cordata-tech/qedro/issues/76)).
 
-It is pre-alpha. Its first release, 0.1.0, reads Databricks' history; Snowflake's, below,
-is not released yet.
+It is pre-alpha, and reads Databricks' history and, since 0.2.0, Snowflake's.
 
 ```console
 $ pipx install warehouse-lineage
