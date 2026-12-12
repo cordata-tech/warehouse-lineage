@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- `warehouse-lineage snowflake` writes OpenLineage events from an export of
+  `ACCOUNT_USAGE.ACCESS_HISTORY` joined to `QUERY_HISTORY`: one run per statement, tables
+  named as Snowflake stores them in the namespace `dbt-ol` gives, each with its
+  `datasetType` and its statement's type in `jobType`, and with `--reported` the models
+  and tests `dbt-ol` already sent left out, by query id and by invocation (qedro#76).
+
 ## 0.1.0 — 2026-12-10
 
 The first release.

@@ -1,4 +1,4 @@
-"""`warehouse-lineage databricks`: OpenLineage events from an export of the lineage table."""
+"""`warehouse-lineage databricks` and `snowflake`: OpenLineage events from a warehouse's history."""
 
 from __future__ import annotations
 
@@ -8,7 +8,7 @@ from pathlib import Path
 
 from openlineage.client.serde import Serde
 
-from warehouse_lineage import __version__, databricks
+from warehouse_lineage import __version__, databricks, snowflake
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -40,23 +40,54 @@ def main(argv: list[str] | None = None) -> int:
         help="rows of system.query.history, exported as JSON lines: what each statement was",
     )
     db.add_argument("--out", type=Path, help="write the events here instead of stdout")
+    sf = sources.add_parser(
+        "snowflake",
+        help="rows of SNOWFLAKE.ACCOUNT_USAGE.ACCESS_HISTORY joined to QUERY_HISTORY, as JSON",
+    )
+    sf.add_argument(
+        "access_history", type=Path, help="the export, a JSON array or one row per line"
+    )
+    sf.add_argument(
+        "--account",
+        required=True,
+        help="the account as ORG-ACCOUNT, as dbt-ol names it in a dataset's namespace",
+    )
+    sf.add_argument(
+        "--reported",
+        type=Path,
+        nargs="*",
+        default=[],
+        help="OpenLineage events already sent; work they report is left out",
+    )
+    sf.add_argument("--out", type=Path, help="write the events here instead of stdout")
     args = parser.parse_args(argv)
 
-    converted = databricks.convert(
-        databricks.read_rows(args.table_lineage),
-        host=args.host,
-        reported=databricks.read_reported(args.reported),
-        history=databricks.read_history(args.query_history) if args.query_history else None,
-    )
-    lines = "".join(Serde.to_json(event) + "\n" for event in converted.events)
+    if args.source == "snowflake":
+        result = snowflake.convert(
+            snowflake.read_rows(args.access_history),
+            account=args.account,
+            reported=snowflake.read_reported(args.reported),
+        )
+        events, reported = result.events, result.runs_reported
+        left_out = f"{result.objects_not_tables} objects other than a table or view left out"
+    else:
+        converted = databricks.convert(
+            databricks.read_rows(args.table_lineage),
+            host=args.host,
+            reported=databricks.read_reported(args.reported),
+            history=databricks.read_history(args.query_history) if args.query_history else None,
+        )
+        events, reported = converted.events, converted.runs_reported
+        left_out = (
+            f"{converted.rows_not_tables} rows naming something other than a table or view left out"
+        )
+    lines = "".join(Serde.to_json(event) + "\n" for event in events)
     if args.out:
         args.out.write_text(lines)
     else:
         sys.stdout.write(lines)
     print(
-        f"{len(converted.events)} runs written; {converted.runs_reported} left out as already "
-        f"reported; {converted.rows_not_tables} rows naming something other than a table "
-        f"or view left out",
+        f"{len(events)} runs written; {reported} left out as already reported; {left_out}",
         file=sys.stderr,
     )
     return 0

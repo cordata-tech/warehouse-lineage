@@ -5,7 +5,8 @@ short form of [CONTRIBUTING.md](CONTRIBUTING.md), which gives the reasons; where
 ever disagree, CONTRIBUTING.md is right and this file is the bug.
 
 warehouse-lineage writes OpenLineage events from the history a warehouse keeps about its
-own queries (Databricks' `system.access.table_lineage` today), for work that emits no
+own queries (Databricks' `system.access.table_lineage` and Snowflake's
+`ACCOUNT_USAGE.ACCESS_HISTORY`), for work that emits no
 OpenLineage itself. It reads an export of that history and writes events; it is the
 converter decided on in [qedro#76](https://github.com/cordata-tech/qedro/issues/76).
 
@@ -44,9 +45,9 @@ what the change would do to the events — for example: *"This changes how a run
 derived, so a reader that already holds yesterday's events would count every run twice.
 Do you want that?"*
 
-- How a dataset is named (`namespace`, `name`) in `src/warehouse_lineage/databricks.py`:
-  the names have to match what `dbt-ol` and openlineage-spark write for the same table,
-  or a reader sees two datasets.
+- How a dataset is named (`namespace`, `name`) in `src/warehouse_lineage/databricks.py`
+  and `snowflake.py`: the names have to match what `dbt-ol` and openlineage-spark write
+  for the same table, or a reader sees two datasets.
 - How rows are grouped into runs and how a run id is derived: both decide whether the
   same work is counted once.
 - `PRODUCER` in `src/warehouse_lineage/__init__.py`: how a reader tells these events from
@@ -84,11 +85,12 @@ Do you want that?"*
 
 ## Where things are
 
-- `src/warehouse_lineage/databricks.py`: rows to runs, and the ids other events report.
+- `src/warehouse_lineage/databricks.py` and `snowflake.py`: rows to runs, and what other
+  events report.
 - `src/warehouse_lineage/__main__.py`: the `warehouse-lineage` command.
 - `tests/`: `test_databricks.py` for the conversion, `test_sql_warehouse.py` for a SQL
-  warehouse's history beside `dbt-ol`'s events, `test_reach.py` for what SECURITY.md says
-  the package can reach.
+  warehouse's history beside `dbt-ol`'s events, `test_snowflake.py` for Snowflake's,
+  `test_reach.py` for what SECURITY.md says the package can reach.
 - `tests/fixtures/`: real exports, each with a README.
 
 Python 3.12 is the floor; do not add workarounds for older versions.

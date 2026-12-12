@@ -8,8 +8,8 @@ them: Marquez, or [qedro](https://github.com/cordata-tech/qedro), which builds a
 Art. 30 record from lineage and is why this tool exists
 ([qedro#76](https://github.com/cordata-tech/qedro/issues/76)).
 
-It is pre-alpha, at its first release. Databricks is the first warehouse; Snowflake is
-next.
+It is pre-alpha. Its first release, 0.1.0, reads Databricks' history; Snowflake's, below,
+is not released yet.
 
 ```console
 $ pipx install warehouse-lineage
@@ -65,6 +65,48 @@ $ warehouse-lineage databricks table_lineage.jsonl --host dbc-00000000-0000.clou
   from the history afterwards from lineage emitted while the job ran.
 - **Converting the same rows twice writes the same events.** Run ids are derived from
   the workspace and the run, so a reader that removes duplicate events sees one run.
+
+## Snowflake
+
+The input is an export of `SNOWFLAKE.ACCOUNT_USAGE.ACCESS_HISTORY` joined to
+`QUERY_HISTORY` for `QUERY_TYPE`, `QUERY_TEXT`, `QUERY_TAG` and `EXECUTION_STATUS` (and
+`END_TIME`, where it is there), as a JSON array or one row per line. Reading it needs a
+role granted `IMPORTED PRIVILEGES` on the `SNOWFLAKE` database; the tool itself writes
+nothing to the account. `ACCESS_HISTORY` is an Enterprise edition feature and fills in up
+to three hours late.
+
+On the run captured for qedro#78, with the events `dbt-ol` wrote for it, in
+`tests/fixtures/snowflake-dbt-1.12`:
+
+```console
+$ warehouse-lineage snowflake access_history.json --account ACMEORG-AC00000 \
+    --reported dbt-ol-events.jsonl --out events.jsonl
+3 runs written; 11 left out as already reported; 0 objects other than a table or view left out
+```
+
+- **One run per statement.** `ACCESS_HISTORY` has one row per statement. Its inputs are
+  the tables and views it read, the view a query named as well as the tables beneath it,
+  and its outputs the ones it wrote, including a table or view it created or replaced.
+  An `ALTER` or a `DROP` writes no rows and adds no output.
+- **Tables are named as Snowflake names them:** `DATABASE.SCHEMA.TABLE`, an unquoted
+  identifier upper-cased, in namespace `snowflake://<ORG-ACCOUNT>` as `dbt-ol` gives it.
+  `dbt-ol` spells the name as the dbt project does (`ACME_PROBE.acme.crm_customers`), so
+  a reader joining the two has to resolve names as Snowflake does; qedro does.
+- **Each run's job carries the statement's type** (`INSERT`, `MERGE`, `DELETE` …) in the
+  standard `jobType` facet, and is named from the dbt node in the comment dbt ends every
+  statement with (`dbt.seed.customers`), else from the session's `QUERY_TAG`, else from
+  a comment the statement starts with.
+- **`--reported` leaves out what `dbt-ol` already sent:** by the query id in
+  `externalQuery.externalQueryId`, which it gives every model on Snowflake, and for a dbt
+  test, which has none, by its starting inside a `dbt-ol` invocation of the same project.
+  `dbt-ol` reports no seed, so a seed's load stays in.
+- **Every table and view says which it is**, in the standard `datasetType` facet, from
+  the object's `objectDomain`: a materialised view as `VIEW` with `subType`
+  `MATERIALIZED`, an external, dynamic or Iceberg table as `TABLE` with that `subType`.
+- **An object that is not a table or a view**, such as a stage, adds no dataset, and the
+  count is printed.
+- Who ran a statement stays out of the events, and converting the same rows twice
+  writes the same events, as for Databricks.
 
 The history says what ran, and not why: a purpose or a legal basis still comes from
 whoever declares it.
