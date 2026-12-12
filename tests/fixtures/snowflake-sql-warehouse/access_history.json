@@ -1,0 +1,3586 @@
+[
+  {
+    "QUERY_ID": "01c904cd-0000-c781-0001-603a0008807a",
+    "QUERY_START_TIME": "2026-12-12 10:21:34.153000+00:00",
+    "USER_NAME": "PROBE_USER",
+    "DIRECT_OBJECTS_ACCESSED": [],
+    "BASE_OBJECTS_ACCESSED": [],
+    "OBJECTS_MODIFIED": [],
+    "OBJECT_MODIFIED_BY_DDL": {
+      "objectDomain": "Schema",
+      "objectId": 182,
+      "objectName": "ACME_PROBE.RAW",
+      "operationType": "CREATE",
+      "properties": {}
+    },
+    "POLICIES_REFERENCED": [],
+    "PARENT_QUERY_ID": null,
+    "ROOT_QUERY_ID": null,
+    "EVENT_SOURCE": "snowflake_sql",
+    "ADDITIONAL_PROPERTIES": null,
+    "AGENTS_INFO": "[]",
+    "QUERY_TYPE": "CREATE",
+    "QUERY_TEXT": "create schema if not exists ACME_PROBE.raw\n/* {\"app\": \"dbt\", \"dbt_version\": \"1.12.7\", \"profile_name\": \"acme\", \"target_name\": \"account\", \"connection_name\": \"create_ACME_PROBE_raw\"} */",
+    "QUERY_TAG": "",
+    "EXECUTION_STATUS": "SUCCESS",
+    "END_TIME": "2026-12-12 10:21:34.209000+00:00"
+  },
+  {
+    "QUERY_ID": "01c904cd-0000-c781-0001-603a00088082",
+    "QUERY_START_TIME": "2026-12-12 10:21:34.931000+00:00",
+    "USER_NAME": "PROBE_USER",
+    "DIRECT_OBJECTS_ACCESSED": [],
+    "BASE_OBJECTS_ACCESSED": [],
+    "OBJECTS_MODIFIED": [],
+    "OBJECT_MODIFIED_BY_DDL": {
+      "objectDomain": "Schema",
+      "objectId": 183,
+      "objectName": "ACME_PROBE.GOVERNANCE",
+      "operationType": "CREATE",
+      "properties": {}
+    },
+    "POLICIES_REFERENCED": [],
+    "PARENT_QUERY_ID": null,
+    "ROOT_QUERY_ID": null,
+    "EVENT_SOURCE": "snowflake_sql",
+    "ADDITIONAL_PROPERTIES": null,
+    "AGENTS_INFO": "[]",
+    "QUERY_TYPE": "CREATE",
+    "QUERY_TEXT": "create schema if not exists ACME_PROBE.governance\n/* {\"app\": \"dbt\", \"dbt_version\": \"1.12.7\", \"profile_name\": \"acme\", \"target_name\": \"account\", \"connection_name\": \"master\"} */",
+    "QUERY_TAG": "",
+    "EXECUTION_STATUS": "SUCCESS",
+    "END_TIME": "2026-12-12 10:21:34.992000+00:00"
+  },
+  {
+    "QUERY_ID": "01c904cd-0000-c736-0001-603a000860f2",
+    "QUERY_START_TIME": "2026-12-12 10:21:35.054000+00:00",
+    "USER_NAME": "PROBE_USER",
+    "DIRECT_OBJECTS_ACCESSED": [],
+    "BASE_OBJECTS_ACCESSED": [],
+    "OBJECTS_MODIFIED": [],
+    "OBJECT_MODIFIED_BY_DDL": {
+      "objectDomain": "Tag",
+      "objectId": 19,
+      "objectName": "ACME_PROBE.GOVERNANCE.DATA_CATEGORY",
+      "operationType": "CREATE",
+      "properties": {}
+    },
+    "POLICIES_REFERENCED": [],
+    "PARENT_QUERY_ID": null,
+    "ROOT_QUERY_ID": null,
+    "EVENT_SOURCE": "snowflake_sql",
+    "ADDITIONAL_PROPERTIES": null,
+    "AGENTS_INFO": "[]",
+    "QUERY_TYPE": "CREATE_TAG",
+    "QUERY_TEXT": "create tag if not exists ACME_PROBE.governance.data_category\n/* {\"app\": \"dbt\", \"dbt_version\": \"1.12.7\", \"profile_name\": \"acme\", \"target_name\": \"account\", \"connection_name\": \"master\"} */",
+    "QUERY_TAG": "",
+    "EXECUTION_STATUS": "SUCCESS",
+    "END_TIME": "2026-12-12 10:21:35.128000+00:00"
+  },
+  {
+    "QUERY_ID": "01c904cd-0000-c75b-0001-603a00087086",
+    "QUERY_START_TIME": "2026-12-12 10:21:35.194000+00:00",
+    "USER_NAME": "PROBE_USER",
+    "DIRECT_OBJECTS_ACCESSED": [],
+    "BASE_OBJECTS_ACCESSED": [],
+    "OBJECTS_MODIFIED": [],
+    "OBJECT_MODIFIED_BY_DDL": {
+      "objectDomain": "Tag",
+      "objectId": 20,
+      "objectName": "ACME_PROBE.GOVERNANCE.SUBJECT_TYPE",
+      "operationType": "CREATE",
+      "properties": {}
+    },
+    "POLICIES_REFERENCED": [],
+    "PARENT_QUERY_ID": null,
+    "ROOT_QUERY_ID": null,
+    "EVENT_SOURCE": "snowflake_sql",
+    "ADDITIONAL_PROPERTIES": null,
+    "AGENTS_INFO": "[]",
+    "QUERY_TYPE": "CREATE_TAG",
+    "QUERY_TEXT": "create tag if not exists ACME_PROBE.governance.subject_type\n/* {\"app\": \"dbt\", \"dbt_version\": \"1.12.7\", \"profile_name\": \"acme\", \"target_name\": \"account\", \"connection_name\": \"master\"} */",
+    "QUERY_TAG": "",
+    "EXECUTION_STATUS": "SUCCESS",
+    "END_TIME": "2026-12-12 10:21:35.263000+00:00"
+  },
+  {
+    "QUERY_ID": "01c904cd-0000-c75b-0001-603a0008708a",
+    "QUERY_START_TIME": "2026-12-12 10:21:35.355000+00:00",
+    "USER_NAME": "PROBE_USER",
+    "DIRECT_OBJECTS_ACCESSED": [],
+    "BASE_OBJECTS_ACCESSED": [],
+    "OBJECTS_MODIFIED": [],
+    "OBJECT_MODIFIED_BY_DDL": {
+      "objectDomain": "Table",
+      "objectId": 13314,
+      "objectName": "ACME_PROBE.RAW.CONSENT_EVENTS",
+      "operationType": "CREATE",
+      "properties": {
+        "columns": [
+          {
+            "objectId": 18435,
+            "objectName": "CHANNEL",
+            "subOperationType": "ADD",
+            "type": "TEXT"
+          },
+          {
+            "objectId": 18434,
+            "objectName": "CUSTOMER_ID",
+            "subOperationType": "ADD",
+            "type": "TEXT"
+          },
+          {
+            "objectId": 18433,
+            "objectName": "EVENT_ID",
+            "subOperationType": "ADD",
+            "type": "TEXT"
+          },
+          {
+            "objectId": 18436,
+            "objectName": "GRANTED",
+            "subOperationType": "ADD",
+            "type": "BOOLEAN"
+          },
+          {
+            "objectId": 18437,
+            "objectName": "RECORDED_ON",
+            "subOperationType": "ADD",
+            "type": "DATE"
+          }
+        ],
+        "creationMode": "CREATE"
+      }
+    },
+    "POLICIES_REFERENCED": [],
+    "PARENT_QUERY_ID": null,
+    "ROOT_QUERY_ID": null,
+    "EVENT_SOURCE": "snowflake_sql",
+    "ADDITIONAL_PROPERTIES": null,
+    "AGENTS_INFO": "[]",
+    "QUERY_TYPE": "CREATE_TABLE",
+    "QUERY_TEXT": "create transient table ACME_PROBE.raw.consent_events (event_id text,customer_id text,channel text,granted boolean,recorded_on date)\n/* {\"app\": \"dbt\", \"dbt_version\": \"1.12.7\", \"profile_name\": \"acme\", \"target_name\": \"account\", \"node_id\": \"seed.acme.consent_events\"} */",
+    "QUERY_TAG": "",
+    "EXECUTION_STATUS": "SUCCESS",
+    "END_TIME": "2026-12-12 10:21:35.563000+00:00"
+  },
+  {
+    "QUERY_ID": "01c904cd-0000-c75b-0001-603a0008708e",
+    "QUERY_START_TIME": "2026-12-12 10:21:35.749000+00:00",
+    "USER_NAME": "PROBE_USER",
+    "DIRECT_OBJECTS_ACCESSED": [],
+    "BASE_OBJECTS_ACCESSED": [],
+    "OBJECTS_MODIFIED": [
+      {
+        "columns": [
+          {
+            "baseSources": [],
+            "columnId": 18436,
+            "columnName": "GRANTED",
+            "directSources": []
+          },
+          {
+            "baseSources": [],
+            "columnId": 18435,
+            "columnName": "CHANNEL",
+            "directSources": []
+          },
+          {
+            "baseSources": [],
+            "columnId": 18433,
+            "columnName": "EVENT_ID",
+            "directSources": []
+          },
+          {
+            "baseSources": [],
+            "columnId": 18434,
+            "columnName": "CUSTOMER_ID",
+            "directSources": []
+          },
+          {
+            "baseSources": [],
+            "columnId": 18437,
+            "columnName": "RECORDED_ON",
+            "directSources": []
+          }
+        ],
+        "objectDomain": "Table",
+        "objectId": 13314,
+        "objectName": "ACME_PROBE.RAW.CONSENT_EVENTS"
+      }
+    ],
+    "OBJECT_MODIFIED_BY_DDL": null,
+    "POLICIES_REFERENCED": [],
+    "PARENT_QUERY_ID": null,
+    "ROOT_QUERY_ID": null,
+    "EVENT_SOURCE": "snowflake_sql",
+    "ADDITIONAL_PROPERTIES": null,
+    "AGENTS_INFO": "[]",
+    "QUERY_TYPE": "INSERT",
+    "QUERY_TEXT": "insert overwrite into ACME_PROBE.raw.consent_events (event_id, customer_id, channel, granted, recorded_on) values\n            ('E00100','C0015','post',TRUE,'2026-11-02'),('E00101','C0040','post',FALSE,'2026-11-02'),('E00102','C0011','email',TRUE,'2026-11-02'),('E00103','C0004','phone',FALSE,'2026-11-02'),('E00104','C0029','post',FALSE,'2026-11-02'),('E00105','C0037','phone',FALSE,'2026-11-02'),('E00106','C0011','phone',TRUE,'2026-11-02'),('E00107','C0021','email',TRUE,'2026-11-02')\n/* {\"app\": \"dbt\", \"dbt_version\": \"1.12.7\", \"profile_name\": \"acme\", \"target_name\": \"account\", \"node_id\": \"seed.acme.consent_events\"} */",
+    "QUERY_TAG": "",
+    "EXECUTION_STATUS": "SUCCESS",
+    "END_TIME": "2026-12-12 10:21:36.381000+00:00"
+  },
+  {
+    "QUERY_ID": "01c904cd-0000-c781-0001-603a00088086",
+    "QUERY_START_TIME": "2026-12-12 10:21:36.714000+00:00",
+    "USER_NAME": "PROBE_USER",
+    "DIRECT_OBJECTS_ACCESSED": [],
+    "BASE_OBJECTS_ACCESSED": [],
+    "OBJECTS_MODIFIED": [],
+    "OBJECT_MODIFIED_BY_DDL": {
+      "objectDomain": "Table",
+      "objectId": 14338,
+      "objectName": "ACME_PROBE.RAW.CUSTOMERS",
+      "operationType": "CREATE",
+      "properties": {
+        "columns": [
+          {
+            "objectId": 19461,
+            "objectName": "CITY",
+            "subOperationType": "ADD",
+            "type": "TEXT"
+          },
+          {
+            "objectId": 19457,
+            "objectName": "CUSTOMER_ID",
+            "subOperationType": "ADD",
+            "type": "TEXT"
+          },
+          {
+            "objectId": 19459,
+            "objectName": "EMAIL",
+            "subOperationType": "ADD",
+            "type": "TEXT"
+          },
+          {
+            "objectId": 19462,
+            "objectName": "JOINED_ON",
+            "subOperationType": "ADD",
+            "type": "DATE"
+          },
+          {
+            "objectId": 19458,
+            "objectName": "NAME",
+            "subOperationType": "ADD",
+            "type": "TEXT"
+          },
+          {
+            "objectId": 19460,
+            "objectName": "POSTCODE",
+            "subOperationType": "ADD",
+            "type": "INTEGER"
+          }
+        ],
+        "creationMode": "CREATE"
+      }
+    },
+    "POLICIES_REFERENCED": [],
+    "PARENT_QUERY_ID": null,
+    "ROOT_QUERY_ID": null,
+    "EVENT_SOURCE": "snowflake_sql",
+    "ADDITIONAL_PROPERTIES": null,
+    "AGENTS_INFO": "[]",
+    "QUERY_TYPE": "CREATE_TABLE",
+    "QUERY_TEXT": "create transient table ACME_PROBE.raw.customers (customer_id text,name text,email text,postcode integer,city text,joined_on date)\n/* {\"app\": \"dbt\", \"dbt_version\": \"1.12.7\", \"profile_name\": \"acme\", \"target_name\": \"account\", \"node_id\": \"seed.acme.customers\"} */",
+    "QUERY_TAG": "",
+    "EXECUTION_STATUS": "SUCCESS",
+    "END_TIME": "2026-12-12 10:21:36.872000+00:00"
+  },
+  {
+    "QUERY_ID": "01c904cd-0000-c75b-0001-603a00087096",
+    "QUERY_START_TIME": "2026-12-12 10:21:37.056000+00:00",
+    "USER_NAME": "PROBE_USER",
+    "DIRECT_OBJECTS_ACCESSED": [],
+    "BASE_OBJECTS_ACCESSED": [],
+    "OBJECTS_MODIFIED": [
+      {
+        "columns": [
+          {
+            "baseSources": [],
+            "columnId": 19461,
+            "columnName": "CITY",
+            "directSources": []
+          },
+          {
+            "baseSources": [],
+            "columnId": 19457,
+            "columnName": "CUSTOMER_ID",
+            "directSources": []
+          },
+          {
+            "baseSources": [],
+            "columnId": 19459,
+            "columnName": "EMAIL",
+            "directSources": []
+          },
+          {
+            "baseSources": [],
+            "columnId": 19462,
+            "columnName": "JOINED_ON",
+            "directSources": []
+          },
+          {
+            "baseSources": [],
+            "columnId": 19458,
+            "columnName": "NAME",
+            "directSources": []
+          },
+          {
+            "baseSources": [],
+            "columnId": 19460,
+            "columnName": "POSTCODE",
+            "directSources": []
+          }
+        ],
+        "objectDomain": "Table",
+        "objectId": 14338,
+        "objectName": "ACME_PROBE.RAW.CUSTOMERS"
+      }
+    ],
+    "OBJECT_MODIFIED_BY_DDL": null,
+    "POLICIES_REFERENCED": [],
+    "PARENT_QUERY_ID": null,
+    "ROOT_QUERY_ID": null,
+    "EVENT_SOURCE": "snowflake_sql",
+    "ADDITIONAL_PROPERTIES": null,
+    "AGENTS_INFO": "[]",
+    "QUERY_TYPE": "INSERT",
+    "QUERY_TEXT": "insert overwrite into ACME_PROBE.raw.customers (customer_id, name, email, postcode, city, joined_on) values\n            ('C0001','Kundin 0001','kunde0001@acme-kunden.example',0,'Musterstadt','2026-11-02'),('C0002','Kunde 0002','kunde0002@acme-kunden.example',0,'Musterstadt','2026-11-02'),('C0003','Kundin 0003','kunde0003@acme-kunden.example',0,'Musterstadt','2026-11-02'),('C0004','Kunde 0004','kunde0004@acme-kunden.example',0,'Musterstadt','2026-11-02'),('C0005','Kundin 0005','kunde0005@acme-kunden.example',0,'Musterstadt','2026-11-02'),('C0006','Kunde 0006','kunde0006@acme-kunden.example',0,'Musterstadt','2026-11-02'),('C0007','Kundin 0007','kunde0007@acme-kunden.example',0,'Musterstadt','2026-11-02'),('C0008','Kunde 0008','kunde0008@acme-kunden.example',0,'Musterstadt','2026-11-02'),('C0009','Kundin 0009','kunde0009@acme-kunden.example',0,'Musterstadt','2026-11-02'),('C0010','Kunde 0010','kunde0010@acme-kunden.example',0,'Musterstadt','2026-11-02'),('C0011','Kundin 0011','kunde0011@acme-kunden.example',0,'Musterstadt','2026-11-02'),('C0012','Kunde 0012','kunde0012@acme-kunden.example',0,'Musterstadt','2026-11-02'),('C0013','Kundin 0013','kunde0013@acme-kunden.example',0,'Musterstadt','2026-11-02'),('C0014','Kunde 0014','kunde0014@acme-kunden.example',0,'Musterstadt','2026-11-02'),('C0015','Kundin 0015','kunde0015@acme-kunden.example',0,'Musterstadt','2026-11-02'),('C0016','Kunde 0016','kunde0016@acme-kunden.example',0,'Musterstadt','2026-11-02'),('C0017','Kundin 0017','kunde0017@acme-kunden.example',0,'Musterstadt','2026-11-02'),('C0018','Kunde 0018','kunde0018@acme-kunden.example',0,'Musterstadt','2026-11-02'),('C0019','Kundin 0019','kunde0019@acme-kunden.example',0,'Musterstadt','2026-11-02'),('C0020','Kunde 0020','kunde0020@acme-kunden.example',0,'Musterstadt','2026-11-02'),('C0021','Kundin 0021','kunde0021@acme-kunden.example',0,'Musterstadt','2026-11-02'),('C0022','Kunde 0022','kunde0022@acme-kunden.example',0,'Musterstadt','2026-11-02'),('C0023','Kundin 0023','kunde0023@acme-kunden.example',0,'Musterstadt','2026-11-02'),('C0024','Kunde 0024','kunde0024@acme-kunden.example',0,'Musterstadt','2026-11-02'),('C0025','Kundin 0025','kunde0025@acme-kunden.example',0,'Musterstadt','2026-11-02'),('C0026','Kunde 0026','kunde0026@acme-kunden.example',0,'Musterstadt','2026-11-02'),('C0027','Kundin 0027','kunde0027@acme-kunden.example',0,'Musterstadt','2026-11-02'),('C0028','Kunde 0028','kunde0028@acme-kunden.example',0,'Musterstadt','2026-11-02'),('C0029','Kundin 0029','kunde0029@acme-kunden.example',0,'Musterstadt','2026-11-02'),('C0030','Kunde 0030','kunde0030@acme-kunden.example',0,'Musterstadt','2026-11-02'),('C0031','Kundin 0031','kunde0031@acme-kunden.example',0,'Musterstadt','2026-11-02'),('C0032','Kunde 0032','kunde0032@acme-kunden.example',0,'Musterstadt','2026-11-02'),('C0033','Kundin 0033','kunde0033@acme-kunden.example',0,'Musterstadt','2026-11-02'),('C0034','Kunde 0034','kunde0034@acme-kunden.example',0,'Musterstadt','2026-11-02'),('C0035','Kundin 0035','kunde0035@acme-kunden.example',0,'Musterstadt','2026-11-02'),('C0036','Kunde 0036','kunde0036@acme-kunden.example',0,'Musterstadt','2026-11-02'),('C0037','Kundin 0037','kunde0037@acme-kunden.example',0,'Musterstadt','2026-11-02'),('C0038','Kunde 0038','kunde0038@acme-kunden.example',0,'Musterstadt','2026-11-02'),('C0039','Kundin 0039','kunde0039@acme-kunden.example',0,'Musterstadt','2026-11-02'),('C0040','Kunde 0040','kunde0040@acme-kunden.example',0,'Musterstadt','2026-11-02'),('C0041','Kundin 0041','kunde0041@acme-kunden.example',0,'Musterstadt','2026-11-02'),('C0042','Kunde 0042','kunde0042@acme-kunden.example',0,'Musterstadt','2026-11-02'),('C0043','Kundin 0043','kunde0043@acme-kunden.example',0,'Musterstadt','2026-11-02')\n/* {\"app\": \"dbt\", \"dbt_version\": \"1.12.7\", \"profile_name\": \"acme\", \"target_name\": \"account\", \"node_id\": \"seed.acme.customers\"} */",
+    "QUERY_TAG": "",
+    "EXECUTION_STATUS": "SUCCESS",
+    "END_TIME": "2026-12-12 10:21:37.343000+00:00"
+  },
+  {
+    "QUERY_ID": "01c904cd-0000-c75b-0001-603a0008709a",
+    "QUERY_START_TIME": "2026-12-12 10:21:37.784000+00:00",
+    "USER_NAME": "PROBE_USER",
+    "DIRECT_OBJECTS_ACCESSED": [],
+    "BASE_OBJECTS_ACCESSED": [],
+    "OBJECTS_MODIFIED": [],
+    "OBJECT_MODIFIED_BY_DDL": {
+      "objectDomain": "Table",
+      "objectId": 13316,
+      "objectName": "ACME_PROBE.RAW.ORDERS",
+      "operationType": "CREATE",
+      "properties": {
+        "columns": [
+          {
+            "objectId": 18440,
+            "objectName": "AMOUNT_EUR",
+            "subOperationType": "ADD",
+            "type": "FLOAT8"
+          },
+          {
+            "objectId": 18439,
+            "objectName": "CUSTOMER_ID",
+            "subOperationType": "ADD",
+            "type": "TEXT"
+          },
+          {
+            "objectId": 18441,
+            "objectName": "ORDERED_ON",
+            "subOperationType": "ADD",
+            "type": "DATE"
+          },
+          {
+            "objectId": 18438,
+            "objectName": "ORDER_ID",
+            "subOperationType": "ADD",
+            "type": "TEXT"
+          }
+        ],
+        "creationMode": "CREATE"
+      }
+    },
+    "POLICIES_REFERENCED": [],
+    "PARENT_QUERY_ID": null,
+    "ROOT_QUERY_ID": null,
+    "EVENT_SOURCE": "snowflake_sql",
+    "ADDITIONAL_PROPERTIES": null,
+    "AGENTS_INFO": "[]",
+    "QUERY_TYPE": "CREATE_TABLE",
+    "QUERY_TEXT": "create transient table ACME_PROBE.raw.orders (order_id text,customer_id text,amount_eur float8,ordered_on date)\n/* {\"app\": \"dbt\", \"dbt_version\": \"1.12.7\", \"profile_name\": \"acme\", \"target_name\": \"account\", \"node_id\": \"seed.acme.orders\"} */",
+    "QUERY_TAG": "",
+    "EXECUTION_STATUS": "SUCCESS",
+    "END_TIME": "2026-12-12 10:21:37.941000+00:00"
+  },
+  {
+    "QUERY_ID": "01c904cd-0000-c781-0001-603a0008808e",
+    "QUERY_START_TIME": "2026-12-12 10:21:38.114000+00:00",
+    "USER_NAME": "PROBE_USER",
+    "DIRECT_OBJECTS_ACCESSED": [],
+    "BASE_OBJECTS_ACCESSED": [],
+    "OBJECTS_MODIFIED": [
+      {
+        "columns": [
+          {
+            "baseSources": [],
+            "columnId": 18440,
+            "columnName": "AMOUNT_EUR",
+            "directSources": []
+          },
+          {
+            "baseSources": [],
+            "columnId": 18438,
+            "columnName": "ORDER_ID",
+            "directSources": []
+          },
+          {
+            "baseSources": [],
+            "columnId": 18441,
+            "columnName": "ORDERED_ON",
+            "directSources": []
+          },
+          {
+            "baseSources": [],
+            "columnId": 18439,
+            "columnName": "CUSTOMER_ID",
+            "directSources": []
+          }
+        ],
+        "objectDomain": "Table",
+        "objectId": 13316,
+        "objectName": "ACME_PROBE.RAW.ORDERS"
+      }
+    ],
+    "OBJECT_MODIFIED_BY_DDL": null,
+    "POLICIES_REFERENCED": [],
+    "PARENT_QUERY_ID": null,
+    "ROOT_QUERY_ID": null,
+    "EVENT_SOURCE": "snowflake_sql",
+    "ADDITIONAL_PROPERTIES": null,
+    "AGENTS_INFO": "[]",
+    "QUERY_TYPE": "INSERT",
+    "QUERY_TEXT": "insert overwrite into ACME_PROBE.raw.orders (order_id, customer_id, amount_eur, ordered_on) values\n            ('O001000','C0042',238.11,'2026-11-02'),('O001001','C0021',361.54,'2026-11-02'),('O001002','C0005',91.73,'2026-11-02'),('O001003','C0031',184.28,'2026-11-02'),('O001004','C0006',166.88,'2026-11-02'),('O001005','C0005',435.54,'2026-11-02'),('O001006','C0002',73.41,'2026-11-02'),('O001007','C0020',66.21,'2026-11-02'),('O001008','C0002',228.01,'2026-11-02'),('O001009','C0012',477.54,'2026-11-02'),('O001010','C0001',323.77,'2026-11-02'),('O001011','C0028',245.30,'2026-11-02'),('O001012','C0040',110.83,'2026-11-02'),('O001013','C0021',98.67,'2026-11-02'),('O001014','C0021',180.88,'2026-11-02'),('O001015','C0029',46.92,'2026-11-02'),('O001016','C0006',92.62,'2026-11-02'),('O001017','C0035',184.88,'2026-11-02'),('O001018','C0027',24.33,'2026-11-02'),('O001019','C0032',85.08,'2026-11-02')\n/* {\"app\": \"dbt\", \"dbt_version\": \"1.12.7\", \"profile_name\": \"acme\", \"target_name\": \"account\", \"node_id\": \"seed.acme.orders\"} */",
+    "QUERY_TAG": "",
+    "EXECUTION_STATUS": "SUCCESS",
+    "END_TIME": "2026-12-12 10:21:38.553000+00:00"
+  },
+  {
+    "QUERY_ID": "01c904cd-0000-c781-0001-603a00088092",
+    "QUERY_START_TIME": "2026-12-12 10:21:42.280000+00:00",
+    "USER_NAME": "PROBE_USER",
+    "DIRECT_OBJECTS_ACCESSED": [],
+    "BASE_OBJECTS_ACCESSED": [],
+    "OBJECTS_MODIFIED": [],
+    "OBJECT_MODIFIED_BY_DDL": {
+      "objectDomain": "Schema",
+      "objectId": 184,
+      "objectName": "ACME_PROBE.ACME",
+      "operationType": "CREATE",
+      "properties": {}
+    },
+    "POLICIES_REFERENCED": [],
+    "PARENT_QUERY_ID": null,
+    "ROOT_QUERY_ID": null,
+    "EVENT_SOURCE": "snowflake_sql",
+    "ADDITIONAL_PROPERTIES": null,
+    "AGENTS_INFO": "[]",
+    "QUERY_TYPE": "CREATE",
+    "QUERY_TEXT": "create schema if not exists ACME_PROBE.acme\n/* {\"app\": \"dbt\", \"dbt_version\": \"1.12.7\", \"profile_name\": \"acme\", \"target_name\": \"account\", \"connection_name\": \"create_ACME_PROBE_acme\"} */",
+    "QUERY_TAG": "",
+    "EXECUTION_STATUS": "SUCCESS",
+    "END_TIME": "2026-12-12 10:21:42.328000+00:00"
+  },
+  {
+    "QUERY_ID": "01c904cd-0000-c75b-0001-603a000870ae",
+    "QUERY_START_TIME": "2026-12-12 10:21:43.134000+00:00",
+    "USER_NAME": "PROBE_USER",
+    "DIRECT_OBJECTS_ACCESSED": [],
+    "BASE_OBJECTS_ACCESSED": [],
+    "OBJECTS_MODIFIED": [],
+    "OBJECT_MODIFIED_BY_DDL": {
+      "objectDomain": "Schema",
+      "objectId": 183,
+      "objectName": "ACME_PROBE.GOVERNANCE",
+      "operationType": "CREATE",
+      "properties": {}
+    },
+    "POLICIES_REFERENCED": [],
+    "PARENT_QUERY_ID": null,
+    "ROOT_QUERY_ID": null,
+    "EVENT_SOURCE": "snowflake_sql",
+    "ADDITIONAL_PROPERTIES": null,
+    "AGENTS_INFO": "[]",
+    "QUERY_TYPE": "CREATE",
+    "QUERY_TEXT": "create schema if not exists ACME_PROBE.governance\n/* {\"app\": \"dbt\", \"dbt_version\": \"1.12.7\", \"profile_name\": \"acme\", \"target_name\": \"account\", \"connection_name\": \"master\"} */",
+    "QUERY_TAG": "",
+    "EXECUTION_STATUS": "SUCCESS",
+    "END_TIME": "2026-12-12 10:21:43.178000+00:00"
+  },
+  {
+    "QUERY_ID": "01c904cd-0000-c781-0001-603a0008809a",
+    "QUERY_START_TIME": "2026-12-12 10:21:43.243000+00:00",
+    "USER_NAME": "PROBE_USER",
+    "DIRECT_OBJECTS_ACCESSED": [],
+    "BASE_OBJECTS_ACCESSED": [],
+    "OBJECTS_MODIFIED": [],
+    "OBJECT_MODIFIED_BY_DDL": {
+      "objectDomain": "Tag",
+      "objectId": 21,
+      "objectName": "ACME_PROBE.GOVERNANCE.DATA_CATEGORY",
+      "operationType": "CREATE",
+      "properties": {}
+    },
+    "POLICIES_REFERENCED": [],
+    "PARENT_QUERY_ID": null,
+    "ROOT_QUERY_ID": null,
+    "EVENT_SOURCE": "snowflake_sql",
+    "ADDITIONAL_PROPERTIES": null,
+    "AGENTS_INFO": "[]",
+    "QUERY_TYPE": "CREATE_TAG",
+    "QUERY_TEXT": "create tag if not exists ACME_PROBE.governance.data_category\n/* {\"app\": \"dbt\", \"dbt_version\": \"1.12.7\", \"profile_name\": \"acme\", \"target_name\": \"account\", \"connection_name\": \"master\"} */",
+    "QUERY_TAG": "",
+    "EXECUTION_STATUS": "SUCCESS",
+    "END_TIME": "2026-12-12 10:21:43.303000+00:00"
+  },
+  {
+    "QUERY_ID": "01c904cd-0000-c75b-0001-603a000870b2",
+    "QUERY_START_TIME": "2026-12-12 10:21:43.368000+00:00",
+    "USER_NAME": "PROBE_USER",
+    "DIRECT_OBJECTS_ACCESSED": [],
+    "BASE_OBJECTS_ACCESSED": [],
+    "OBJECTS_MODIFIED": [],
+    "OBJECT_MODIFIED_BY_DDL": {
+      "objectDomain": "Tag",
+      "objectId": 22,
+      "objectName": "ACME_PROBE.GOVERNANCE.SUBJECT_TYPE",
+      "operationType": "CREATE",
+      "properties": {}
+    },
+    "POLICIES_REFERENCED": [],
+    "PARENT_QUERY_ID": null,
+    "ROOT_QUERY_ID": null,
+    "EVENT_SOURCE": "snowflake_sql",
+    "ADDITIONAL_PROPERTIES": null,
+    "AGENTS_INFO": "[]",
+    "QUERY_TYPE": "CREATE_TAG",
+    "QUERY_TEXT": "create tag if not exists ACME_PROBE.governance.subject_type\n/* {\"app\": \"dbt\", \"dbt_version\": \"1.12.7\", \"profile_name\": \"acme\", \"target_name\": \"account\", \"connection_name\": \"master\"} */",
+    "QUERY_TAG": "",
+    "EXECUTION_STATUS": "SUCCESS",
+    "END_TIME": "2026-12-12 10:21:43.406000+00:00"
+  },
+  {
+    "QUERY_ID": "01c904cd-0000-c781-0001-603a0008809e",
+    "QUERY_START_TIME": "2026-12-12 10:21:43.494000+00:00",
+    "USER_NAME": "PROBE_USER",
+    "DIRECT_OBJECTS_ACCESSED": [
+      {
+        "columns": [
+          {
+            "columnId": 18436,
+            "columnName": "GRANTED"
+          },
+          {
+            "columnId": 18435,
+            "columnName": "CHANNEL"
+          },
+          {
+            "columnId": 18433,
+            "columnName": "EVENT_ID"
+          },
+          {
+            "columnId": 18434,
+            "columnName": "CUSTOMER_ID"
+          },
+          {
+            "columnId": 18437,
+            "columnName": "RECORDED_ON"
+          }
+        ],
+        "objectDomain": "Table",
+        "objectId": 13314,
+        "objectName": "ACME_PROBE.RAW.CONSENT_EVENTS"
+      }
+    ],
+    "BASE_OBJECTS_ACCESSED": [
+      {
+        "columns": [
+          {
+            "columnId": 18436,
+            "columnName": "GRANTED"
+          },
+          {
+            "columnId": 18435,
+            "columnName": "CHANNEL"
+          },
+          {
+            "columnId": 18433,
+            "columnName": "EVENT_ID"
+          },
+          {
+            "columnId": 18434,
+            "columnName": "CUSTOMER_ID"
+          },
+          {
+            "columnId": 18437,
+            "columnName": "RECORDED_ON"
+          }
+        ],
+        "objectDomain": "Table",
+        "objectId": 13314,
+        "objectName": "ACME_PROBE.RAW.CONSENT_EVENTS"
+      }
+    ],
+    "OBJECTS_MODIFIED": [
+      {
+        "columns": [
+          {
+            "baseSources": [
+              {
+                "columnId": 18437,
+                "columnName": "RECORDED_ON",
+                "objectDomain": "Table",
+                "objectId": 13314,
+                "objectName": "ACME_PROBE.RAW.CONSENT_EVENTS"
+              }
+            ],
+            "columnId": 19466,
+            "columnName": "RECORDED_ON",
+            "directSources": [
+              {
+                "columnId": 18437,
+                "columnName": "RECORDED_ON",
+                "objectDomain": "Table",
+                "objectId": 13314,
+                "objectName": "ACME_PROBE.RAW.CONSENT_EVENTS"
+              }
+            ]
+          },
+          {
+            "baseSources": [
+              {
+                "columnId": 18436,
+                "columnName": "GRANTED",
+                "objectDomain": "Table",
+                "objectId": 13314,
+                "objectName": "ACME_PROBE.RAW.CONSENT_EVENTS"
+              }
+            ],
+            "columnId": 19465,
+            "columnName": "GRANTED",
+            "directSources": [
+              {
+                "columnId": 18436,
+                "columnName": "GRANTED",
+                "objectDomain": "Table",
+                "objectId": 13314,
+                "objectName": "ACME_PROBE.RAW.CONSENT_EVENTS"
+              }
+            ]
+          },
+          {
+            "baseSources": [
+              {
+                "columnId": 18435,
+                "columnName": "CHANNEL",
+                "objectDomain": "Table",
+                "objectId": 13314,
+                "objectName": "ACME_PROBE.RAW.CONSENT_EVENTS"
+              }
+            ],
+            "columnId": 19464,
+            "columnName": "CHANNEL",
+            "directSources": [
+              {
+                "columnId": 18435,
+                "columnName": "CHANNEL",
+                "objectDomain": "Table",
+                "objectId": 13314,
+                "objectName": "ACME_PROBE.RAW.CONSENT_EVENTS"
+              }
+            ]
+          },
+          {
+            "baseSources": [
+              {
+                "columnId": 18434,
+                "columnName": "CUSTOMER_ID",
+                "objectDomain": "Table",
+                "objectId": 13314,
+                "objectName": "ACME_PROBE.RAW.CONSENT_EVENTS"
+              }
+            ],
+            "columnId": 19463,
+            "columnName": "CUSTOMER_ID",
+            "directSources": [
+              {
+                "columnId": 18434,
+                "columnName": "CUSTOMER_ID",
+                "objectDomain": "Table",
+                "objectId": 13314,
+                "objectName": "ACME_PROBE.RAW.CONSENT_EVENTS"
+              }
+            ]
+          }
+        ],
+        "objectDomain": "Table",
+        "objectId": 14340,
+        "objectName": "ACME_PROBE.ACME.CRM_CONSENT_STATE"
+      }
+    ],
+    "OBJECT_MODIFIED_BY_DDL": {
+      "objectDomain": "Table",
+      "objectId": 14340,
+      "objectName": "ACME_PROBE.ACME.CRM_CONSENT_STATE",
+      "operationType": "CREATE",
+      "properties": {
+        "columns": [
+          {
+            "objectId": 19464,
+            "objectName": "CHANNEL",
+            "subOperationType": "ADD"
+          },
+          {
+            "objectId": 19463,
+            "objectName": "CUSTOMER_ID",
+            "subOperationType": "ADD"
+          },
+          {
+            "objectId": 19465,
+            "objectName": "GRANTED",
+            "subOperationType": "ADD"
+          },
+          {
+            "objectId": 19466,
+            "objectName": "RECORDED_ON",
+            "subOperationType": "ADD"
+          }
+        ],
+        "creationMode": "CREATE"
+      }
+    },
+    "POLICIES_REFERENCED": [],
+    "PARENT_QUERY_ID": null,
+    "ROOT_QUERY_ID": null,
+    "EVENT_SOURCE": "snowflake_sql",
+    "ADDITIONAL_PROPERTIES": null,
+    "AGENTS_INFO": "[]",
+    "QUERY_TYPE": "CREATE_TABLE_AS_SELECT",
+    "QUERY_TEXT": "create or replace transient table ACME_PROBE.acme.crm_consent_state\n    \n    \n    \n    \n    \n\n    as (-- Each customer's latest consent per channel.\nselect customer_id, channel, granted::boolean as granted, recorded_on::date as recorded_on\nfrom (\n    select *, row_number() over (\n        partition by customer_id, channel order by recorded_on desc, event_id desc\n    ) as latest\n    from ACME_PROBE.raw.consent_events\n) ranked\nwhere latest = 1\n    )\n\n/* {\"app\": \"dbt\", \"dbt_version\": \"1.12.7\", \"profile_name\": \"acme\", \"target_name\": \"account\", \"node_id\": \"model.acme.crm_consent_state\"} */;",
+    "QUERY_TAG": "",
+    "EXECUTION_STATUS": "SUCCESS",
+    "END_TIME": "2026-12-12 10:21:44.023000+00:00"
+  },
+  {
+    "QUERY_ID": "01c904cd-0000-c736-0001-603a0008610a",
+    "QUERY_START_TIME": "2026-12-12 10:21:44.119000+00:00",
+    "USER_NAME": "PROBE_USER",
+    "DIRECT_OBJECTS_ACCESSED": [
+      {
+        "columns": [
+          {
+            "columnId": 19461,
+            "columnName": "CITY"
+          },
+          {
+            "columnId": 19457,
+            "columnName": "CUSTOMER_ID"
+          },
+          {
+            "columnId": 19459,
+            "columnName": "EMAIL"
+          },
+          {
+            "columnId": 19462,
+            "columnName": "JOINED_ON"
+          },
+          {
+            "columnId": 19458,
+            "columnName": "NAME"
+          },
+          {
+            "columnId": 19460,
+            "columnName": "POSTCODE"
+          }
+        ],
+        "objectDomain": "Table",
+        "objectId": 14338,
+        "objectName": "ACME_PROBE.RAW.CUSTOMERS"
+      }
+    ],
+    "BASE_OBJECTS_ACCESSED": [
+      {
+        "columns": [
+          {
+            "columnId": 19461,
+            "columnName": "CITY"
+          },
+          {
+            "columnId": 19457,
+            "columnName": "CUSTOMER_ID"
+          },
+          {
+            "columnId": 19459,
+            "columnName": "EMAIL"
+          },
+          {
+            "columnId": 19462,
+            "columnName": "JOINED_ON"
+          },
+          {
+            "columnId": 19458,
+            "columnName": "NAME"
+          },
+          {
+            "columnId": 19460,
+            "columnName": "POSTCODE"
+          }
+        ],
+        "objectDomain": "Table",
+        "objectId": 14338,
+        "objectName": "ACME_PROBE.RAW.CUSTOMERS"
+      }
+    ],
+    "OBJECTS_MODIFIED": [
+      {
+        "columns": [
+          {
+            "baseSources": [
+              {
+                "columnId": 19460,
+                "columnName": "POSTCODE",
+                "objectDomain": "Table",
+                "objectId": 14338,
+                "objectName": "ACME_PROBE.RAW.CUSTOMERS"
+              }
+            ],
+            "columnId": 20484,
+            "columnName": "POSTCODE",
+            "directSources": [
+              {
+                "columnId": 19460,
+                "columnName": "POSTCODE",
+                "objectDomain": "Table",
+                "objectId": 14338,
+                "objectName": "ACME_PROBE.RAW.CUSTOMERS"
+              }
+            ]
+          },
+          {
+            "baseSources": [
+              {
+                "columnId": 19458,
+                "columnName": "NAME",
+                "objectDomain": "Table",
+                "objectId": 14338,
+                "objectName": "ACME_PROBE.RAW.CUSTOMERS"
+              }
+            ],
+            "columnId": 20482,
+            "columnName": "NAME",
+            "directSources": [
+              {
+                "columnId": 19458,
+                "columnName": "NAME",
+                "objectDomain": "Table",
+                "objectId": 14338,
+                "objectName": "ACME_PROBE.RAW.CUSTOMERS"
+              }
+            ]
+          },
+          {
+            "baseSources": [
+              {
+                "columnId": 19459,
+                "columnName": "EMAIL",
+                "objectDomain": "Table",
+                "objectId": 14338,
+                "objectName": "ACME_PROBE.RAW.CUSTOMERS"
+              }
+            ],
+            "columnId": 20483,
+            "columnName": "EMAIL",
+            "directSources": [
+              {
+                "columnId": 19459,
+                "columnName": "EMAIL",
+                "objectDomain": "Table",
+                "objectId": 14338,
+                "objectName": "ACME_PROBE.RAW.CUSTOMERS"
+              }
+            ]
+          },
+          {
+            "baseSources": [
+              {
+                "columnId": 19461,
+                "columnName": "CITY",
+                "objectDomain": "Table",
+                "objectId": 14338,
+                "objectName": "ACME_PROBE.RAW.CUSTOMERS"
+              }
+            ],
+            "columnId": 20485,
+            "columnName": "CITY",
+            "directSources": [
+              {
+                "columnId": 19461,
+                "columnName": "CITY",
+                "objectDomain": "Table",
+                "objectId": 14338,
+                "objectName": "ACME_PROBE.RAW.CUSTOMERS"
+              }
+            ]
+          },
+          {
+            "baseSources": [
+              {
+                "columnId": 19457,
+                "columnName": "CUSTOMER_ID",
+                "objectDomain": "Table",
+                "objectId": 14338,
+                "objectName": "ACME_PROBE.RAW.CUSTOMERS"
+              }
+            ],
+            "columnId": 20481,
+            "columnName": "CUSTOMER_ID",
+            "directSources": [
+              {
+                "columnId": 19457,
+                "columnName": "CUSTOMER_ID",
+                "objectDomain": "Table",
+                "objectId": 14338,
+                "objectName": "ACME_PROBE.RAW.CUSTOMERS"
+              }
+            ]
+          },
+          {
+            "baseSources": [
+              {
+                "columnId": 19462,
+                "columnName": "JOINED_ON",
+                "objectDomain": "Table",
+                "objectId": 14338,
+                "objectName": "ACME_PROBE.RAW.CUSTOMERS"
+              }
+            ],
+            "columnId": 20486,
+            "columnName": "JOINED_ON",
+            "directSources": [
+              {
+                "columnId": 19462,
+                "columnName": "JOINED_ON",
+                "objectDomain": "Table",
+                "objectId": 14338,
+                "objectName": "ACME_PROBE.RAW.CUSTOMERS"
+              }
+            ]
+          }
+        ],
+        "objectDomain": "Table",
+        "objectId": 15362,
+        "objectName": "ACME_PROBE.ACME.CRM_CUSTOMERS"
+      }
+    ],
+    "OBJECT_MODIFIED_BY_DDL": {
+      "objectDomain": "Table",
+      "objectId": 15362,
+      "objectName": "ACME_PROBE.ACME.CRM_CUSTOMERS",
+      "operationType": "CREATE",
+      "properties": {
+        "columns": [
+          {
+            "objectId": 20485,
+            "objectName": "CITY",
+            "subOperationType": "ADD"
+          },
+          {
+            "objectId": 20481,
+            "objectName": "CUSTOMER_ID",
+            "subOperationType": "ADD"
+          },
+          {
+            "objectId": 20483,
+            "objectName": "EMAIL",
+            "subOperationType": "ADD"
+          },
+          {
+            "objectId": 20486,
+            "objectName": "JOINED_ON",
+            "subOperationType": "ADD"
+          },
+          {
+            "objectId": 20482,
+            "objectName": "NAME",
+            "subOperationType": "ADD"
+          },
+          {
+            "objectId": 20484,
+            "objectName": "POSTCODE",
+            "subOperationType": "ADD"
+          }
+        ],
+        "creationMode": "CREATE"
+      }
+    },
+    "POLICIES_REFERENCED": [],
+    "PARENT_QUERY_ID": null,
+    "ROOT_QUERY_ID": null,
+    "EVENT_SOURCE": "snowflake_sql",
+    "ADDITIONAL_PROPERTIES": null,
+    "AGENTS_INFO": "[]",
+    "QUERY_TYPE": "CREATE_TABLE_AS_SELECT",
+    "QUERY_TEXT": "create or replace transient table ACME_PROBE.acme.crm_customers\n    \n    \n    \n    \n    \n\n    as (-- The customer master: one row per customer, as the CRM domain keeps it.\nselect customer_id, name, email, postcode, city, joined_on::date as joined_on\nfrom ACME_PROBE.raw.customers\n    )\n\n/* {\"app\": \"dbt\", \"dbt_version\": \"1.12.7\", \"profile_name\": \"acme\", \"target_name\": \"account\", \"node_id\": \"model.acme.crm_customers\"} */;",
+    "QUERY_TAG": "",
+    "EXECUTION_STATUS": "SUCCESS",
+    "END_TIME": "2026-12-12 10:21:44.847000+00:00"
+  },
+  {
+    "QUERY_ID": "01c904cd-0000-c75b-0001-603a000870b6",
+    "QUERY_START_TIME": "2026-12-12 10:21:44.909000+00:00",
+    "USER_NAME": "PROBE_USER",
+    "DIRECT_OBJECTS_ACCESSED": [],
+    "BASE_OBJECTS_ACCESSED": [],
+    "OBJECTS_MODIFIED": [],
+    "OBJECT_MODIFIED_BY_DDL": {
+      "objectDomain": "Table",
+      "objectId": 15362,
+      "objectName": "ACME_PROBE.ACME.CRM_CUSTOMERS",
+      "operationType": "ALTER",
+      "properties": {
+        "tags": [
+          {
+            "objectId": 19,
+            "objectName": "ACME_PROBE.GOVERNANCE.DATA_CATEGORY",
+            "subOperationType": "ADD",
+            "tagValue": "contact"
+          },
+          {
+            "objectId": 20,
+            "objectName": "ACME_PROBE.GOVERNANCE.SUBJECT_TYPE",
+            "subOperationType": "ADD",
+            "tagValue": "customer"
+          }
+        ]
+      }
+    },
+    "POLICIES_REFERENCED": [],
+    "PARENT_QUERY_ID": null,
+    "ROOT_QUERY_ID": null,
+    "EVENT_SOURCE": "snowflake_sql",
+    "ADDITIONAL_PROPERTIES": null,
+    "AGENTS_INFO": "[]",
+    "QUERY_TYPE": "ALTER_SET_TAG",
+    "QUERY_TEXT": "alter table ACME_PROBE.acme.crm_customers set tag ACME_PROBE.governance.data_category = 'contact', ACME_PROBE.governance.subject_type = 'customer'\n/* {\"app\": \"dbt\", \"dbt_version\": \"1.12.7\", \"profile_name\": \"acme\", \"target_name\": \"account\", \"node_id\": \"model.acme.crm_customers\"} */",
+    "QUERY_TAG": "",
+    "EXECUTION_STATUS": "SUCCESS",
+    "END_TIME": "2026-12-12 10:21:45.111000+00:00"
+  },
+  {
+    "QUERY_ID": "01c904cd-0000-c781-0001-603a000880a2",
+    "QUERY_START_TIME": "2026-12-12 10:21:45.173000+00:00",
+    "USER_NAME": "PROBE_USER",
+    "DIRECT_OBJECTS_ACCESSED": [],
+    "BASE_OBJECTS_ACCESSED": [],
+    "OBJECTS_MODIFIED": [],
+    "OBJECT_MODIFIED_BY_DDL": {
+      "objectDomain": "Table",
+      "objectId": 15362,
+      "objectName": "ACME_PROBE.ACME.CRM_CUSTOMERS",
+      "operationType": "ALTER",
+      "properties": {
+        "columns": [
+          {
+            "objectId": 20483,
+            "objectName": "EMAIL",
+            "subOperationType": "ALTER",
+            "tags": [
+              {
+                "objectId": 19,
+                "objectName": "ACME_PROBE.GOVERNANCE.DATA_CATEGORY",
+                "subOperationType": "ADD",
+                "tagValue": "contact"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "POLICIES_REFERENCED": [],
+    "PARENT_QUERY_ID": null,
+    "ROOT_QUERY_ID": null,
+    "EVENT_SOURCE": "snowflake_sql",
+    "ADDITIONAL_PROPERTIES": null,
+    "AGENTS_INFO": "[]",
+    "QUERY_TYPE": "ALTER_SET_TAG",
+    "QUERY_TEXT": "alter table ACME_PROBE.acme.crm_customers modify column email set tag ACME_PROBE.governance.data_category = 'contact'\n/* {\"app\": \"dbt\", \"dbt_version\": \"1.12.7\", \"profile_name\": \"acme\", \"target_name\": \"account\", \"node_id\": \"model.acme.crm_customers\"} */",
+    "QUERY_TAG": "",
+    "EXECUTION_STATUS": "SUCCESS",
+    "END_TIME": "2026-12-12 10:21:45.301000+00:00"
+  },
+  {
+    "QUERY_ID": "01c904cd-0000-c736-0001-603a0008610e",
+    "QUERY_START_TIME": "2026-12-12 10:21:45.374000+00:00",
+    "USER_NAME": "PROBE_USER",
+    "DIRECT_OBJECTS_ACCESSED": [
+      {
+        "columns": [
+          {
+            "columnId": 18440,
+            "columnName": "AMOUNT_EUR"
+          },
+          {
+            "columnId": 18438,
+            "columnName": "ORDER_ID"
+          },
+          {
+            "columnId": 18441,
+            "columnName": "ORDERED_ON"
+          },
+          {
+            "columnId": 18439,
+            "columnName": "CUSTOMER_ID"
+          }
+        ],
+        "objectDomain": "Table",
+        "objectId": 13316,
+        "objectName": "ACME_PROBE.RAW.ORDERS"
+      },
+      {
+        "columns": [
+          {
+            "columnId": 20482,
+            "columnName": "NAME"
+          },
+          {
+            "columnId": 20483,
+            "columnName": "EMAIL"
+          },
+          {
+            "columnId": 20481,
+            "columnName": "CUSTOMER_ID"
+          }
+        ],
+        "joinObjects": [
+          {
+            "joinType": "INNER_JOIN",
+            "node": {
+              "objectDomain": "Table",
+              "objectId": 13316,
+              "objectName": "ACME_PROBE.RAW.ORDERS"
+            }
+          }
+        ],
+        "objectDomain": "Table",
+        "objectId": 15362,
+        "objectName": "ACME_PROBE.ACME.CRM_CUSTOMERS"
+      }
+    ],
+    "BASE_OBJECTS_ACCESSED": [
+      {
+        "columns": [
+          {
+            "columnId": 20482,
+            "columnName": "NAME"
+          },
+          {
+            "columnId": 20483,
+            "columnName": "EMAIL"
+          },
+          {
+            "columnId": 20481,
+            "columnName": "CUSTOMER_ID"
+          }
+        ],
+        "objectDomain": "Table",
+        "objectId": 15362,
+        "objectName": "ACME_PROBE.ACME.CRM_CUSTOMERS"
+      },
+      {
+        "columns": [
+          {
+            "columnId": 18440,
+            "columnName": "AMOUNT_EUR"
+          },
+          {
+            "columnId": 18438,
+            "columnName": "ORDER_ID"
+          },
+          {
+            "columnId": 18441,
+            "columnName": "ORDERED_ON"
+          },
+          {
+            "columnId": 18439,
+            "columnName": "CUSTOMER_ID"
+          }
+        ],
+        "objectDomain": "Table",
+        "objectId": 13316,
+        "objectName": "ACME_PROBE.RAW.ORDERS"
+      }
+    ],
+    "OBJECTS_MODIFIED": [
+      {
+        "columns": [
+          {
+            "baseSources": [
+              {
+                "columnId": 20483,
+                "columnName": "EMAIL",
+                "objectDomain": "Table",
+                "objectId": 15362,
+                "objectName": "ACME_PROBE.ACME.CRM_CUSTOMERS"
+              }
+            ],
+            "columnId": 20490,
+            "columnName": "EMAIL",
+            "directSources": [
+              {
+                "columnId": 20483,
+                "columnName": "EMAIL",
+                "objectDomain": "Table",
+                "objectId": 15362,
+                "objectName": "ACME_PROBE.ACME.CRM_CUSTOMERS"
+              }
+            ]
+          },
+          {
+            "baseSources": [
+              {
+                "columnId": 18439,
+                "columnName": "CUSTOMER_ID",
+                "objectDomain": "Table",
+                "objectId": 13316,
+                "objectName": "ACME_PROBE.RAW.ORDERS"
+              }
+            ],
+            "columnId": 20488,
+            "columnName": "CUSTOMER_ID",
+            "directSources": [
+              {
+                "columnId": 18439,
+                "columnName": "CUSTOMER_ID",
+                "objectDomain": "Table",
+                "objectId": 13316,
+                "objectName": "ACME_PROBE.RAW.ORDERS"
+              }
+            ]
+          },
+          {
+            "baseSources": [
+              {
+                "columnId": 18441,
+                "columnName": "ORDERED_ON",
+                "objectDomain": "Table",
+                "objectId": 13316,
+                "objectName": "ACME_PROBE.RAW.ORDERS"
+              }
+            ],
+            "columnId": 20492,
+            "columnName": "ORDERED_ON",
+            "directSources": [
+              {
+                "columnId": 18441,
+                "columnName": "ORDERED_ON",
+                "objectDomain": "Table",
+                "objectId": 13316,
+                "objectName": "ACME_PROBE.RAW.ORDERS"
+              }
+            ]
+          },
+          {
+            "baseSources": [
+              {
+                "columnId": 18438,
+                "columnName": "ORDER_ID",
+                "objectDomain": "Table",
+                "objectId": 13316,
+                "objectName": "ACME_PROBE.RAW.ORDERS"
+              }
+            ],
+            "columnId": 20487,
+            "columnName": "ORDER_ID",
+            "directSources": [
+              {
+                "columnId": 18438,
+                "columnName": "ORDER_ID",
+                "objectDomain": "Table",
+                "objectId": 13316,
+                "objectName": "ACME_PROBE.RAW.ORDERS"
+              }
+            ]
+          },
+          {
+            "baseSources": [
+              {
+                "columnId": 18440,
+                "columnName": "AMOUNT_EUR",
+                "objectDomain": "Table",
+                "objectId": 13316,
+                "objectName": "ACME_PROBE.RAW.ORDERS"
+              }
+            ],
+            "columnId": 20491,
+            "columnName": "AMOUNT_EUR",
+            "directSources": [
+              {
+                "columnId": 18440,
+                "columnName": "AMOUNT_EUR",
+                "objectDomain": "Table",
+                "objectId": 13316,
+                "objectName": "ACME_PROBE.RAW.ORDERS"
+              }
+            ]
+          },
+          {
+            "baseSources": [
+              {
+                "columnId": 20482,
+                "columnName": "NAME",
+                "objectDomain": "Table",
+                "objectId": 15362,
+                "objectName": "ACME_PROBE.ACME.CRM_CUSTOMERS"
+              }
+            ],
+            "columnId": 20489,
+            "columnName": "NAME",
+            "directSources": [
+              {
+                "columnId": 20482,
+                "columnName": "NAME",
+                "objectDomain": "Table",
+                "objectId": 15362,
+                "objectName": "ACME_PROBE.ACME.CRM_CUSTOMERS"
+              }
+            ]
+          }
+        ],
+        "objectDomain": "Table",
+        "objectId": 15364,
+        "objectName": "ACME_PROBE.ACME.BILLING_INVOICES"
+      }
+    ],
+    "OBJECT_MODIFIED_BY_DDL": {
+      "objectDomain": "Table",
+      "objectId": 15364,
+      "objectName": "ACME_PROBE.ACME.BILLING_INVOICES",
+      "operationType": "CREATE",
+      "properties": {
+        "columns": [
+          {
+            "objectId": 20491,
+            "objectName": "AMOUNT_EUR",
+            "subOperationType": "ADD"
+          },
+          {
+            "objectId": 20488,
+            "objectName": "CUSTOMER_ID",
+            "subOperationType": "ADD"
+          },
+          {
+            "objectId": 20490,
+            "objectName": "EMAIL",
+            "subOperationType": "ADD"
+          },
+          {
+            "objectId": 20489,
+            "objectName": "NAME",
+            "subOperationType": "ADD"
+          },
+          {
+            "objectId": 20492,
+            "objectName": "ORDERED_ON",
+            "subOperationType": "ADD"
+          },
+          {
+            "objectId": 20487,
+            "objectName": "ORDER_ID",
+            "subOperationType": "ADD"
+          }
+        ],
+        "creationMode": "CREATE"
+      }
+    },
+    "POLICIES_REFERENCED": [],
+    "PARENT_QUERY_ID": null,
+    "ROOT_QUERY_ID": null,
+    "EVENT_SOURCE": "snowflake_sql",
+    "ADDITIONAL_PROPERTIES": null,
+    "AGENTS_INFO": "[]",
+    "QUERY_TYPE": "CREATE_TABLE_AS_SELECT",
+    "QUERY_TEXT": "create or replace transient table ACME_PROBE.acme.billing_invoices\n    \n    \n    \n    \n    \n\n    as (-- One invoice line per order, joined to the customer it is addressed to.\nselect o.order_id, o.customer_id, c.name, c.email, o.amount_eur::numeric(10, 2) as amount_eur,\n       o.ordered_on::date as ordered_on\nfrom ACME_PROBE.raw.orders o\njoin ACME_PROBE.acme.crm_customers c using (customer_id)\n    )\n\n/* {\"app\": \"dbt\", \"dbt_version\": \"1.12.7\", \"profile_name\": \"acme\", \"target_name\": \"account\", \"node_id\": \"model.acme.billing_invoices\"} */;",
+    "QUERY_TAG": "",
+    "EXECUTION_STATUS": "SUCCESS",
+    "END_TIME": "2026-12-12 10:21:46.051000+00:00"
+  },
+  {
+    "QUERY_ID": "01c904cd-0000-c75b-0001-603a000870ba",
+    "QUERY_START_TIME": "2026-12-12 10:21:46.144000+00:00",
+    "USER_NAME": "PROBE_USER",
+    "DIRECT_OBJECTS_ACCESSED": [
+      {
+        "columns": [
+          {
+            "columnId": 20491,
+            "columnName": "AMOUNT_EUR"
+          },
+          {
+            "columnId": 20488,
+            "columnName": "CUSTOMER_ID"
+          }
+        ],
+        "joinObjects": [
+          {
+            "joinType": "LEFT_OUTER_JOIN",
+            "node": {
+              "objectDomain": "Table",
+              "objectId": 15362,
+              "objectName": "ACME_PROBE.ACME.CRM_CUSTOMERS"
+            }
+          }
+        ],
+        "objectDomain": "Table",
+        "objectId": 15364,
+        "objectName": "ACME_PROBE.ACME.BILLING_INVOICES"
+      },
+      {
+        "columns": [
+          {
+            "columnId": 20483,
+            "columnName": "EMAIL"
+          },
+          {
+            "columnId": 20481,
+            "columnName": "CUSTOMER_ID"
+          }
+        ],
+        "objectDomain": "Table",
+        "objectId": 15362,
+        "objectName": "ACME_PROBE.ACME.CRM_CUSTOMERS"
+      }
+    ],
+    "BASE_OBJECTS_ACCESSED": [
+      {
+        "columns": [
+          {
+            "columnId": 20483,
+            "columnName": "EMAIL"
+          },
+          {
+            "columnId": 20481,
+            "columnName": "CUSTOMER_ID"
+          }
+        ],
+        "objectDomain": "Table",
+        "objectId": 15362,
+        "objectName": "ACME_PROBE.ACME.CRM_CUSTOMERS"
+      },
+      {
+        "columns": [
+          {
+            "columnId": 20491,
+            "columnName": "AMOUNT_EUR"
+          },
+          {
+            "columnId": 20488,
+            "columnName": "CUSTOMER_ID"
+          }
+        ],
+        "objectDomain": "Table",
+        "objectId": 15364,
+        "objectName": "ACME_PROBE.ACME.BILLING_INVOICES"
+      }
+    ],
+    "OBJECTS_MODIFIED": [
+      {
+        "columns": [
+          {
+            "baseSources": [
+              {
+                "columnId": 20483,
+                "columnName": "EMAIL",
+                "objectDomain": "Table",
+                "objectId": 15362,
+                "objectName": "ACME_PROBE.ACME.CRM_CUSTOMERS"
+              }
+            ],
+            "columnId": 18443,
+            "columnName": "EMAIL",
+            "directSources": [
+              {
+                "columnId": 20483,
+                "columnName": "EMAIL",
+                "objectDomain": "Table",
+                "objectId": 15362,
+                "objectName": "ACME_PROBE.ACME.CRM_CUSTOMERS"
+              }
+            ]
+          },
+          {
+            "baseSources": [
+              {
+                "columnId": 20481,
+                "columnName": "CUSTOMER_ID",
+                "objectDomain": "Table",
+                "objectId": 15362,
+                "objectName": "ACME_PROBE.ACME.CRM_CUSTOMERS"
+              }
+            ],
+            "columnId": 18442,
+            "columnName": "CUSTOMER_ID",
+            "directSources": [
+              {
+                "columnId": 20481,
+                "columnName": "CUSTOMER_ID",
+                "objectDomain": "Table",
+                "objectId": 15362,
+                "objectName": "ACME_PROBE.ACME.CRM_CUSTOMERS"
+              }
+            ]
+          },
+          {
+            "baseSources": [],
+            "columnId": 18444,
+            "columnName": "SPEND_BAND",
+            "directSources": []
+          }
+        ],
+        "objectDomain": "Table",
+        "objectId": 13318,
+        "objectName": "ACME_PROBE.ACME.CRM_CUSTOMER_SEGMENTS"
+      }
+    ],
+    "OBJECT_MODIFIED_BY_DDL": {
+      "objectDomain": "Table",
+      "objectId": 13318,
+      "objectName": "ACME_PROBE.ACME.CRM_CUSTOMER_SEGMENTS",
+      "operationType": "CREATE",
+      "properties": {
+        "columns": [
+          {
+            "objectId": 18442,
+            "objectName": "CUSTOMER_ID",
+            "subOperationType": "ADD"
+          },
+          {
+            "objectId": 18443,
+            "objectName": "EMAIL",
+            "subOperationType": "ADD"
+          },
+          {
+            "objectId": 18444,
+            "objectName": "SPEND_BAND",
+            "subOperationType": "ADD"
+          }
+        ],
+        "creationMode": "CREATE"
+      }
+    },
+    "POLICIES_REFERENCED": [],
+    "PARENT_QUERY_ID": null,
+    "ROOT_QUERY_ID": null,
+    "EVENT_SOURCE": "snowflake_sql",
+    "ADDITIONAL_PROPERTIES": null,
+    "AGENTS_INFO": "[]",
+    "QUERY_TYPE": "CREATE_TABLE_AS_SELECT",
+    "QUERY_TEXT": "create or replace transient table ACME_PROBE.acme.crm_customer_segments\n    \n    \n    \n    \n    \n\n    as (-- Each customer's spend band, for marketing to target. Added on day 6 of the\n-- fortnight (lab/scenario.yaml): before then the DAG leaves it out of the run.\nselect c.customer_id, c.email,\n       case when coalesce(sum(i.amount_eur), 0) >= 100 then 'high' else 'standard' end\n           as spend_band\nfrom ACME_PROBE.acme.crm_customers c\nleft join ACME_PROBE.acme.billing_invoices i using (customer_id)\ngroup by c.customer_id, c.email\n    )\n\n/* {\"app\": \"dbt\", \"dbt_version\": \"1.12.7\", \"profile_name\": \"acme\", \"target_name\": \"account\", \"node_id\": \"model.acme.crm_customer_segments\"} */;",
+    "QUERY_TAG": "",
+    "EXECUTION_STATUS": "SUCCESS",
+    "END_TIME": "2026-12-12 10:21:47.010000+00:00"
+  },
+  {
+    "QUERY_ID": "01c904cd-0000-c781-0001-603a000880ae",
+    "QUERY_START_TIME": "2026-12-12 10:21:51.093000+00:00",
+    "USER_NAME": "PROBE_USER",
+    "DIRECT_OBJECTS_ACCESSED": [],
+    "BASE_OBJECTS_ACCESSED": [],
+    "OBJECTS_MODIFIED": [],
+    "OBJECT_MODIFIED_BY_DDL": {
+      "objectDomain": "Schema",
+      "objectId": 183,
+      "objectName": "ACME_PROBE.GOVERNANCE",
+      "operationType": "CREATE",
+      "properties": {}
+    },
+    "POLICIES_REFERENCED": [],
+    "PARENT_QUERY_ID": null,
+    "ROOT_QUERY_ID": null,
+    "EVENT_SOURCE": "snowflake_sql",
+    "ADDITIONAL_PROPERTIES": null,
+    "AGENTS_INFO": "[]",
+    "QUERY_TYPE": "CREATE",
+    "QUERY_TEXT": "create schema if not exists ACME_PROBE.governance\n/* {\"app\": \"dbt\", \"dbt_version\": \"1.12.7\", \"profile_name\": \"acme\", \"target_name\": \"account\", \"connection_name\": \"master\"} */",
+    "QUERY_TAG": "",
+    "EXECUTION_STATUS": "SUCCESS",
+    "END_TIME": "2026-12-12 10:21:51.138000+00:00"
+  },
+  {
+    "QUERY_ID": "01c904cd-0000-c781-0001-603a000880b2",
+    "QUERY_START_TIME": "2026-12-12 10:21:51.203000+00:00",
+    "USER_NAME": "PROBE_USER",
+    "DIRECT_OBJECTS_ACCESSED": [],
+    "BASE_OBJECTS_ACCESSED": [],
+    "OBJECTS_MODIFIED": [],
+    "OBJECT_MODIFIED_BY_DDL": {
+      "objectDomain": "Tag",
+      "objectId": 23,
+      "objectName": "ACME_PROBE.GOVERNANCE.DATA_CATEGORY",
+      "operationType": "CREATE",
+      "properties": {}
+    },
+    "POLICIES_REFERENCED": [],
+    "PARENT_QUERY_ID": null,
+    "ROOT_QUERY_ID": null,
+    "EVENT_SOURCE": "snowflake_sql",
+    "ADDITIONAL_PROPERTIES": null,
+    "AGENTS_INFO": "[]",
+    "QUERY_TYPE": "CREATE_TAG",
+    "QUERY_TEXT": "create tag if not exists ACME_PROBE.governance.data_category\n/* {\"app\": \"dbt\", \"dbt_version\": \"1.12.7\", \"profile_name\": \"acme\", \"target_name\": \"account\", \"connection_name\": \"master\"} */",
+    "QUERY_TAG": "",
+    "EXECUTION_STATUS": "SUCCESS",
+    "END_TIME": "2026-12-12 10:21:51.242000+00:00"
+  },
+  {
+    "QUERY_ID": "01c904cd-0000-c736-0001-603a00086112",
+    "QUERY_START_TIME": "2026-12-12 10:21:51.309000+00:00",
+    "USER_NAME": "PROBE_USER",
+    "DIRECT_OBJECTS_ACCESSED": [],
+    "BASE_OBJECTS_ACCESSED": [],
+    "OBJECTS_MODIFIED": [],
+    "OBJECT_MODIFIED_BY_DDL": {
+      "objectDomain": "Tag",
+      "objectId": 24,
+      "objectName": "ACME_PROBE.GOVERNANCE.SUBJECT_TYPE",
+      "operationType": "CREATE",
+      "properties": {}
+    },
+    "POLICIES_REFERENCED": [],
+    "PARENT_QUERY_ID": null,
+    "ROOT_QUERY_ID": null,
+    "EVENT_SOURCE": "snowflake_sql",
+    "ADDITIONAL_PROPERTIES": null,
+    "AGENTS_INFO": "[]",
+    "QUERY_TYPE": "CREATE_TAG",
+    "QUERY_TEXT": "create tag if not exists ACME_PROBE.governance.subject_type\n/* {\"app\": \"dbt\", \"dbt_version\": \"1.12.7\", \"profile_name\": \"acme\", \"target_name\": \"account\", \"connection_name\": \"master\"} */",
+    "QUERY_TAG": "",
+    "EXECUTION_STATUS": "SUCCESS",
+    "END_TIME": "2026-12-12 10:21:51.354000+00:00"
+  },
+  {
+    "QUERY_ID": "01c904cd-0000-c781-0001-603a000880b6",
+    "QUERY_START_TIME": "2026-12-12 10:21:51.449000+00:00",
+    "USER_NAME": "PROBE_USER",
+    "DIRECT_OBJECTS_ACCESSED": [
+      {
+        "columns": [
+          {
+            "columnId": 20481,
+            "columnName": "CUSTOMER_ID"
+          }
+        ],
+        "objectDomain": "Table",
+        "objectId": 15362,
+        "objectName": "ACME_PROBE.ACME.CRM_CUSTOMERS"
+      }
+    ],
+    "BASE_OBJECTS_ACCESSED": [
+      {
+        "columns": [
+          {
+            "columnId": 20481,
+            "columnName": "CUSTOMER_ID"
+          }
+        ],
+        "objectDomain": "Table",
+        "objectId": 15362,
+        "objectName": "ACME_PROBE.ACME.CRM_CUSTOMERS"
+      }
+    ],
+    "OBJECTS_MODIFIED": [],
+    "OBJECT_MODIFIED_BY_DDL": null,
+    "POLICIES_REFERENCED": [],
+    "PARENT_QUERY_ID": null,
+    "ROOT_QUERY_ID": null,
+    "EVENT_SOURCE": "snowflake_sql",
+    "ADDITIONAL_PROPERTIES": null,
+    "AGENTS_INFO": "[]",
+    "QUERY_TYPE": "SELECT",
+    "QUERY_TEXT": "select\n      count(*) as failures,\n      count(*) != 0 as should_warn,\n      count(*) != 0 as should_error\n    from (\n      \n    \n  \n    \n    \n\n\n\nselect customer_id\nfrom ACME_PROBE.acme.crm_customers\nwhere customer_id is null\n\n\n\n  \n  \n      \n    ) dbt_internal_test\n/* {\"app\": \"dbt\", \"dbt_version\": \"1.12.7\", \"profile_name\": \"acme\", \"target_name\": \"account\", \"node_id\": \"test.acme.not_null_crm_customers_customer_id.2bde043546\"} */",
+    "QUERY_TAG": "",
+    "EXECUTION_STATUS": "SUCCESS",
+    "END_TIME": "2026-12-12 10:21:51.590000+00:00"
+  },
+  {
+    "QUERY_ID": "01c904cd-0000-c736-0001-603a00086116",
+    "QUERY_START_TIME": "2026-12-12 10:21:51.664000+00:00",
+    "USER_NAME": "PROBE_USER",
+    "DIRECT_OBJECTS_ACCESSED": [
+      {
+        "columns": [
+          {
+            "columnId": 20483,
+            "columnName": "EMAIL"
+          }
+        ],
+        "objectDomain": "Table",
+        "objectId": 15362,
+        "objectName": "ACME_PROBE.ACME.CRM_CUSTOMERS"
+      }
+    ],
+    "BASE_OBJECTS_ACCESSED": [
+      {
+        "columns": [
+          {
+            "columnId": 20483,
+            "columnName": "EMAIL"
+          }
+        ],
+        "objectDomain": "Table",
+        "objectId": 15362,
+        "objectName": "ACME_PROBE.ACME.CRM_CUSTOMERS"
+      }
+    ],
+    "OBJECTS_MODIFIED": [],
+    "OBJECT_MODIFIED_BY_DDL": null,
+    "POLICIES_REFERENCED": [],
+    "PARENT_QUERY_ID": null,
+    "ROOT_QUERY_ID": null,
+    "EVENT_SOURCE": "snowflake_sql",
+    "ADDITIONAL_PROPERTIES": null,
+    "AGENTS_INFO": "[]",
+    "QUERY_TYPE": "SELECT",
+    "QUERY_TEXT": "select\n      count(*) as failures,\n      count(*) != 0 as should_warn,\n      count(*) != 0 as should_error\n    from (\n      \n    \n  \n    \n    \n\n\n\nselect email\nfrom ACME_PROBE.acme.crm_customers\nwhere email is null\n\n\n\n  \n  \n      \n    ) dbt_internal_test\n/* {\"app\": \"dbt\", \"dbt_version\": \"1.12.7\", \"profile_name\": \"acme\", \"target_name\": \"account\", \"node_id\": \"test.acme.not_null_crm_customers_email.f1bd3e819b\"} */",
+    "QUERY_TAG": "",
+    "EXECUTION_STATUS": "SUCCESS",
+    "END_TIME": "2026-12-12 10:21:51.745000+00:00"
+  },
+  {
+    "QUERY_ID": "01c904cd-0000-c781-0001-603a000880ba",
+    "QUERY_START_TIME": "2026-12-12 10:21:51.823000+00:00",
+    "USER_NAME": "PROBE_USER",
+    "DIRECT_OBJECTS_ACCESSED": [
+      {
+        "columns": [
+          {
+            "columnId": 20481,
+            "columnName": "CUSTOMER_ID"
+          }
+        ],
+        "objectDomain": "Table",
+        "objectId": 15362,
+        "objectName": "ACME_PROBE.ACME.CRM_CUSTOMERS"
+      }
+    ],
+    "BASE_OBJECTS_ACCESSED": [
+      {
+        "columns": [
+          {
+            "columnId": 20481,
+            "columnName": "CUSTOMER_ID"
+          }
+        ],
+        "objectDomain": "Table",
+        "objectId": 15362,
+        "objectName": "ACME_PROBE.ACME.CRM_CUSTOMERS"
+      }
+    ],
+    "OBJECTS_MODIFIED": [],
+    "OBJECT_MODIFIED_BY_DDL": null,
+    "POLICIES_REFERENCED": [],
+    "PARENT_QUERY_ID": null,
+    "ROOT_QUERY_ID": null,
+    "EVENT_SOURCE": "snowflake_sql",
+    "ADDITIONAL_PROPERTIES": null,
+    "AGENTS_INFO": "[]",
+    "QUERY_TYPE": "SELECT",
+    "QUERY_TEXT": "select\n      count(*) as failures,\n      count(*) != 0 as should_warn,\n      count(*) != 0 as should_error\n    from (\n      \n    \n  \n    \n    \n\nselect\n    customer_id as unique_field,\n    count(*) as n_records\n\nfrom ACME_PROBE.acme.crm_customers\nwhere customer_id is not null\ngroup by customer_id\nhaving count(*) > 1\n\n\n\n  \n  \n      \n    ) dbt_internal_test\n/* {\"app\": \"dbt\", \"dbt_version\": \"1.12.7\", \"profile_name\": \"acme\", \"target_name\": \"account\", \"node_id\": \"test.acme.unique_crm_customers_customer_id.98557b1fe9\"} */",
+    "QUERY_TAG": "",
+    "EXECUTION_STATUS": "SUCCESS",
+    "END_TIME": "2026-12-12 10:21:51.900000+00:00"
+  },
+  {
+    "QUERY_ID": "01c904cd-0000-c736-0001-603a00086122",
+    "QUERY_START_TIME": "2026-12-12 10:21:56.054000+00:00",
+    "USER_NAME": "PROBE_USER",
+    "DIRECT_OBJECTS_ACCESSED": [],
+    "BASE_OBJECTS_ACCESSED": [],
+    "OBJECTS_MODIFIED": [],
+    "OBJECT_MODIFIED_BY_DDL": {
+      "objectDomain": "Schema",
+      "objectId": 183,
+      "objectName": "ACME_PROBE.GOVERNANCE",
+      "operationType": "CREATE",
+      "properties": {}
+    },
+    "POLICIES_REFERENCED": [],
+    "PARENT_QUERY_ID": null,
+    "ROOT_QUERY_ID": null,
+    "EVENT_SOURCE": "snowflake_sql",
+    "ADDITIONAL_PROPERTIES": null,
+    "AGENTS_INFO": "[]",
+    "QUERY_TYPE": "CREATE",
+    "QUERY_TEXT": "create schema if not exists ACME_PROBE.governance\n/* {\"app\": \"dbt\", \"dbt_version\": \"1.12.7\", \"profile_name\": \"acme\", \"target_name\": \"account\", \"connection_name\": \"master\"} */",
+    "QUERY_TAG": "",
+    "EXECUTION_STATUS": "SUCCESS",
+    "END_TIME": "2026-12-12 10:21:56.107000+00:00"
+  },
+  {
+    "QUERY_ID": "01c904cd-0000-c781-0001-603a000880c2",
+    "QUERY_START_TIME": "2026-12-12 10:21:56.169000+00:00",
+    "USER_NAME": "PROBE_USER",
+    "DIRECT_OBJECTS_ACCESSED": [],
+    "BASE_OBJECTS_ACCESSED": [],
+    "OBJECTS_MODIFIED": [],
+    "OBJECT_MODIFIED_BY_DDL": {
+      "objectDomain": "Tag",
+      "objectId": 25,
+      "objectName": "ACME_PROBE.GOVERNANCE.DATA_CATEGORY",
+      "operationType": "CREATE",
+      "properties": {}
+    },
+    "POLICIES_REFERENCED": [],
+    "PARENT_QUERY_ID": null,
+    "ROOT_QUERY_ID": null,
+    "EVENT_SOURCE": "snowflake_sql",
+    "ADDITIONAL_PROPERTIES": null,
+    "AGENTS_INFO": "[]",
+    "QUERY_TYPE": "CREATE_TAG",
+    "QUERY_TEXT": "create tag if not exists ACME_PROBE.governance.data_category\n/* {\"app\": \"dbt\", \"dbt_version\": \"1.12.7\", \"profile_name\": \"acme\", \"target_name\": \"account\", \"connection_name\": \"master\"} */",
+    "QUERY_TAG": "",
+    "EXECUTION_STATUS": "SUCCESS",
+    "END_TIME": "2026-12-12 10:21:56.214000+00:00"
+  },
+  {
+    "QUERY_ID": "01c904cd-0000-c75b-0001-603a000870ce",
+    "QUERY_START_TIME": "2026-12-12 10:21:56.278000+00:00",
+    "USER_NAME": "PROBE_USER",
+    "DIRECT_OBJECTS_ACCESSED": [],
+    "BASE_OBJECTS_ACCESSED": [],
+    "OBJECTS_MODIFIED": [],
+    "OBJECT_MODIFIED_BY_DDL": {
+      "objectDomain": "Tag",
+      "objectId": 26,
+      "objectName": "ACME_PROBE.GOVERNANCE.SUBJECT_TYPE",
+      "operationType": "CREATE",
+      "properties": {}
+    },
+    "POLICIES_REFERENCED": [],
+    "PARENT_QUERY_ID": null,
+    "ROOT_QUERY_ID": null,
+    "EVENT_SOURCE": "snowflake_sql",
+    "ADDITIONAL_PROPERTIES": null,
+    "AGENTS_INFO": "[]",
+    "QUERY_TYPE": "CREATE_TAG",
+    "QUERY_TEXT": "create tag if not exists ACME_PROBE.governance.subject_type\n/* {\"app\": \"dbt\", \"dbt_version\": \"1.12.7\", \"profile_name\": \"acme\", \"target_name\": \"account\", \"connection_name\": \"master\"} */",
+    "QUERY_TAG": "",
+    "EXECUTION_STATUS": "SUCCESS",
+    "END_TIME": "2026-12-12 10:21:56.318000+00:00"
+  },
+  {
+    "QUERY_ID": "01c904cd-0000-c781-0001-603a000880c6",
+    "QUERY_START_TIME": "2026-12-12 10:21:56.403000+00:00",
+    "USER_NAME": "PROBE_USER",
+    "DIRECT_OBJECTS_ACCESSED": [
+      {
+        "columns": [
+          {
+            "columnId": 18436,
+            "columnName": "GRANTED"
+          },
+          {
+            "columnId": 18435,
+            "columnName": "CHANNEL"
+          },
+          {
+            "columnId": 18433,
+            "columnName": "EVENT_ID"
+          },
+          {
+            "columnId": 18434,
+            "columnName": "CUSTOMER_ID"
+          },
+          {
+            "columnId": 18437,
+            "columnName": "RECORDED_ON"
+          }
+        ],
+        "objectDomain": "Table",
+        "objectId": 13314,
+        "objectName": "ACME_PROBE.RAW.CONSENT_EVENTS"
+      }
+    ],
+    "BASE_OBJECTS_ACCESSED": [
+      {
+        "columns": [
+          {
+            "columnId": 18436,
+            "columnName": "GRANTED"
+          },
+          {
+            "columnId": 18435,
+            "columnName": "CHANNEL"
+          },
+          {
+            "columnId": 18433,
+            "columnName": "EVENT_ID"
+          },
+          {
+            "columnId": 18434,
+            "columnName": "CUSTOMER_ID"
+          },
+          {
+            "columnId": 18437,
+            "columnName": "RECORDED_ON"
+          }
+        ],
+        "objectDomain": "Table",
+        "objectId": 13314,
+        "objectName": "ACME_PROBE.RAW.CONSENT_EVENTS"
+      }
+    ],
+    "OBJECTS_MODIFIED": [
+      {
+        "columns": [
+          {
+            "baseSources": [
+              {
+                "columnId": 18436,
+                "columnName": "GRANTED",
+                "objectDomain": "Table",
+                "objectId": 13314,
+                "objectName": "ACME_PROBE.RAW.CONSENT_EVENTS"
+              }
+            ],
+            "columnId": 19469,
+            "columnName": "GRANTED",
+            "directSources": [
+              {
+                "columnId": 18436,
+                "columnName": "GRANTED",
+                "objectDomain": "Table",
+                "objectId": 13314,
+                "objectName": "ACME_PROBE.RAW.CONSENT_EVENTS"
+              }
+            ]
+          },
+          {
+            "baseSources": [
+              {
+                "columnId": 18434,
+                "columnName": "CUSTOMER_ID",
+                "objectDomain": "Table",
+                "objectId": 13314,
+                "objectName": "ACME_PROBE.RAW.CONSENT_EVENTS"
+              }
+            ],
+            "columnId": 19467,
+            "columnName": "CUSTOMER_ID",
+            "directSources": [
+              {
+                "columnId": 18434,
+                "columnName": "CUSTOMER_ID",
+                "objectDomain": "Table",
+                "objectId": 13314,
+                "objectName": "ACME_PROBE.RAW.CONSENT_EVENTS"
+              }
+            ]
+          },
+          {
+            "baseSources": [
+              {
+                "columnId": 18435,
+                "columnName": "CHANNEL",
+                "objectDomain": "Table",
+                "objectId": 13314,
+                "objectName": "ACME_PROBE.RAW.CONSENT_EVENTS"
+              }
+            ],
+            "columnId": 19468,
+            "columnName": "CHANNEL",
+            "directSources": [
+              {
+                "columnId": 18435,
+                "columnName": "CHANNEL",
+                "objectDomain": "Table",
+                "objectId": 13314,
+                "objectName": "ACME_PROBE.RAW.CONSENT_EVENTS"
+              }
+            ]
+          },
+          {
+            "baseSources": [
+              {
+                "columnId": 18437,
+                "columnName": "RECORDED_ON",
+                "objectDomain": "Table",
+                "objectId": 13314,
+                "objectName": "ACME_PROBE.RAW.CONSENT_EVENTS"
+              }
+            ],
+            "columnId": 19470,
+            "columnName": "RECORDED_ON",
+            "directSources": [
+              {
+                "columnId": 18437,
+                "columnName": "RECORDED_ON",
+                "objectDomain": "Table",
+                "objectId": 13314,
+                "objectName": "ACME_PROBE.RAW.CONSENT_EVENTS"
+              }
+            ]
+          }
+        ],
+        "objectDomain": "Table",
+        "objectId": 14342,
+        "objectName": "ACME_PROBE.ACME.CRM_CONSENT_STATE"
+      }
+    ],
+    "OBJECT_MODIFIED_BY_DDL": {
+      "objectDomain": "Table",
+      "objectId": 14342,
+      "objectName": "ACME_PROBE.ACME.CRM_CONSENT_STATE",
+      "operationType": "REPLACE",
+      "properties": {
+        "columns": [
+          {
+            "objectId": 19468,
+            "objectName": "CHANNEL",
+            "subOperationType": "ADD"
+          },
+          {
+            "objectId": 19467,
+            "objectName": "CUSTOMER_ID",
+            "subOperationType": "ADD"
+          },
+          {
+            "objectId": 19469,
+            "objectName": "GRANTED",
+            "subOperationType": "ADD"
+          },
+          {
+            "objectId": 19470,
+            "objectName": "RECORDED_ON",
+            "subOperationType": "ADD"
+          }
+        ],
+        "creationMode": "CREATE"
+      }
+    },
+    "POLICIES_REFERENCED": [],
+    "PARENT_QUERY_ID": null,
+    "ROOT_QUERY_ID": null,
+    "EVENT_SOURCE": "snowflake_sql",
+    "ADDITIONAL_PROPERTIES": null,
+    "AGENTS_INFO": "[]",
+    "QUERY_TYPE": "CREATE_TABLE_AS_SELECT",
+    "QUERY_TEXT": "create or replace transient table ACME_PROBE.acme.crm_consent_state\n    \n    \n    \n    \n    \n\n    as (-- Each customer's latest consent per channel.\nselect customer_id, channel, granted::boolean as granted, recorded_on::date as recorded_on\nfrom (\n    select *, row_number() over (\n        partition by customer_id, channel order by recorded_on desc, event_id desc\n    ) as latest\n    from ACME_PROBE.raw.consent_events\n) ranked\nwhere latest = 1\n    )\n\n/* {\"app\": \"dbt\", \"dbt_version\": \"1.12.7\", \"profile_name\": \"acme\", \"target_name\": \"account\", \"node_id\": \"model.acme.crm_consent_state\"} */;",
+    "QUERY_TAG": "",
+    "EXECUTION_STATUS": "SUCCESS",
+    "END_TIME": "2026-12-12 10:21:56.862000+00:00"
+  },
+  {
+    "QUERY_ID": "01c904cd-0000-c736-0001-603a00086126",
+    "QUERY_START_TIME": "2026-12-12 10:21:57.009000+00:00",
+    "USER_NAME": "PROBE_USER",
+    "DIRECT_OBJECTS_ACCESSED": [
+      {
+        "columns": [
+          {
+            "columnId": 19461,
+            "columnName": "CITY"
+          },
+          {
+            "columnId": 19457,
+            "columnName": "CUSTOMER_ID"
+          },
+          {
+            "columnId": 19459,
+            "columnName": "EMAIL"
+          },
+          {
+            "columnId": 19462,
+            "columnName": "JOINED_ON"
+          },
+          {
+            "columnId": 19458,
+            "columnName": "NAME"
+          },
+          {
+            "columnId": 19460,
+            "columnName": "POSTCODE"
+          }
+        ],
+        "objectDomain": "Table",
+        "objectId": 14338,
+        "objectName": "ACME_PROBE.RAW.CUSTOMERS"
+      }
+    ],
+    "BASE_OBJECTS_ACCESSED": [
+      {
+        "columns": [
+          {
+            "columnId": 19461,
+            "columnName": "CITY"
+          },
+          {
+            "columnId": 19457,
+            "columnName": "CUSTOMER_ID"
+          },
+          {
+            "columnId": 19459,
+            "columnName": "EMAIL"
+          },
+          {
+            "columnId": 19462,
+            "columnName": "JOINED_ON"
+          },
+          {
+            "columnId": 19458,
+            "columnName": "NAME"
+          },
+          {
+            "columnId": 19460,
+            "columnName": "POSTCODE"
+          }
+        ],
+        "objectDomain": "Table",
+        "objectId": 14338,
+        "objectName": "ACME_PROBE.RAW.CUSTOMERS"
+      }
+    ],
+    "OBJECTS_MODIFIED": [
+      {
+        "columns": [
+          {
+            "baseSources": [
+              {
+                "columnId": 19457,
+                "columnName": "CUSTOMER_ID",
+                "objectDomain": "Table",
+                "objectId": 14338,
+                "objectName": "ACME_PROBE.RAW.CUSTOMERS"
+              }
+            ],
+            "columnId": 20493,
+            "columnName": "CUSTOMER_ID",
+            "directSources": [
+              {
+                "columnId": 19457,
+                "columnName": "CUSTOMER_ID",
+                "objectDomain": "Table",
+                "objectId": 14338,
+                "objectName": "ACME_PROBE.RAW.CUSTOMERS"
+              }
+            ]
+          },
+          {
+            "baseSources": [
+              {
+                "columnId": 19462,
+                "columnName": "JOINED_ON",
+                "objectDomain": "Table",
+                "objectId": 14338,
+                "objectName": "ACME_PROBE.RAW.CUSTOMERS"
+              }
+            ],
+            "columnId": 20498,
+            "columnName": "JOINED_ON",
+            "directSources": [
+              {
+                "columnId": 19462,
+                "columnName": "JOINED_ON",
+                "objectDomain": "Table",
+                "objectId": 14338,
+                "objectName": "ACME_PROBE.RAW.CUSTOMERS"
+              }
+            ]
+          },
+          {
+            "baseSources": [
+              {
+                "columnId": 19459,
+                "columnName": "EMAIL",
+                "objectDomain": "Table",
+                "objectId": 14338,
+                "objectName": "ACME_PROBE.RAW.CUSTOMERS"
+              }
+            ],
+            "columnId": 20495,
+            "columnName": "EMAIL",
+            "directSources": [
+              {
+                "columnId": 19459,
+                "columnName": "EMAIL",
+                "objectDomain": "Table",
+                "objectId": 14338,
+                "objectName": "ACME_PROBE.RAW.CUSTOMERS"
+              }
+            ]
+          },
+          {
+            "baseSources": [
+              {
+                "columnId": 19460,
+                "columnName": "POSTCODE",
+                "objectDomain": "Table",
+                "objectId": 14338,
+                "objectName": "ACME_PROBE.RAW.CUSTOMERS"
+              }
+            ],
+            "columnId": 20496,
+            "columnName": "POSTCODE",
+            "directSources": [
+              {
+                "columnId": 19460,
+                "columnName": "POSTCODE",
+                "objectDomain": "Table",
+                "objectId": 14338,
+                "objectName": "ACME_PROBE.RAW.CUSTOMERS"
+              }
+            ]
+          },
+          {
+            "baseSources": [
+              {
+                "columnId": 19461,
+                "columnName": "CITY",
+                "objectDomain": "Table",
+                "objectId": 14338,
+                "objectName": "ACME_PROBE.RAW.CUSTOMERS"
+              }
+            ],
+            "columnId": 20497,
+            "columnName": "CITY",
+            "directSources": [
+              {
+                "columnId": 19461,
+                "columnName": "CITY",
+                "objectDomain": "Table",
+                "objectId": 14338,
+                "objectName": "ACME_PROBE.RAW.CUSTOMERS"
+              }
+            ]
+          },
+          {
+            "baseSources": [
+              {
+                "columnId": 19458,
+                "columnName": "NAME",
+                "objectDomain": "Table",
+                "objectId": 14338,
+                "objectName": "ACME_PROBE.RAW.CUSTOMERS"
+              }
+            ],
+            "columnId": 20494,
+            "columnName": "NAME",
+            "directSources": [
+              {
+                "columnId": 19458,
+                "columnName": "NAME",
+                "objectDomain": "Table",
+                "objectId": 14338,
+                "objectName": "ACME_PROBE.RAW.CUSTOMERS"
+              }
+            ]
+          }
+        ],
+        "objectDomain": "Table",
+        "objectId": 15366,
+        "objectName": "ACME_PROBE.ACME.CRM_CUSTOMERS"
+      }
+    ],
+    "OBJECT_MODIFIED_BY_DDL": {
+      "objectDomain": "Table",
+      "objectId": 15366,
+      "objectName": "ACME_PROBE.ACME.CRM_CUSTOMERS",
+      "operationType": "REPLACE",
+      "properties": {
+        "columns": [
+          {
+            "objectId": 20497,
+            "objectName": "CITY",
+            "subOperationType": "ADD"
+          },
+          {
+            "objectId": 20493,
+            "objectName": "CUSTOMER_ID",
+            "subOperationType": "ADD"
+          },
+          {
+            "objectId": 20495,
+            "objectName": "EMAIL",
+            "subOperationType": "ADD"
+          },
+          {
+            "objectId": 20498,
+            "objectName": "JOINED_ON",
+            "subOperationType": "ADD"
+          },
+          {
+            "objectId": 20494,
+            "objectName": "NAME",
+            "subOperationType": "ADD"
+          },
+          {
+            "objectId": 20496,
+            "objectName": "POSTCODE",
+            "subOperationType": "ADD"
+          }
+        ],
+        "creationMode": "CREATE"
+      }
+    },
+    "POLICIES_REFERENCED": [],
+    "PARENT_QUERY_ID": null,
+    "ROOT_QUERY_ID": null,
+    "EVENT_SOURCE": "snowflake_sql",
+    "ADDITIONAL_PROPERTIES": null,
+    "AGENTS_INFO": "[]",
+    "QUERY_TYPE": "CREATE_TABLE_AS_SELECT",
+    "QUERY_TEXT": "create or replace transient table ACME_PROBE.acme.crm_customers\n    \n    \n    \n    \n    \n\n    as (-- The customer master: one row per customer, as the CRM domain keeps it.\nselect customer_id, name, email, postcode, city, joined_on::date as joined_on\nfrom ACME_PROBE.raw.customers\n    )\n\n/* {\"app\": \"dbt\", \"dbt_version\": \"1.12.7\", \"profile_name\": \"acme\", \"target_name\": \"account\", \"node_id\": \"model.acme.crm_customers\"} */;",
+    "QUERY_TAG": "",
+    "EXECUTION_STATUS": "SUCCESS",
+    "END_TIME": "2026-12-12 10:21:57.536000+00:00"
+  },
+  {
+    "QUERY_ID": "01c904cd-0000-c781-0001-603a000880ca",
+    "QUERY_START_TIME": "2026-12-12 10:21:57.594000+00:00",
+    "USER_NAME": "PROBE_USER",
+    "DIRECT_OBJECTS_ACCESSED": [],
+    "BASE_OBJECTS_ACCESSED": [],
+    "OBJECTS_MODIFIED": [],
+    "OBJECT_MODIFIED_BY_DDL": {
+      "objectDomain": "Table",
+      "objectId": 15366,
+      "objectName": "ACME_PROBE.ACME.CRM_CUSTOMERS",
+      "operationType": "ALTER",
+      "properties": {
+        "tags": [
+          {
+            "objectId": 19,
+            "objectName": "ACME_PROBE.GOVERNANCE.DATA_CATEGORY",
+            "subOperationType": "ADD",
+            "tagValue": "contact"
+          },
+          {
+            "objectId": 20,
+            "objectName": "ACME_PROBE.GOVERNANCE.SUBJECT_TYPE",
+            "subOperationType": "ADD",
+            "tagValue": "customer"
+          }
+        ]
+      }
+    },
+    "POLICIES_REFERENCED": [],
+    "PARENT_QUERY_ID": null,
+    "ROOT_QUERY_ID": null,
+    "EVENT_SOURCE": "snowflake_sql",
+    "ADDITIONAL_PROPERTIES": null,
+    "AGENTS_INFO": "[]",
+    "QUERY_TYPE": "ALTER_SET_TAG",
+    "QUERY_TEXT": "alter table ACME_PROBE.acme.crm_customers set tag ACME_PROBE.governance.data_category = 'contact', ACME_PROBE.governance.subject_type = 'customer'\n/* {\"app\": \"dbt\", \"dbt_version\": \"1.12.7\", \"profile_name\": \"acme\", \"target_name\": \"account\", \"node_id\": \"model.acme.crm_customers\"} */",
+    "QUERY_TAG": "",
+    "EXECUTION_STATUS": "SUCCESS",
+    "END_TIME": "2026-12-12 10:21:57.714000+00:00"
+  },
+  {
+    "QUERY_ID": "01c904cd-0000-c75b-0001-603a000870d2",
+    "QUERY_START_TIME": "2026-12-12 10:21:57.773000+00:00",
+    "USER_NAME": "PROBE_USER",
+    "DIRECT_OBJECTS_ACCESSED": [],
+    "BASE_OBJECTS_ACCESSED": [],
+    "OBJECTS_MODIFIED": [],
+    "OBJECT_MODIFIED_BY_DDL": {
+      "objectDomain": "Table",
+      "objectId": 15366,
+      "objectName": "ACME_PROBE.ACME.CRM_CUSTOMERS",
+      "operationType": "ALTER",
+      "properties": {
+        "columns": [
+          {
+            "objectId": 20495,
+            "objectName": "EMAIL",
+            "subOperationType": "ALTER",
+            "tags": [
+              {
+                "objectId": 19,
+                "objectName": "ACME_PROBE.GOVERNANCE.DATA_CATEGORY",
+                "subOperationType": "ADD",
+                "tagValue": "contact"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "POLICIES_REFERENCED": [],
+    "PARENT_QUERY_ID": null,
+    "ROOT_QUERY_ID": null,
+    "EVENT_SOURCE": "snowflake_sql",
+    "ADDITIONAL_PROPERTIES": null,
+    "AGENTS_INFO": "[]",
+    "QUERY_TYPE": "ALTER_SET_TAG",
+    "QUERY_TEXT": "alter table ACME_PROBE.acme.crm_customers modify column email set tag ACME_PROBE.governance.data_category = 'contact'\n/* {\"app\": \"dbt\", \"dbt_version\": \"1.12.7\", \"profile_name\": \"acme\", \"target_name\": \"account\", \"node_id\": \"model.acme.crm_customers\"} */",
+    "QUERY_TAG": "",
+    "EXECUTION_STATUS": "SUCCESS",
+    "END_TIME": "2026-12-12 10:21:57.884000+00:00"
+  },
+  {
+    "QUERY_ID": "01c904cd-0000-c781-0001-603a000880ce",
+    "QUERY_START_TIME": "2026-12-12 10:21:57.953000+00:00",
+    "USER_NAME": "PROBE_USER",
+    "DIRECT_OBJECTS_ACCESSED": [
+      {
+        "columns": [
+          {
+            "columnId": 18440,
+            "columnName": "AMOUNT_EUR"
+          },
+          {
+            "columnId": 18438,
+            "columnName": "ORDER_ID"
+          },
+          {
+            "columnId": 18441,
+            "columnName": "ORDERED_ON"
+          },
+          {
+            "columnId": 18439,
+            "columnName": "CUSTOMER_ID"
+          }
+        ],
+        "objectDomain": "Table",
+        "objectId": 13316,
+        "objectName": "ACME_PROBE.RAW.ORDERS"
+      },
+      {
+        "columns": [
+          {
+            "columnId": 20495,
+            "columnName": "EMAIL"
+          },
+          {
+            "columnId": 20493,
+            "columnName": "CUSTOMER_ID"
+          },
+          {
+            "columnId": 20494,
+            "columnName": "NAME"
+          }
+        ],
+        "joinObjects": [
+          {
+            "joinType": "INNER_JOIN",
+            "node": {
+              "objectDomain": "Table",
+              "objectId": 13316,
+              "objectName": "ACME_PROBE.RAW.ORDERS"
+            }
+          }
+        ],
+        "objectDomain": "Table",
+        "objectId": 15366,
+        "objectName": "ACME_PROBE.ACME.CRM_CUSTOMERS"
+      }
+    ],
+    "BASE_OBJECTS_ACCESSED": [
+      {
+        "columns": [
+          {
+            "columnId": 18440,
+            "columnName": "AMOUNT_EUR"
+          },
+          {
+            "columnId": 18438,
+            "columnName": "ORDER_ID"
+          },
+          {
+            "columnId": 18441,
+            "columnName": "ORDERED_ON"
+          },
+          {
+            "columnId": 18439,
+            "columnName": "CUSTOMER_ID"
+          }
+        ],
+        "objectDomain": "Table",
+        "objectId": 13316,
+        "objectName": "ACME_PROBE.RAW.ORDERS"
+      },
+      {
+        "columns": [
+          {
+            "columnId": 20495,
+            "columnName": "EMAIL"
+          },
+          {
+            "columnId": 20493,
+            "columnName": "CUSTOMER_ID"
+          },
+          {
+            "columnId": 20494,
+            "columnName": "NAME"
+          }
+        ],
+        "objectDomain": "Table",
+        "objectId": 15366,
+        "objectName": "ACME_PROBE.ACME.CRM_CUSTOMERS"
+      }
+    ],
+    "OBJECTS_MODIFIED": [
+      {
+        "columns": [
+          {
+            "baseSources": [
+              {
+                "columnId": 18441,
+                "columnName": "ORDERED_ON",
+                "objectDomain": "Table",
+                "objectId": 13316,
+                "objectName": "ACME_PROBE.RAW.ORDERS"
+              }
+            ],
+            "columnId": 19476,
+            "columnName": "ORDERED_ON",
+            "directSources": [
+              {
+                "columnId": 18441,
+                "columnName": "ORDERED_ON",
+                "objectDomain": "Table",
+                "objectId": 13316,
+                "objectName": "ACME_PROBE.RAW.ORDERS"
+              }
+            ]
+          },
+          {
+            "baseSources": [
+              {
+                "columnId": 18440,
+                "columnName": "AMOUNT_EUR",
+                "objectDomain": "Table",
+                "objectId": 13316,
+                "objectName": "ACME_PROBE.RAW.ORDERS"
+              }
+            ],
+            "columnId": 19475,
+            "columnName": "AMOUNT_EUR",
+            "directSources": [
+              {
+                "columnId": 18440,
+                "columnName": "AMOUNT_EUR",
+                "objectDomain": "Table",
+                "objectId": 13316,
+                "objectName": "ACME_PROBE.RAW.ORDERS"
+              }
+            ]
+          },
+          {
+            "baseSources": [
+              {
+                "columnId": 20494,
+                "columnName": "NAME",
+                "objectDomain": "Table",
+                "objectId": 15366,
+                "objectName": "ACME_PROBE.ACME.CRM_CUSTOMERS"
+              }
+            ],
+            "columnId": 19473,
+            "columnName": "NAME",
+            "directSources": [
+              {
+                "columnId": 20494,
+                "columnName": "NAME",
+                "objectDomain": "Table",
+                "objectId": 15366,
+                "objectName": "ACME_PROBE.ACME.CRM_CUSTOMERS"
+              }
+            ]
+          },
+          {
+            "baseSources": [
+              {
+                "columnId": 18438,
+                "columnName": "ORDER_ID",
+                "objectDomain": "Table",
+                "objectId": 13316,
+                "objectName": "ACME_PROBE.RAW.ORDERS"
+              }
+            ],
+            "columnId": 19471,
+            "columnName": "ORDER_ID",
+            "directSources": [
+              {
+                "columnId": 18438,
+                "columnName": "ORDER_ID",
+                "objectDomain": "Table",
+                "objectId": 13316,
+                "objectName": "ACME_PROBE.RAW.ORDERS"
+              }
+            ]
+          },
+          {
+            "baseSources": [
+              {
+                "columnId": 20495,
+                "columnName": "EMAIL",
+                "objectDomain": "Table",
+                "objectId": 15366,
+                "objectName": "ACME_PROBE.ACME.CRM_CUSTOMERS"
+              }
+            ],
+            "columnId": 19474,
+            "columnName": "EMAIL",
+            "directSources": [
+              {
+                "columnId": 20495,
+                "columnName": "EMAIL",
+                "objectDomain": "Table",
+                "objectId": 15366,
+                "objectName": "ACME_PROBE.ACME.CRM_CUSTOMERS"
+              }
+            ]
+          },
+          {
+            "baseSources": [
+              {
+                "columnId": 18439,
+                "columnName": "CUSTOMER_ID",
+                "objectDomain": "Table",
+                "objectId": 13316,
+                "objectName": "ACME_PROBE.RAW.ORDERS"
+              }
+            ],
+            "columnId": 19472,
+            "columnName": "CUSTOMER_ID",
+            "directSources": [
+              {
+                "columnId": 18439,
+                "columnName": "CUSTOMER_ID",
+                "objectDomain": "Table",
+                "objectId": 13316,
+                "objectName": "ACME_PROBE.RAW.ORDERS"
+              }
+            ]
+          }
+        ],
+        "objectDomain": "Table",
+        "objectId": 14344,
+        "objectName": "ACME_PROBE.ACME.BILLING_INVOICES"
+      }
+    ],
+    "OBJECT_MODIFIED_BY_DDL": {
+      "objectDomain": "Table",
+      "objectId": 14344,
+      "objectName": "ACME_PROBE.ACME.BILLING_INVOICES",
+      "operationType": "REPLACE",
+      "properties": {
+        "columns": [
+          {
+            "objectId": 19475,
+            "objectName": "AMOUNT_EUR",
+            "subOperationType": "ADD"
+          },
+          {
+            "objectId": 19472,
+            "objectName": "CUSTOMER_ID",
+            "subOperationType": "ADD"
+          },
+          {
+            "objectId": 19474,
+            "objectName": "EMAIL",
+            "subOperationType": "ADD"
+          },
+          {
+            "objectId": 19473,
+            "objectName": "NAME",
+            "subOperationType": "ADD"
+          },
+          {
+            "objectId": 19476,
+            "objectName": "ORDERED_ON",
+            "subOperationType": "ADD"
+          },
+          {
+            "objectId": 19471,
+            "objectName": "ORDER_ID",
+            "subOperationType": "ADD"
+          }
+        ],
+        "creationMode": "CREATE"
+      }
+    },
+    "POLICIES_REFERENCED": [],
+    "PARENT_QUERY_ID": null,
+    "ROOT_QUERY_ID": null,
+    "EVENT_SOURCE": "snowflake_sql",
+    "ADDITIONAL_PROPERTIES": null,
+    "AGENTS_INFO": "[]",
+    "QUERY_TYPE": "CREATE_TABLE_AS_SELECT",
+    "QUERY_TEXT": "create or replace transient table ACME_PROBE.acme.billing_invoices\n    \n    \n    \n    \n    \n\n    as (-- One invoice line per order, joined to the customer it is addressed to.\nselect o.order_id, o.customer_id, c.name, c.email, o.amount_eur::numeric(10, 2) as amount_eur,\n       o.ordered_on::date as ordered_on\nfrom ACME_PROBE.raw.orders o\njoin ACME_PROBE.acme.crm_customers c using (customer_id)\n    )\n\n/* {\"app\": \"dbt\", \"dbt_version\": \"1.12.7\", \"profile_name\": \"acme\", \"target_name\": \"account\", \"node_id\": \"model.acme.billing_invoices\"} */;",
+    "QUERY_TAG": "",
+    "EXECUTION_STATUS": "SUCCESS",
+    "END_TIME": "2026-12-12 10:21:58.540000+00:00"
+  },
+  {
+    "QUERY_ID": "01c904cd-0000-c736-0001-603a0008612a",
+    "QUERY_START_TIME": "2026-12-12 10:21:58.629000+00:00",
+    "USER_NAME": "PROBE_USER",
+    "DIRECT_OBJECTS_ACCESSED": [
+      {
+        "columns": [
+          {
+            "columnId": 20495,
+            "columnName": "EMAIL"
+          },
+          {
+            "columnId": 20493,
+            "columnName": "CUSTOMER_ID"
+          }
+        ],
+        "objectDomain": "Table",
+        "objectId": 15366,
+        "objectName": "ACME_PROBE.ACME.CRM_CUSTOMERS"
+      },
+      {
+        "columns": [
+          {
+            "columnId": 19472,
+            "columnName": "CUSTOMER_ID"
+          },
+          {
+            "columnId": 19475,
+            "columnName": "AMOUNT_EUR"
+          }
+        ],
+        "joinObjects": [
+          {
+            "joinType": "LEFT_OUTER_JOIN",
+            "node": {
+              "objectDomain": "Table",
+              "objectId": 15366,
+              "objectName": "ACME_PROBE.ACME.CRM_CUSTOMERS"
+            }
+          }
+        ],
+        "objectDomain": "Table",
+        "objectId": 14344,
+        "objectName": "ACME_PROBE.ACME.BILLING_INVOICES"
+      }
+    ],
+    "BASE_OBJECTS_ACCESSED": [
+      {
+        "columns": [
+          {
+            "columnId": 20495,
+            "columnName": "EMAIL"
+          },
+          {
+            "columnId": 20493,
+            "columnName": "CUSTOMER_ID"
+          }
+        ],
+        "objectDomain": "Table",
+        "objectId": 15366,
+        "objectName": "ACME_PROBE.ACME.CRM_CUSTOMERS"
+      },
+      {
+        "columns": [
+          {
+            "columnId": 19472,
+            "columnName": "CUSTOMER_ID"
+          },
+          {
+            "columnId": 19475,
+            "columnName": "AMOUNT_EUR"
+          }
+        ],
+        "objectDomain": "Table",
+        "objectId": 14344,
+        "objectName": "ACME_PROBE.ACME.BILLING_INVOICES"
+      }
+    ],
+    "OBJECTS_MODIFIED": [
+      {
+        "columns": [
+          {
+            "baseSources": [
+              {
+                "columnId": 20495,
+                "columnName": "EMAIL",
+                "objectDomain": "Table",
+                "objectId": 15366,
+                "objectName": "ACME_PROBE.ACME.CRM_CUSTOMERS"
+              }
+            ],
+            "columnId": 20500,
+            "columnName": "EMAIL",
+            "directSources": [
+              {
+                "columnId": 20495,
+                "columnName": "EMAIL",
+                "objectDomain": "Table",
+                "objectId": 15366,
+                "objectName": "ACME_PROBE.ACME.CRM_CUSTOMERS"
+              }
+            ]
+          },
+          {
+            "baseSources": [],
+            "columnId": 20501,
+            "columnName": "SPEND_BAND",
+            "directSources": []
+          },
+          {
+            "baseSources": [
+              {
+                "columnId": 20493,
+                "columnName": "CUSTOMER_ID",
+                "objectDomain": "Table",
+                "objectId": 15366,
+                "objectName": "ACME_PROBE.ACME.CRM_CUSTOMERS"
+              }
+            ],
+            "columnId": 20499,
+            "columnName": "CUSTOMER_ID",
+            "directSources": [
+              {
+                "columnId": 20493,
+                "columnName": "CUSTOMER_ID",
+                "objectDomain": "Table",
+                "objectId": 15366,
+                "objectName": "ACME_PROBE.ACME.CRM_CUSTOMERS"
+              }
+            ]
+          }
+        ],
+        "objectDomain": "Table",
+        "objectId": 15368,
+        "objectName": "ACME_PROBE.ACME.CRM_CUSTOMER_SEGMENTS"
+      }
+    ],
+    "OBJECT_MODIFIED_BY_DDL": {
+      "objectDomain": "Table",
+      "objectId": 15368,
+      "objectName": "ACME_PROBE.ACME.CRM_CUSTOMER_SEGMENTS",
+      "operationType": "REPLACE",
+      "properties": {
+        "columns": [
+          {
+            "objectId": 20499,
+            "objectName": "CUSTOMER_ID",
+            "subOperationType": "ADD"
+          },
+          {
+            "objectId": 20500,
+            "objectName": "EMAIL",
+            "subOperationType": "ADD"
+          },
+          {
+            "objectId": 20501,
+            "objectName": "SPEND_BAND",
+            "subOperationType": "ADD"
+          }
+        ],
+        "creationMode": "CREATE"
+      }
+    },
+    "POLICIES_REFERENCED": [],
+    "PARENT_QUERY_ID": null,
+    "ROOT_QUERY_ID": null,
+    "EVENT_SOURCE": "snowflake_sql",
+    "ADDITIONAL_PROPERTIES": null,
+    "AGENTS_INFO": "[]",
+    "QUERY_TYPE": "CREATE_TABLE_AS_SELECT",
+    "QUERY_TEXT": "create or replace transient table ACME_PROBE.acme.crm_customer_segments\n    \n    \n    \n    \n    \n\n    as (-- Each customer's spend band, for marketing to target. Added on day 6 of the\n-- fortnight (lab/scenario.yaml): before then the DAG leaves it out of the run.\nselect c.customer_id, c.email,\n       case when coalesce(sum(i.amount_eur), 0) >= 100 then 'high' else 'standard' end\n           as spend_band\nfrom ACME_PROBE.acme.crm_customers c\nleft join ACME_PROBE.acme.billing_invoices i using (customer_id)\ngroup by c.customer_id, c.email\n    )\n\n/* {\"app\": \"dbt\", \"dbt_version\": \"1.12.7\", \"profile_name\": \"acme\", \"target_name\": \"account\", \"node_id\": \"model.acme.crm_customer_segments\"} */;",
+    "QUERY_TAG": "",
+    "EXECUTION_STATUS": "SUCCESS",
+    "END_TIME": "2026-12-12 10:21:59.364000+00:00"
+  },
+  {
+    "QUERY_ID": "01c904cf-0000-c781-0001-603a000880d6",
+    "QUERY_START_TIME": "2026-12-12 10:23:03.123000+00:00",
+    "USER_NAME": "PROBE_USER",
+    "DIRECT_OBJECTS_ACCESSED": [],
+    "BASE_OBJECTS_ACCESSED": [],
+    "OBJECTS_MODIFIED": [],
+    "OBJECT_MODIFIED_BY_DDL": {
+      "objectDomain": "Schema",
+      "objectId": 185,
+      "objectName": "ACME_PROBE.BI",
+      "operationType": "CREATE",
+      "properties": {}
+    },
+    "POLICIES_REFERENCED": [],
+    "PARENT_QUERY_ID": null,
+    "ROOT_QUERY_ID": null,
+    "EVENT_SOURCE": "snowflake_sql",
+    "ADDITIONAL_PROPERTIES": null,
+    "AGENTS_INFO": "[]",
+    "QUERY_TYPE": "CREATE",
+    "QUERY_TEXT": "CREATE SCHEMA IF NOT EXISTS ACME_PROBE.BI",
+    "QUERY_TAG": "qedro#76 create_schema",
+    "EXECUTION_STATUS": "SUCCESS",
+    "END_TIME": "2026-12-12 10:23:03.185000+00:00"
+  },
+  {
+    "QUERY_ID": "01c904cf-0000-c736-0001-603a0008614a",
+    "QUERY_START_TIME": "2026-12-12 10:23:03.370000+00:00",
+    "USER_NAME": "PROBE_USER",
+    "DIRECT_OBJECTS_ACCESSED": [
+      {
+        "columns": [
+          {
+            "columnId": 20493,
+            "columnName": "CUSTOMER_ID"
+          },
+          {
+            "columnId": 20497,
+            "columnName": "CITY"
+          }
+        ],
+        "objectDomain": "Table",
+        "objectId": 15366,
+        "objectName": "ACME_PROBE.ACME.CRM_CUSTOMERS"
+      },
+      {
+        "columns": [
+          {
+            "columnId": 19472,
+            "columnName": "CUSTOMER_ID"
+          },
+          {
+            "columnId": 19475,
+            "columnName": "AMOUNT_EUR"
+          },
+          {
+            "columnId": 19474,
+            "columnName": "EMAIL"
+          }
+        ],
+        "objectDomain": "Table",
+        "objectId": 14344,
+        "objectName": "ACME_PROBE.ACME.BILLING_INVOICES"
+      }
+    ],
+    "BASE_OBJECTS_ACCESSED": [
+      {
+        "columns": [
+          {
+            "columnId": 20493,
+            "columnName": "CUSTOMER_ID"
+          },
+          {
+            "columnId": 20497,
+            "columnName": "CITY"
+          }
+        ],
+        "objectDomain": "Table",
+        "objectId": 15366,
+        "objectName": "ACME_PROBE.ACME.CRM_CUSTOMERS"
+      },
+      {
+        "columns": [
+          {
+            "columnId": 19472,
+            "columnName": "CUSTOMER_ID"
+          },
+          {
+            "columnId": 19475,
+            "columnName": "AMOUNT_EUR"
+          },
+          {
+            "columnId": 19474,
+            "columnName": "EMAIL"
+          }
+        ],
+        "objectDomain": "Table",
+        "objectId": 14344,
+        "objectName": "ACME_PROBE.ACME.BILLING_INVOICES"
+      }
+    ],
+    "OBJECTS_MODIFIED": [
+      {
+        "columns": [
+          {
+            "baseSources": [
+              {
+                "columnId": 19472,
+                "columnName": "CUSTOMER_ID",
+                "objectDomain": "Table",
+                "objectId": 14344,
+                "objectName": "ACME_PROBE.ACME.BILLING_INVOICES"
+              }
+            ],
+            "columnId": 20502,
+            "columnName": "CUSTOMER_ID",
+            "directSources": [
+              {
+                "columnId": 19472,
+                "columnName": "CUSTOMER_ID",
+                "objectDomain": "Table",
+                "objectId": 14344,
+                "objectName": "ACME_PROBE.ACME.BILLING_INVOICES"
+              }
+            ]
+          },
+          {
+            "baseSources": [
+              {
+                "columnId": 19475,
+                "columnName": "AMOUNT_EUR",
+                "objectDomain": "Table",
+                "objectId": 14344,
+                "objectName": "ACME_PROBE.ACME.BILLING_INVOICES"
+              }
+            ],
+            "columnId": 20504,
+            "columnName": "REVENUE_EUR",
+            "directSources": [
+              {
+                "columnId": 19475,
+                "columnName": "AMOUNT_EUR",
+                "objectDomain": "Table",
+                "objectId": 14344,
+                "objectName": "ACME_PROBE.ACME.BILLING_INVOICES"
+              }
+            ]
+          },
+          {
+            "baseSources": [],
+            "columnId": 20505,
+            "columnName": "ORDERS",
+            "directSources": []
+          },
+          {
+            "baseSources": [
+              {
+                "columnId": 20497,
+                "columnName": "CITY",
+                "objectDomain": "Table",
+                "objectId": 15366,
+                "objectName": "ACME_PROBE.ACME.CRM_CUSTOMERS"
+              }
+            ],
+            "columnId": 20506,
+            "columnName": "CITY",
+            "directSources": [
+              {
+                "columnId": 20497,
+                "columnName": "CITY",
+                "objectDomain": "Table",
+                "objectId": 15366,
+                "objectName": "ACME_PROBE.ACME.CRM_CUSTOMERS"
+              }
+            ]
+          },
+          {
+            "baseSources": [
+              {
+                "columnId": 19474,
+                "columnName": "EMAIL",
+                "objectDomain": "Table",
+                "objectId": 14344,
+                "objectName": "ACME_PROBE.ACME.BILLING_INVOICES"
+              }
+            ],
+            "columnId": 20503,
+            "columnName": "EMAIL",
+            "directSources": [
+              {
+                "columnId": 19474,
+                "columnName": "EMAIL",
+                "objectDomain": "Table",
+                "objectId": 14344,
+                "objectName": "ACME_PROBE.ACME.BILLING_INVOICES"
+              }
+            ]
+          }
+        ],
+        "objectDomain": "Table",
+        "objectId": 15370,
+        "objectName": "ACME_PROBE.BI.REVENUE_BY_CUSTOMER"
+      }
+    ],
+    "OBJECT_MODIFIED_BY_DDL": {
+      "objectDomain": "Table",
+      "objectId": 15370,
+      "objectName": "ACME_PROBE.BI.REVENUE_BY_CUSTOMER",
+      "operationType": "CREATE",
+      "properties": {
+        "columns": [
+          {
+            "objectId": 20506,
+            "objectName": "CITY",
+            "subOperationType": "ADD"
+          },
+          {
+            "objectId": 20502,
+            "objectName": "CUSTOMER_ID",
+            "subOperationType": "ADD"
+          },
+          {
+            "objectId": 20503,
+            "objectName": "EMAIL",
+            "subOperationType": "ADD"
+          },
+          {
+            "objectId": 20505,
+            "objectName": "ORDERS",
+            "subOperationType": "ADD"
+          },
+          {
+            "objectId": 20504,
+            "objectName": "REVENUE_EUR",
+            "subOperationType": "ADD"
+          }
+        ],
+        "creationMode": "CREATE"
+      }
+    },
+    "POLICIES_REFERENCED": [],
+    "PARENT_QUERY_ID": null,
+    "ROOT_QUERY_ID": null,
+    "EVENT_SOURCE": "snowflake_sql",
+    "ADDITIONAL_PROPERTIES": null,
+    "AGENTS_INFO": "[]",
+    "QUERY_TYPE": "CREATE_TABLE_AS_SELECT",
+    "QUERY_TEXT": "CREATE OR REPLACE TABLE ACME_PROBE.BI.revenue_by_customer AS SELECT r.*, c.city FROM (SELECT customer_id, email, sum(amount_eur) AS revenue_eur, count(*) AS orders FROM ACME_PROBE.ACME.billing_invoices GROUP BY customer_id, email) r JOIN ACME_PROBE.ACME.crm_customers c USING (customer_id)",
+    "QUERY_TAG": "qedro#76 revenue_by_customer",
+    "EXECUTION_STATUS": "SUCCESS",
+    "END_TIME": "2026-12-12 10:23:04.212000+00:00"
+  },
+  {
+    "QUERY_ID": "01c904cf-0000-c75b-0001-603a000870e2",
+    "QUERY_START_TIME": "2026-12-12 10:23:04.373000+00:00",
+    "USER_NAME": "PROBE_USER",
+    "DIRECT_OBJECTS_ACCESSED": [
+      {
+        "columns": [
+          {
+            "columnId": 20493,
+            "columnName": "CUSTOMER_ID"
+          },
+          {
+            "columnId": 20497,
+            "columnName": "CITY"
+          }
+        ],
+        "objectDomain": "Table",
+        "objectId": 15366,
+        "objectName": "ACME_PROBE.ACME.CRM_CUSTOMERS"
+      },
+      {
+        "columns": [
+          {
+            "columnId": 20502,
+            "columnName": "CUSTOMER_ID"
+          }
+        ],
+        "objectDomain": "Table",
+        "objectId": 15370,
+        "objectName": "ACME_PROBE.BI.REVENUE_BY_CUSTOMER"
+      },
+      {
+        "columns": [
+          {
+            "columnId": 19472,
+            "columnName": "CUSTOMER_ID"
+          },
+          {
+            "columnId": 19475,
+            "columnName": "AMOUNT_EUR"
+          },
+          {
+            "columnId": 19474,
+            "columnName": "EMAIL"
+          }
+        ],
+        "objectDomain": "Table",
+        "objectId": 14344,
+        "objectName": "ACME_PROBE.ACME.BILLING_INVOICES"
+      }
+    ],
+    "BASE_OBJECTS_ACCESSED": [
+      {
+        "columns": [
+          {
+            "columnId": 20493,
+            "columnName": "CUSTOMER_ID"
+          },
+          {
+            "columnId": 20497,
+            "columnName": "CITY"
+          }
+        ],
+        "objectDomain": "Table",
+        "objectId": 15366,
+        "objectName": "ACME_PROBE.ACME.CRM_CUSTOMERS"
+      },
+      {
+        "columns": [
+          {
+            "columnId": 20502,
+            "columnName": "CUSTOMER_ID"
+          }
+        ],
+        "objectDomain": "Table",
+        "objectId": 15370,
+        "objectName": "ACME_PROBE.BI.REVENUE_BY_CUSTOMER"
+      },
+      {
+        "columns": [
+          {
+            "columnId": 19472,
+            "columnName": "CUSTOMER_ID"
+          },
+          {
+            "columnId": 19475,
+            "columnName": "AMOUNT_EUR"
+          },
+          {
+            "columnId": 19474,
+            "columnName": "EMAIL"
+          }
+        ],
+        "objectDomain": "Table",
+        "objectId": 14344,
+        "objectName": "ACME_PROBE.ACME.BILLING_INVOICES"
+      }
+    ],
+    "OBJECTS_MODIFIED": [
+      {
+        "columns": [
+          {
+            "baseSources": [
+              {
+                "columnId": 19472,
+                "columnName": "CUSTOMER_ID",
+                "objectDomain": "Table",
+                "objectId": 14344,
+                "objectName": "ACME_PROBE.ACME.BILLING_INVOICES"
+              }
+            ],
+            "columnId": 20502,
+            "columnName": "CUSTOMER_ID",
+            "directSources": [
+              {
+                "columnId": 19472,
+                "columnName": "CUSTOMER_ID",
+                "objectDomain": "Table",
+                "objectId": 14344,
+                "objectName": "ACME_PROBE.ACME.BILLING_INVOICES"
+              }
+            ]
+          },
+          {
+            "baseSources": [
+              {
+                "columnId": 19475,
+                "columnName": "AMOUNT_EUR",
+                "objectDomain": "Table",
+                "objectId": 14344,
+                "objectName": "ACME_PROBE.ACME.BILLING_INVOICES"
+              }
+            ],
+            "columnId": 20504,
+            "columnName": "REVENUE_EUR",
+            "directSources": [
+              {
+                "columnId": 19475,
+                "columnName": "AMOUNT_EUR",
+                "objectDomain": "Table",
+                "objectId": 14344,
+                "objectName": "ACME_PROBE.ACME.BILLING_INVOICES"
+              }
+            ]
+          },
+          {
+            "baseSources": [],
+            "columnId": 20505,
+            "columnName": "ORDERS",
+            "directSources": []
+          },
+          {
+            "baseSources": [
+              {
+                "columnId": 20497,
+                "columnName": "CITY",
+                "objectDomain": "Table",
+                "objectId": 15366,
+                "objectName": "ACME_PROBE.ACME.CRM_CUSTOMERS"
+              }
+            ],
+            "columnId": 20506,
+            "columnName": "CITY",
+            "directSources": [
+              {
+                "columnId": 20497,
+                "columnName": "CITY",
+                "objectDomain": "Table",
+                "objectId": 15366,
+                "objectName": "ACME_PROBE.ACME.CRM_CUSTOMERS"
+              }
+            ]
+          },
+          {
+            "baseSources": [
+              {
+                "columnId": 19474,
+                "columnName": "EMAIL",
+                "objectDomain": "Table",
+                "objectId": 14344,
+                "objectName": "ACME_PROBE.ACME.BILLING_INVOICES"
+              }
+            ],
+            "columnId": 20503,
+            "columnName": "EMAIL",
+            "directSources": [
+              {
+                "columnId": 19474,
+                "columnName": "EMAIL",
+                "objectDomain": "Table",
+                "objectId": 14344,
+                "objectName": "ACME_PROBE.ACME.BILLING_INVOICES"
+              }
+            ]
+          }
+        ],
+        "objectDomain": "Table",
+        "objectId": 15370,
+        "objectName": "ACME_PROBE.BI.REVENUE_BY_CUSTOMER"
+      }
+    ],
+    "OBJECT_MODIFIED_BY_DDL": null,
+    "POLICIES_REFERENCED": [],
+    "PARENT_QUERY_ID": null,
+    "ROOT_QUERY_ID": null,
+    "EVENT_SOURCE": "snowflake_sql",
+    "ADDITIONAL_PROPERTIES": null,
+    "AGENTS_INFO": "[]",
+    "QUERY_TYPE": "MERGE",
+    "QUERY_TEXT": "MERGE INTO ACME_PROBE.BI.revenue_by_customer t USING (SELECT r.*, c.city FROM (SELECT customer_id, email, sum(amount_eur) AS revenue_eur, count(*) AS orders FROM ACME_PROBE.ACME.billing_invoices GROUP BY customer_id, email) r JOIN ACME_PROBE.ACME.crm_customers c USING (customer_id)) s ON t.customer_id = s.customer_id WHEN MATCHED THEN UPDATE SET t.email = s.email, t.revenue_eur = s.revenue_eur, t.orders = s.orders, t.city = s.city WHEN NOT MATCHED THEN INSERT (customer_id, email, revenue_eur, orders, city) VALUES (s.customer_id, s.email, s.revenue_eur, s.orders, s.city)",
+    "QUERY_TAG": "qedro#76 revenue_refresh",
+    "EXECUTION_STATUS": "SUCCESS",
+    "END_TIME": "2026-12-12 10:23:05.109000+00:00"
+  },
+  {
+    "QUERY_ID": "01c904cf-0000-c781-0001-603a000880de",
+    "QUERY_START_TIME": "2026-12-12 10:23:05.444000+00:00",
+    "USER_NAME": "PROBE_USER",
+    "DIRECT_OBJECTS_ACCESSED": [
+      {
+        "columns": [
+          {
+            "columnId": 20504,
+            "columnName": "REVENUE_EUR"
+          },
+          {
+            "columnId": 20506,
+            "columnName": "CITY"
+          },
+          {
+            "columnId": 20502,
+            "columnName": "CUSTOMER_ID"
+          }
+        ],
+        "objectDomain": "Table",
+        "objectId": 15370,
+        "objectName": "ACME_PROBE.BI.REVENUE_BY_CUSTOMER"
+      }
+    ],
+    "BASE_OBJECTS_ACCESSED": [
+      {
+        "columns": [
+          {
+            "columnId": 20504,
+            "columnName": "REVENUE_EUR"
+          },
+          {
+            "columnId": 20506,
+            "columnName": "CITY"
+          },
+          {
+            "columnId": 20502,
+            "columnName": "CUSTOMER_ID"
+          }
+        ],
+        "objectDomain": "Table",
+        "objectId": 15370,
+        "objectName": "ACME_PROBE.BI.REVENUE_BY_CUSTOMER"
+      }
+    ],
+    "OBJECTS_MODIFIED": [],
+    "OBJECT_MODIFIED_BY_DDL": {
+      "objectDomain": "View",
+      "objectId": 14346,
+      "objectName": "ACME_PROBE.BI.TOP_CUSTOMERS",
+      "operationType": "CREATE",
+      "properties": {
+        "columns": [
+          {
+            "objectId": 19478,
+            "objectName": "CITY",
+            "subOperationType": "ADD"
+          },
+          {
+            "objectId": 19477,
+            "objectName": "CUSTOMER_ID",
+            "subOperationType": "ADD"
+          },
+          {
+            "objectId": 19479,
+            "objectName": "REVENUE_EUR",
+            "subOperationType": "ADD"
+          }
+        ],
+        "creationMode": "CREATE"
+      }
+    },
+    "POLICIES_REFERENCED": [],
+    "PARENT_QUERY_ID": null,
+    "ROOT_QUERY_ID": null,
+    "EVENT_SOURCE": "snowflake_sql",
+    "ADDITIONAL_PROPERTIES": null,
+    "AGENTS_INFO": "[]",
+    "QUERY_TYPE": "CREATE_VIEW",
+    "QUERY_TEXT": "CREATE OR REPLACE VIEW ACME_PROBE.BI.top_customers AS SELECT customer_id, city, revenue_eur FROM ACME_PROBE.BI.revenue_by_customer ORDER BY revenue_eur DESC LIMIT 10",
+    "QUERY_TAG": "qedro#76 top_customers",
+    "EXECUTION_STATUS": "SUCCESS",
+    "END_TIME": "2026-12-12 10:23:05.629000+00:00"
+  },
+  {
+    "QUERY_ID": "01c904cf-0000-c736-0001-603a00086152",
+    "QUERY_START_TIME": "2026-12-12 10:23:05.859000+00:00",
+    "USER_NAME": "PROBE_USER",
+    "DIRECT_OBJECTS_ACCESSED": [
+      {
+        "columns": [
+          {
+            "columnId": 19478,
+            "columnName": "CITY"
+          },
+          {
+            "columnId": 19479,
+            "columnName": "REVENUE_EUR"
+          },
+          {
+            "columnId": 19477,
+            "columnName": "CUSTOMER_ID"
+          }
+        ],
+        "objectDomain": "View",
+        "objectId": 14346,
+        "objectName": "ACME_PROBE.BI.TOP_CUSTOMERS"
+      }
+    ],
+    "BASE_OBJECTS_ACCESSED": [
+      {
+        "columns": [
+          {
+            "columnId": 20504,
+            "columnName": "REVENUE_EUR"
+          },
+          {
+            "columnId": 20506,
+            "columnName": "CITY"
+          },
+          {
+            "columnId": 20502,
+            "columnName": "CUSTOMER_ID"
+          }
+        ],
+        "objectDomain": "Table",
+        "objectId": 15370,
+        "objectName": "ACME_PROBE.BI.REVENUE_BY_CUSTOMER"
+      }
+    ],
+    "OBJECTS_MODIFIED": [],
+    "OBJECT_MODIFIED_BY_DDL": null,
+    "POLICIES_REFERENCED": [],
+    "PARENT_QUERY_ID": null,
+    "ROOT_QUERY_ID": null,
+    "EVENT_SOURCE": "snowflake_sql",
+    "ADDITIONAL_PROPERTIES": null,
+    "AGENTS_INFO": "[]",
+    "QUERY_TYPE": "SELECT",
+    "QUERY_TEXT": "SELECT * FROM ACME_PROBE.BI.top_customers",
+    "QUERY_TAG": "qedro#76 dashboard_read",
+    "EXECUTION_STATUS": "SUCCESS",
+    "END_TIME": "2026-12-12 10:23:06.074000+00:00"
+  },
+  {
+    "QUERY_ID": "01c904cf-0000-c75b-0001-603a000870ea",
+    "QUERY_START_TIME": "2026-12-12 10:23:06.424000+00:00",
+    "USER_NAME": "PROBE_USER",
+    "DIRECT_OBJECTS_ACCESSED": [
+      {
+        "columns": [
+          {
+            "columnId": 20502,
+            "columnName": "CUSTOMER_ID"
+          }
+        ],
+        "objectDomain": "Table",
+        "objectId": 15370,
+        "objectName": "ACME_PROBE.BI.REVENUE_BY_CUSTOMER"
+      }
+    ],
+    "BASE_OBJECTS_ACCESSED": [
+      {
+        "columns": [
+          {
+            "columnId": 20502,
+            "columnName": "CUSTOMER_ID"
+          }
+        ],
+        "objectDomain": "Table",
+        "objectId": 15370,
+        "objectName": "ACME_PROBE.BI.REVENUE_BY_CUSTOMER"
+      }
+    ],
+    "OBJECTS_MODIFIED": [
+      {
+        "columns": [
+          {
+            "baseSources": [],
+            "columnId": 20504,
+            "columnName": "REVENUE_EUR",
+            "directSources": []
+          },
+          {
+            "baseSources": [],
+            "columnId": 20506,
+            "columnName": "CITY",
+            "directSources": []
+          },
+          {
+            "baseSources": [],
+            "columnId": 20505,
+            "columnName": "ORDERS",
+            "directSources": []
+          },
+          {
+            "baseSources": [],
+            "columnId": 20502,
+            "columnName": "CUSTOMER_ID",
+            "directSources": []
+          },
+          {
+            "baseSources": [],
+            "columnId": 20503,
+            "columnName": "EMAIL",
+            "directSources": []
+          }
+        ],
+        "objectDomain": "Table",
+        "objectId": 15370,
+        "objectName": "ACME_PROBE.BI.REVENUE_BY_CUSTOMER"
+      }
+    ],
+    "OBJECT_MODIFIED_BY_DDL": null,
+    "POLICIES_REFERENCED": [],
+    "PARENT_QUERY_ID": null,
+    "ROOT_QUERY_ID": null,
+    "EVENT_SOURCE": "snowflake_sql",
+    "ADDITIONAL_PROPERTIES": null,
+    "AGENTS_INFO": "[]",
+    "QUERY_TYPE": "DELETE",
+    "QUERY_TEXT": "DELETE FROM ACME_PROBE.BI.revenue_by_customer WHERE customer_id = 'C0001'",
+    "QUERY_TAG": "qedro#76 erasure",
+    "EXECUTION_STATUS": "SUCCESS",
+    "END_TIME": "2026-12-12 10:23:06.741000+00:00"
+  }
+]

@@ -87,7 +87,9 @@ $ warehouse-lineage snowflake access_history.json --account ACMEORG-AC00000 \
 - **One run per statement.** `ACCESS_HISTORY` has one row per statement. Its inputs are
   the tables and views it read, the view a query named as well as the tables beneath it,
   and its outputs the ones it wrote, including a table or view it created or replaced.
-  An `ALTER` or a `DROP` writes no rows and adds no output.
+  An `ALTER` or a `DROP` writes no rows and adds no output. `ACCESS_HISTORY` lists the
+  table a `DELETE` or `MERGE` writes among what it read, too; that read is left out, as
+  the table is not derived from itself.
 - **Tables are named as Snowflake names them:** `DATABASE.SCHEMA.TABLE`, an unquoted
   identifier upper-cased, in namespace `snowflake://<ORG-ACCOUNT>` as `dbt-ol` gives it.
   `dbt-ol` spells the name as the dbt project does (`ACME_PROBE.acme.crm_customers`), so
@@ -95,7 +97,10 @@ $ warehouse-lineage snowflake access_history.json --account ACMEORG-AC00000 \
 - **Each run's job carries the statement's type** (`INSERT`, `MERGE`, `DELETE` …) in the
   standard `jobType` facet, and is named from the dbt node in the comment dbt ends every
   statement with (`dbt.seed.customers`), else from the session's `QUERY_TAG`, else from
-  a comment the statement starts with.
+  a comment the statement starts with. In the capture in
+  `tests/fixtures/snowflake-sql-warehouse`, sent through the Python connector, Snowflake
+  recorded the statements without their leading comments, so set `QUERY_TAG` to name
+  the work.
 - **`--reported` leaves out what `dbt-ol` already sent:** by the query id in
   `externalQuery.externalQueryId`, which it gives every model on Snowflake, and for a dbt
   test, which has none, by its starting inside a `dbt-ol` invocation of the same project.

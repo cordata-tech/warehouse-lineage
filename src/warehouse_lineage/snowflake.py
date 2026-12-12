@@ -243,6 +243,11 @@ def convert(rows: Iterable[dict], account: str, reported: Reported = NOTHING) ->
                     found[obj["objectName"]] = kind
                 else:
                     out.objects_not_tables += 1
+        # A DELETE or a MERGE reads the table it writes, to find the rows; as lineage
+        # that is the table derived from itself, which says nothing, so only the write
+        # stays, as Databricks' lineage table records the same statements.
+        for name in outputs:
+            inputs.pop(name, None)
         if not inputs and not outputs:
             continue
         facets = {}

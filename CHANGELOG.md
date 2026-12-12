@@ -7,6 +7,9 @@
   named as Snowflake stores them in the namespace `dbt-ol` gives, each with its
   `datasetType` and its statement's type in `jobType`, and with `--reported` the models
   and tests `dbt-ol` already sent left out, by query id and by invocation (qedro#76).
+- A `DELETE` or `MERGE` on Snowflake no longer reads as deriving its table from itself:
+  `ACCESS_HISTORY` lists the table it writes among what it read, and that read is left
+  out.
 
 ## 0.1.0 — 2026-12-10
 
