@@ -116,6 +116,34 @@ $ warehouse-lineage snowflake access_history.json --account ACMEORG-AC00000 \
 The history says what ran, and not why: a purpose or a legal basis still comes from
 whoever declares it.
 
+## Existing tools
+
+None of these warehouses sends its own work out as OpenLineage events; each takes
+OpenLineage in, into its own catalog, and where one records lineage of its own, it keeps
+it there. Checked against each vendor's documentation on 2026-12-12, in
+[qedro#76](https://github.com/cordata-tech/qedro/issues/76#issuecomment-7654979953):
+
+- **Snowflake** takes OpenLineage events in through
+  [external lineage](https://docs.snowflake.com/en/user-guide/external-lineage) and shows
+  them in Snowsight. Snowflake Labs'
+  [OpenLineage-AccessHistory-Setup](https://github.com/Snowflake-Labs/OpenLineage-AccessHistory-Setup),
+  last changed in 2022, is a view over `ACCESS_HISTORY` that an Airflow DAG emits from.
+  It keeps only statements that carry a `QUERY_TAG` and puts the object's domain in the
+  namespace (`snowflake://ORG-ACCOUNT/Table`), so its events and `dbt-ol`'s name the same
+  table differently, and it does not leave out what `dbt-ol` reported.
+- **Databricks**: an
+  [AWS Glue crawler](https://docs.aws.amazon.com/glue/latest/dg/catalog-lineage-databricks.html)
+  converts `system.access.table_lineage`, `column_lineage` and `system.query.history` to
+  OpenLineage and posts the events to the AWS Glue Data Catalog, which is where they stay.
+- **BigQuery** records its own lineage in Knowledge Catalog (formerly Dataplex) and
+  takes OpenLineage in; its API returns lineage in its own resources, not as OpenLineage.
+- **Redshift** lineage is derived by Amazon SageMaker Catalog from Redshift's system
+  tables and stored in DataZone.
+
+warehouse-lineage writes the events to a file, for whatever reads OpenLineage, names
+tables as `dbt-ol` does so the two producers' events join, and leaves out the work
+`dbt-ol` already reported. It does not read BigQuery or Redshift yet.
+
 ## Licence
 
 Apache-2.0.
