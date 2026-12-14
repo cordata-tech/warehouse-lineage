@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 0.3.0 — 2026-12-14
+
+BigQuery.
+
 - `warehouse-lineage bigquery` writes OpenLineage events from an export of
   `INFORMATION_SCHEMA.JOBS_BY_PROJECT`: one run per finished job, tables named
   `project.dataset.table` in namespace `bigquery` as `dbt-ol` gives them, a view read
