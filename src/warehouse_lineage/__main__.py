@@ -1,4 +1,5 @@
-"""`warehouse-lineage databricks` and `snowflake`: OpenLineage events from a warehouse's history."""
+"""`warehouse-lineage databricks`, `snowflake` and `bigquery`: OpenLineage events from a
+warehouse's history."""
 
 from __future__ import annotations
 
@@ -8,7 +9,7 @@ from pathlib import Path
 
 from openlineage.client.serde import Serde
 
-from warehouse_lineage import __version__, databricks, snowflake
+from warehouse_lineage import __version__, bigquery, databricks, snowflake
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -60,9 +61,30 @@ def main(argv: list[str] | None = None) -> int:
         help="OpenLineage events already sent; work they report is left out",
     )
     sf.add_argument("--out", type=Path, help="write the events here instead of stdout")
+    bq = sources.add_parser(
+        "bigquery", help="rows of `region-…`.INFORMATION_SCHEMA.JOBS_BY_PROJECT, as JSON"
+    )
+    bq.add_argument("jobs", type=Path, help="the export, a JSON array or one row per line")
+    bq.add_argument(
+        "--reported",
+        type=Path,
+        nargs="*",
+        default=[],
+        help="OpenLineage events already sent; work they report is left out",
+    )
+    bq.add_argument("--out", type=Path, help="write the events here instead of stdout")
     args = parser.parse_args(argv)
 
-    if args.source == "snowflake":
+    if args.source == "bigquery":
+        found = bigquery.convert(
+            bigquery.read_rows(args.jobs), reported=bigquery.read_reported(args.reported)
+        )
+        events, reported = found.events, found.runs_reported
+        left_out = (
+            f"{found.results_not_tables} query results kept in an anonymous table left out; "
+            f"{found.runs_unfinished} unfinished jobs left out"
+        )
+    elif args.source == "snowflake":
         result = snowflake.convert(
             snowflake.read_rows(args.access_history),
             account=args.account,

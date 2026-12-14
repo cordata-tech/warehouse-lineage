@@ -1,0 +1,1030 @@
+[
+  {
+    "job_id": "38f37631-b1bd-4a1f-b50d-04ce8468bbb7",
+    "creation_time": "2026-12-14 19:04:58.485000+00:00",
+    "start_time": "2026-12-14 19:04:58.672000+00:00",
+    "end_time": "2026-12-14 19:04:59.833000+00:00",
+    "user_email": "qedro-probe@acme-probe.iam.gserviceaccount.com",
+    "principal_subject": "serviceAccount:qedro-probe@acme-probe.iam.gserviceaccount.com",
+    "job_type": "LOAD",
+    "statement_type": null,
+    "priority": null,
+    "state": "DONE",
+    "cache_hit": null,
+    "query": null,
+    "referenced_tables": [],
+    "referenced_logical_views": [],
+    "destination_table": {
+      "project_id": "acme-probe",
+      "dataset_id": "raw",
+      "table_id": "consent_events"
+    },
+    "labels": [],
+    "dml_statistics": null,
+    "parent_job_id": null,
+    "session_info": null,
+    "transaction_id": null,
+    "error_result": null
+  },
+  {
+    "job_id": "ad984bf7-cde9-4977-8825-96f4cd15aeb9",
+    "creation_time": "2026-12-14 19:05:00.105000+00:00",
+    "start_time": "2026-12-14 19:05:00.790000+00:00",
+    "end_time": "2026-12-14 19:05:00.894000+00:00",
+    "user_email": "qedro-probe@acme-probe.iam.gserviceaccount.com",
+    "principal_subject": "serviceAccount:qedro-probe@acme-probe.iam.gserviceaccount.com",
+    "job_type": "QUERY",
+    "statement_type": "ALTER_TABLE",
+    "priority": "INTERACTIVE",
+    "state": "DONE",
+    "cache_hit": false,
+    "query": "/* {\"app\": \"dbt\", \"dbt_version\": \"1.12.7\", \"profile_name\": \"acme\", \"target_name\": \"project\", \"node_id\": \"seed.acme.consent_events\"} */\n\n    alter table `acme-probe`.`raw`.`consent_events` set OPTIONS()\n  ",
+    "referenced_tables": [],
+    "referenced_logical_views": [],
+    "destination_table": {
+      "project_id": "acme-probe",
+      "dataset_id": "raw",
+      "table_id": "consent_events"
+    },
+    "labels": [
+      {
+        "key": "dbt_invocation_id",
+        "value": "f6e88081-7488-4b3e-aa6a-a36be057a4b5"
+      }
+    ],
+    "dml_statistics": null,
+    "parent_job_id": null,
+    "session_info": null,
+    "transaction_id": null,
+    "error_result": null
+  },
+  {
+    "job_id": "5af123dc-ef6f-4d5b-9f66-814fac77d92f",
+    "creation_time": "2026-12-14 19:05:02.423000+00:00",
+    "start_time": "2026-12-14 19:05:02.606000+00:00",
+    "end_time": "2026-12-14 19:05:03.936000+00:00",
+    "user_email": "qedro-probe@acme-probe.iam.gserviceaccount.com",
+    "principal_subject": "serviceAccount:qedro-probe@acme-probe.iam.gserviceaccount.com",
+    "job_type": "LOAD",
+    "statement_type": null,
+    "priority": null,
+    "state": "DONE",
+    "cache_hit": null,
+    "query": null,
+    "referenced_tables": [],
+    "referenced_logical_views": [],
+    "destination_table": {
+      "project_id": "acme-probe",
+      "dataset_id": "raw",
+      "table_id": "customers"
+    },
+    "labels": [],
+    "dml_statistics": null,
+    "parent_job_id": null,
+    "session_info": null,
+    "transaction_id": null,
+    "error_result": null
+  },
+  {
+    "job_id": "5ceebd51-d6a8-45ef-b694-0e777434d4b5",
+    "creation_time": "2026-12-14 19:05:04.463000+00:00",
+    "start_time": "2026-12-14 19:05:04.706000+00:00",
+    "end_time": "2026-12-14 19:05:04.855000+00:00",
+    "user_email": "qedro-probe@acme-probe.iam.gserviceaccount.com",
+    "principal_subject": "serviceAccount:qedro-probe@acme-probe.iam.gserviceaccount.com",
+    "job_type": "QUERY",
+    "statement_type": "ALTER_TABLE",
+    "priority": "INTERACTIVE",
+    "state": "DONE",
+    "cache_hit": false,
+    "query": "/* {\"app\": \"dbt\", \"dbt_version\": \"1.12.7\", \"profile_name\": \"acme\", \"target_name\": \"project\", \"node_id\": \"seed.acme.customers\"} */\n\n    alter table `acme-probe`.`raw`.`customers` set OPTIONS()\n  ",
+    "referenced_tables": [],
+    "referenced_logical_views": [],
+    "destination_table": {
+      "project_id": "acme-probe",
+      "dataset_id": "raw",
+      "table_id": "customers"
+    },
+    "labels": [
+      {
+        "key": "dbt_invocation_id",
+        "value": "f6e88081-7488-4b3e-aa6a-a36be057a4b5"
+      }
+    ],
+    "dml_statistics": null,
+    "parent_job_id": null,
+    "session_info": null,
+    "transaction_id": null,
+    "error_result": null
+  },
+  {
+    "job_id": "2d3ffc23-9455-4bd6-91b4-d0fdf3116faa",
+    "creation_time": "2026-12-14 19:05:06.356000+00:00",
+    "start_time": "2026-12-14 19:05:06.508000+00:00",
+    "end_time": "2026-12-14 19:05:07.470000+00:00",
+    "user_email": "qedro-probe@acme-probe.iam.gserviceaccount.com",
+    "principal_subject": "serviceAccount:qedro-probe@acme-probe.iam.gserviceaccount.com",
+    "job_type": "LOAD",
+    "statement_type": null,
+    "priority": null,
+    "state": "DONE",
+    "cache_hit": null,
+    "query": null,
+    "referenced_tables": [],
+    "referenced_logical_views": [],
+    "destination_table": {
+      "project_id": "acme-probe",
+      "dataset_id": "raw",
+      "table_id": "orders"
+    },
+    "labels": [],
+    "dml_statistics": null,
+    "parent_job_id": null,
+    "session_info": null,
+    "transaction_id": null,
+    "error_result": null
+  },
+  {
+    "job_id": "5ea51b2d-471e-411e-bd0a-84dc6116f75c",
+    "creation_time": "2026-12-14 19:05:08.722000+00:00",
+    "start_time": "2026-12-14 19:05:09.428000+00:00",
+    "end_time": "2026-12-14 19:05:09.529000+00:00",
+    "user_email": "qedro-probe@acme-probe.iam.gserviceaccount.com",
+    "principal_subject": "serviceAccount:qedro-probe@acme-probe.iam.gserviceaccount.com",
+    "job_type": "QUERY",
+    "statement_type": "ALTER_TABLE",
+    "priority": "INTERACTIVE",
+    "state": "DONE",
+    "cache_hit": false,
+    "query": "/* {\"app\": \"dbt\", \"dbt_version\": \"1.12.7\", \"profile_name\": \"acme\", \"target_name\": \"project\", \"node_id\": \"seed.acme.orders\"} */\n\n    alter table `acme-probe`.`raw`.`orders` set OPTIONS()\n  ",
+    "referenced_tables": [],
+    "referenced_logical_views": [],
+    "destination_table": {
+      "project_id": "acme-probe",
+      "dataset_id": "raw",
+      "table_id": "orders"
+    },
+    "labels": [
+      {
+        "key": "dbt_invocation_id",
+        "value": "f6e88081-7488-4b3e-aa6a-a36be057a4b5"
+      }
+    ],
+    "dml_statistics": null,
+    "parent_job_id": null,
+    "session_info": null,
+    "transaction_id": null,
+    "error_result": null
+  },
+  {
+    "job_id": "f1173bce-893e-44f7-b5a4-8a6e5fadd1c8",
+    "creation_time": "2026-12-14 19:05:16.025000+00:00",
+    "start_time": "2026-12-14 19:05:16.808000+00:00",
+    "end_time": "2026-12-14 19:05:17.699000+00:00",
+    "user_email": "qedro-probe@acme-probe.iam.gserviceaccount.com",
+    "principal_subject": "serviceAccount:qedro-probe@acme-probe.iam.gserviceaccount.com",
+    "job_type": "QUERY",
+    "statement_type": "CREATE_TABLE_AS_SELECT",
+    "priority": "INTERACTIVE",
+    "state": "DONE",
+    "cache_hit": false,
+    "query": "/* {\"app\": \"dbt\", \"dbt_version\": \"1.12.7\", \"profile_name\": \"acme\", \"target_name\": \"project\", \"node_id\": \"model.acme.crm_consent_state\"} */\n\n  \n    \n\n    create or replace table `acme-probe`.`acme`.`crm_consent_state`\n      \n    \n    \n\n    \n    OPTIONS()\n    as (\n      -- Each customer's latest consent per channel.\n-- qedro-lab's model, with GoogleSQL's cast() for the `::` BigQuery does not have.\nselect customer_id, channel, cast(granted as bool) as granted,\n       cast(recorded_on as date) as recorded_on\nfrom (\n    select *, row_number() over (\n        partition by customer_id, channel order by recorded_on desc, event_id desc\n    ) as latest\n    from `acme-probe`.`raw`.`consent_events`\n) ranked\nwhere latest = 1\n    );\n  ",
+    "referenced_tables": [
+      {
+        "project_id": "acme-probe",
+        "dataset_id": "raw",
+        "table_id": "consent_events"
+      }
+    ],
+    "referenced_logical_views": [],
+    "destination_table": {
+      "project_id": "acme-probe",
+      "dataset_id": "acme",
+      "table_id": "crm_consent_state"
+    },
+    "labels": [
+      {
+        "key": "dbt_invocation_id",
+        "value": "3801f6fb-a8f3-496c-ab20-2033f6142078"
+      }
+    ],
+    "dml_statistics": null,
+    "parent_job_id": null,
+    "session_info": null,
+    "transaction_id": null,
+    "error_result": null
+  },
+  {
+    "job_id": "7d9b15ab-55ef-4276-b150-26f9966f4d89",
+    "creation_time": "2026-12-14 19:05:18.648000+00:00",
+    "start_time": "2026-12-14 19:05:18.870000+00:00",
+    "end_time": "2026-12-14 19:05:19.718000+00:00",
+    "user_email": "qedro-probe@acme-probe.iam.gserviceaccount.com",
+    "principal_subject": "serviceAccount:qedro-probe@acme-probe.iam.gserviceaccount.com",
+    "job_type": "QUERY",
+    "statement_type": "CREATE_TABLE_AS_SELECT",
+    "priority": "INTERACTIVE",
+    "state": "DONE",
+    "cache_hit": false,
+    "query": "/* {\"app\": \"dbt\", \"dbt_version\": \"1.12.7\", \"profile_name\": \"acme\", \"target_name\": \"project\", \"node_id\": \"model.acme.crm_customers\"} */\n\n  \n    \n\n    create or replace table `acme-probe`.`acme`.`crm_customers`\n      \n    \n    \n\n    \n    OPTIONS()\n    as (\n      -- The customer master: one row per customer, as the CRM domain keeps it.\n-- qedro-lab's model, with GoogleSQL's cast() for the `::` BigQuery does not have.\nselect customer_id, name, email, postcode, city, cast(joined_on as date) as joined_on\nfrom `acme-probe`.`raw`.`customers`\n    );\n  ",
+    "referenced_tables": [
+      {
+        "project_id": "acme-probe",
+        "dataset_id": "raw",
+        "table_id": "customers"
+      }
+    ],
+    "referenced_logical_views": [],
+    "destination_table": {
+      "project_id": "acme-probe",
+      "dataset_id": "acme",
+      "table_id": "crm_customers"
+    },
+    "labels": [
+      {
+        "key": "dbt_invocation_id",
+        "value": "3801f6fb-a8f3-496c-ab20-2033f6142078"
+      }
+    ],
+    "dml_statistics": null,
+    "parent_job_id": null,
+    "session_info": null,
+    "transaction_id": null,
+    "error_result": null
+  },
+  {
+    "job_id": "a898f9b0-a423-43d4-bdc3-dadd87205b5e",
+    "creation_time": "2026-12-14 19:05:20.687000+00:00",
+    "start_time": "2026-12-14 19:05:21.509000+00:00",
+    "end_time": "2026-12-14 19:05:22.392000+00:00",
+    "user_email": "qedro-probe@acme-probe.iam.gserviceaccount.com",
+    "principal_subject": "serviceAccount:qedro-probe@acme-probe.iam.gserviceaccount.com",
+    "job_type": "QUERY",
+    "statement_type": "CREATE_TABLE_AS_SELECT",
+    "priority": "INTERACTIVE",
+    "state": "DONE",
+    "cache_hit": false,
+    "query": "/* {\"app\": \"dbt\", \"dbt_version\": \"1.12.7\", \"profile_name\": \"acme\", \"target_name\": \"project\", \"node_id\": \"model.acme.billing_invoices\"} */\n\n  \n    \n\n    create or replace table `acme-probe`.`acme`.`billing_invoices`\n      \n    \n    \n\n    \n    OPTIONS()\n    as (\n      -- One invoice line per order, joined to the customer it is addressed to.\n-- qedro-lab's model, with GoogleSQL's cast() for the `::` BigQuery does not have, and\n-- round() for the numeric(10, 2), since BigQuery refuses a parameterised type in CAST.\nselect o.order_id, o.customer_id, c.name, c.email,\n       round(cast(o.amount_eur as numeric), 2) as amount_eur,\n       cast(o.ordered_on as date) as ordered_on\nfrom `acme-probe`.`raw`.`orders` o\njoin `acme-probe`.`acme`.`crm_customers` c using (customer_id)\n    );\n  ",
+    "referenced_tables": [
+      {
+        "project_id": "acme-probe",
+        "dataset_id": "acme",
+        "table_id": "crm_customers"
+      },
+      {
+        "project_id": "acme-probe",
+        "dataset_id": "raw",
+        "table_id": "orders"
+      }
+    ],
+    "referenced_logical_views": [],
+    "destination_table": {
+      "project_id": "acme-probe",
+      "dataset_id": "acme",
+      "table_id": "billing_invoices"
+    },
+    "labels": [
+      {
+        "key": "dbt_invocation_id",
+        "value": "3801f6fb-a8f3-496c-ab20-2033f6142078"
+      }
+    ],
+    "dml_statistics": null,
+    "parent_job_id": null,
+    "session_info": null,
+    "transaction_id": null,
+    "error_result": null
+  },
+  {
+    "job_id": "4045650e-320c-4b56-82fa-a880c5f03dbe",
+    "creation_time": "2026-12-14 19:05:23.213000+00:00",
+    "start_time": "2026-12-14 19:05:24.058000+00:00",
+    "end_time": "2026-12-14 19:05:25.007000+00:00",
+    "user_email": "qedro-probe@acme-probe.iam.gserviceaccount.com",
+    "principal_subject": "serviceAccount:qedro-probe@acme-probe.iam.gserviceaccount.com",
+    "job_type": "QUERY",
+    "statement_type": "CREATE_TABLE_AS_SELECT",
+    "priority": "INTERACTIVE",
+    "state": "DONE",
+    "cache_hit": false,
+    "query": "/* {\"app\": \"dbt\", \"dbt_version\": \"1.12.7\", \"profile_name\": \"acme\", \"target_name\": \"project\", \"node_id\": \"model.acme.crm_customer_segments\"} */\n\n  \n    \n\n    create or replace table `acme-probe`.`acme`.`crm_customer_segments`\n      \n    \n    \n\n    \n    OPTIONS()\n    as (\n      -- Each customer's spend band, for marketing to target. Added on day 6 of the\n-- fortnight (lab/scenario.yaml): before then the DAG leaves it out of the run.\nselect c.customer_id, c.email,\n       case when coalesce(sum(i.amount_eur), 0) >= 100 then 'high' else 'standard' end\n           as spend_band\nfrom `acme-probe`.`acme`.`crm_customers` c\nleft join `acme-probe`.`acme`.`billing_invoices` i using (customer_id)\ngroup by c.customer_id, c.email\n    );\n  ",
+    "referenced_tables": [
+      {
+        "project_id": "acme-probe",
+        "dataset_id": "acme",
+        "table_id": "crm_customers"
+      },
+      {
+        "project_id": "acme-probe",
+        "dataset_id": "acme",
+        "table_id": "billing_invoices"
+      }
+    ],
+    "referenced_logical_views": [],
+    "destination_table": {
+      "project_id": "acme-probe",
+      "dataset_id": "acme",
+      "table_id": "crm_customer_segments"
+    },
+    "labels": [
+      {
+        "key": "dbt_invocation_id",
+        "value": "3801f6fb-a8f3-496c-ab20-2033f6142078"
+      }
+    ],
+    "dml_statistics": null,
+    "parent_job_id": null,
+    "session_info": null,
+    "transaction_id": null,
+    "error_result": null
+  },
+  {
+    "job_id": "c705de04-0b6c-4b92-bf46-4e634a3985b4",
+    "creation_time": "2026-12-14 19:05:31.081000+00:00",
+    "start_time": "2026-12-14 19:05:31.789000+00:00",
+    "end_time": "2026-12-14 19:05:31.979000+00:00",
+    "user_email": "qedro-probe@acme-probe.iam.gserviceaccount.com",
+    "principal_subject": "serviceAccount:qedro-probe@acme-probe.iam.gserviceaccount.com",
+    "job_type": "QUERY",
+    "statement_type": "SELECT",
+    "priority": "INTERACTIVE",
+    "state": "DONE",
+    "cache_hit": false,
+    "query": "/* {\"app\": \"dbt\", \"dbt_version\": \"1.12.7\", \"profile_name\": \"acme\", \"target_name\": \"project\", \"node_id\": \"test.acme.not_null_crm_customers_customer_id.2bde043546\"} */\n\n    \n    select\n      count(*) as failures,\n      count(*) != 0 as should_warn,\n      count(*) != 0 as should_error\n    from (\n      \n    \n  \n    \n    \n\n\n\nselect customer_id\nfrom `acme-probe`.`acme`.`crm_customers`\nwhere customer_id is null\n\n\n\n  \n  \n      \n    ) dbt_internal_test",
+    "referenced_tables": [
+      {
+        "project_id": "acme-probe",
+        "dataset_id": "acme",
+        "table_id": "crm_customers"
+      }
+    ],
+    "referenced_logical_views": [],
+    "destination_table": {
+      "project_id": "acme-probe",
+      "dataset_id": "_750011d477b73801db04449c8fc6b60a17905ab8",
+      "table_id": "anon07c22bc946729c482a88ce68f460ef6cda5f1a40bae8f9484531e3729e98e186"
+    },
+    "labels": [
+      {
+        "key": "dbt_invocation_id",
+        "value": "890dd0a0-ce19-4ea7-a703-536ef05b6d03"
+      }
+    ],
+    "dml_statistics": null,
+    "parent_job_id": null,
+    "session_info": null,
+    "transaction_id": null,
+    "error_result": null
+  },
+  {
+    "job_id": "04ef1f2b-e54e-4353-af3c-24585b47b5c2",
+    "creation_time": "2026-12-14 19:05:32.939000+00:00",
+    "start_time": "2026-12-14 19:05:32.988000+00:00",
+    "end_time": "2026-12-14 19:05:33.115000+00:00",
+    "user_email": "qedro-probe@acme-probe.iam.gserviceaccount.com",
+    "principal_subject": "serviceAccount:qedro-probe@acme-probe.iam.gserviceaccount.com",
+    "job_type": "QUERY",
+    "statement_type": "SELECT",
+    "priority": "INTERACTIVE",
+    "state": "DONE",
+    "cache_hit": false,
+    "query": "/* {\"app\": \"dbt\", \"dbt_version\": \"1.12.7\", \"profile_name\": \"acme\", \"target_name\": \"project\", \"node_id\": \"test.acme.not_null_crm_customers_email.f1bd3e819b\"} */\n\n    \n    select\n      count(*) as failures,\n      count(*) != 0 as should_warn,\n      count(*) != 0 as should_error\n    from (\n      \n    \n  \n    \n    \n\n\n\nselect email\nfrom `acme-probe`.`acme`.`crm_customers`\nwhere email is null\n\n\n\n  \n  \n      \n    ) dbt_internal_test",
+    "referenced_tables": [
+      {
+        "project_id": "acme-probe",
+        "dataset_id": "acme",
+        "table_id": "crm_customers"
+      }
+    ],
+    "referenced_logical_views": [],
+    "destination_table": {
+      "project_id": "acme-probe",
+      "dataset_id": "_750011d477b73801db04449c8fc6b60a17905ab8",
+      "table_id": "anona0bb3f602c08c133e29c0e7cb807f1049c5eef508b3cd35c3a9f1fcd74c49a75"
+    },
+    "labels": [
+      {
+        "key": "dbt_invocation_id",
+        "value": "890dd0a0-ce19-4ea7-a703-536ef05b6d03"
+      }
+    ],
+    "dml_statistics": null,
+    "parent_job_id": null,
+    "session_info": null,
+    "transaction_id": null,
+    "error_result": null
+  },
+  {
+    "job_id": "d258157d-ebc8-43a0-ab79-1a7395846bb9",
+    "creation_time": "2026-12-14 19:05:33.907000+00:00",
+    "start_time": "2026-12-14 19:05:33.967000+00:00",
+    "end_time": "2026-12-14 19:05:34.124000+00:00",
+    "user_email": "qedro-probe@acme-probe.iam.gserviceaccount.com",
+    "principal_subject": "serviceAccount:qedro-probe@acme-probe.iam.gserviceaccount.com",
+    "job_type": "QUERY",
+    "statement_type": "SELECT",
+    "priority": "INTERACTIVE",
+    "state": "DONE",
+    "cache_hit": false,
+    "query": "/* {\"app\": \"dbt\", \"dbt_version\": \"1.12.7\", \"profile_name\": \"acme\", \"target_name\": \"project\", \"node_id\": \"test.acme.unique_crm_customers_customer_id.98557b1fe9\"} */\n\n    \n    select\n      count(*) as failures,\n      count(*) != 0 as should_warn,\n      count(*) != 0 as should_error\n    from (\n      \n    \n  \n    \n    \n\nwith dbt_test__target as (\n\n  select customer_id as unique_field\n  from `acme-probe`.`acme`.`crm_customers`\n  where customer_id is not null\n\n)\n\nselect\n    unique_field,\n    count(*) as n_records\n\nfrom dbt_test__target\ngroup by unique_field\nhaving count(*) > 1\n\n\n\n  \n  \n      \n    ) dbt_internal_test",
+    "referenced_tables": [
+      {
+        "project_id": "acme-probe",
+        "dataset_id": "acme",
+        "table_id": "crm_customers"
+      }
+    ],
+    "referenced_logical_views": [],
+    "destination_table": {
+      "project_id": "acme-probe",
+      "dataset_id": "_750011d477b73801db04449c8fc6b60a17905ab8",
+      "table_id": "anon5b8ddea3dbb33034409b546e47a2a2ce4b8ac025a32e076bbafb56a3c9e261f8"
+    },
+    "labels": [
+      {
+        "key": "dbt_invocation_id",
+        "value": "890dd0a0-ce19-4ea7-a703-536ef05b6d03"
+      }
+    ],
+    "dml_statistics": null,
+    "parent_job_id": null,
+    "session_info": null,
+    "transaction_id": null,
+    "error_result": null
+  },
+  {
+    "job_id": "9d49861a-b334-4838-9610-9e49292dfb42",
+    "creation_time": "2026-12-14 19:05:40.328000+00:00",
+    "start_time": "2026-12-14 19:05:41.131000+00:00",
+    "end_time": "2026-12-14 19:05:41.902000+00:00",
+    "user_email": "qedro-probe@acme-probe.iam.gserviceaccount.com",
+    "principal_subject": "serviceAccount:qedro-probe@acme-probe.iam.gserviceaccount.com",
+    "job_type": "QUERY",
+    "statement_type": "CREATE_TABLE_AS_SELECT",
+    "priority": "INTERACTIVE",
+    "state": "DONE",
+    "cache_hit": false,
+    "query": "/* {\"app\": \"dbt\", \"dbt_version\": \"1.12.7\", \"profile_name\": \"acme\", \"target_name\": \"project\", \"node_id\": \"model.acme.crm_consent_state\"} */\n\n  \n    \n\n    create or replace table `acme-probe`.`acme`.`crm_consent_state`\n      \n    \n    \n\n    \n    OPTIONS()\n    as (\n      -- Each customer's latest consent per channel.\n-- qedro-lab's model, with GoogleSQL's cast() for the `::` BigQuery does not have.\nselect customer_id, channel, cast(granted as bool) as granted,\n       cast(recorded_on as date) as recorded_on\nfrom (\n    select *, row_number() over (\n        partition by customer_id, channel order by recorded_on desc, event_id desc\n    ) as latest\n    from `acme-probe`.`raw`.`consent_events`\n) ranked\nwhere latest = 1\n    );\n  ",
+    "referenced_tables": [
+      {
+        "project_id": "acme-probe",
+        "dataset_id": "raw",
+        "table_id": "consent_events"
+      }
+    ],
+    "referenced_logical_views": [],
+    "destination_table": {
+      "project_id": "acme-probe",
+      "dataset_id": "acme",
+      "table_id": "crm_consent_state"
+    },
+    "labels": [
+      {
+        "key": "dbt_invocation_id",
+        "value": "4346527c-f6cb-4ce9-9661-6a664d528eb4"
+      }
+    ],
+    "dml_statistics": null,
+    "parent_job_id": null,
+    "session_info": null,
+    "transaction_id": null,
+    "error_result": null
+  },
+  {
+    "job_id": "c5d60240-a04d-4272-9492-2fce0d841c1e",
+    "creation_time": "2026-12-14 19:05:43.043000+00:00",
+    "start_time": "2026-12-14 19:05:43.382000+00:00",
+    "end_time": "2026-12-14 19:05:44.224000+00:00",
+    "user_email": "qedro-probe@acme-probe.iam.gserviceaccount.com",
+    "principal_subject": "serviceAccount:qedro-probe@acme-probe.iam.gserviceaccount.com",
+    "job_type": "QUERY",
+    "statement_type": "CREATE_TABLE_AS_SELECT",
+    "priority": "INTERACTIVE",
+    "state": "DONE",
+    "cache_hit": false,
+    "query": "/* {\"app\": \"dbt\", \"dbt_version\": \"1.12.7\", \"profile_name\": \"acme\", \"target_name\": \"project\", \"node_id\": \"model.acme.crm_customers\"} */\n\n  \n    \n\n    create or replace table `acme-probe`.`acme`.`crm_customers`\n      \n    \n    \n\n    \n    OPTIONS()\n    as (\n      -- The customer master: one row per customer, as the CRM domain keeps it.\n-- qedro-lab's model, with GoogleSQL's cast() for the `::` BigQuery does not have.\nselect customer_id, name, email, postcode, city, cast(joined_on as date) as joined_on\nfrom `acme-probe`.`raw`.`customers`\n    );\n  ",
+    "referenced_tables": [
+      {
+        "project_id": "acme-probe",
+        "dataset_id": "raw",
+        "table_id": "customers"
+      }
+    ],
+    "referenced_logical_views": [],
+    "destination_table": {
+      "project_id": "acme-probe",
+      "dataset_id": "acme",
+      "table_id": "crm_customers"
+    },
+    "labels": [
+      {
+        "key": "dbt_invocation_id",
+        "value": "4346527c-f6cb-4ce9-9661-6a664d528eb4"
+      }
+    ],
+    "dml_statistics": null,
+    "parent_job_id": null,
+    "session_info": null,
+    "transaction_id": null,
+    "error_result": null
+  },
+  {
+    "job_id": "a0d65c29-f05b-43c4-b03f-ce5a5ab40dd7",
+    "creation_time": "2026-12-14 19:05:45.130000+00:00",
+    "start_time": "2026-12-14 19:05:45.914000+00:00",
+    "end_time": "2026-12-14 19:05:46.776000+00:00",
+    "user_email": "qedro-probe@acme-probe.iam.gserviceaccount.com",
+    "principal_subject": "serviceAccount:qedro-probe@acme-probe.iam.gserviceaccount.com",
+    "job_type": "QUERY",
+    "statement_type": "CREATE_TABLE_AS_SELECT",
+    "priority": "INTERACTIVE",
+    "state": "DONE",
+    "cache_hit": false,
+    "query": "/* {\"app\": \"dbt\", \"dbt_version\": \"1.12.7\", \"profile_name\": \"acme\", \"target_name\": \"project\", \"node_id\": \"model.acme.billing_invoices\"} */\n\n  \n    \n\n    create or replace table `acme-probe`.`acme`.`billing_invoices`\n      \n    \n    \n\n    \n    OPTIONS()\n    as (\n      -- One invoice line per order, joined to the customer it is addressed to.\n-- qedro-lab's model, with GoogleSQL's cast() for the `::` BigQuery does not have, and\n-- round() for the numeric(10, 2), since BigQuery refuses a parameterised type in CAST.\nselect o.order_id, o.customer_id, c.name, c.email,\n       round(cast(o.amount_eur as numeric), 2) as amount_eur,\n       cast(o.ordered_on as date) as ordered_on\nfrom `acme-probe`.`raw`.`orders` o\njoin `acme-probe`.`acme`.`crm_customers` c using (customer_id)\n    );\n  ",
+    "referenced_tables": [
+      {
+        "project_id": "acme-probe",
+        "dataset_id": "acme",
+        "table_id": "crm_customers"
+      },
+      {
+        "project_id": "acme-probe",
+        "dataset_id": "raw",
+        "table_id": "orders"
+      }
+    ],
+    "referenced_logical_views": [],
+    "destination_table": {
+      "project_id": "acme-probe",
+      "dataset_id": "acme",
+      "table_id": "billing_invoices"
+    },
+    "labels": [
+      {
+        "key": "dbt_invocation_id",
+        "value": "4346527c-f6cb-4ce9-9661-6a664d528eb4"
+      }
+    ],
+    "dml_statistics": null,
+    "parent_job_id": null,
+    "session_info": null,
+    "transaction_id": null,
+    "error_result": null
+  },
+  {
+    "job_id": "c69faa62-527d-45bf-b2d5-d053e7543c06",
+    "creation_time": "2026-12-14 19:05:47.623000+00:00",
+    "start_time": "2026-12-14 19:05:47.850000+00:00",
+    "end_time": "2026-12-14 19:05:48.805000+00:00",
+    "user_email": "qedro-probe@acme-probe.iam.gserviceaccount.com",
+    "principal_subject": "serviceAccount:qedro-probe@acme-probe.iam.gserviceaccount.com",
+    "job_type": "QUERY",
+    "statement_type": "CREATE_TABLE_AS_SELECT",
+    "priority": "INTERACTIVE",
+    "state": "DONE",
+    "cache_hit": false,
+    "query": "/* {\"app\": \"dbt\", \"dbt_version\": \"1.12.7\", \"profile_name\": \"acme\", \"target_name\": \"project\", \"node_id\": \"model.acme.crm_customer_segments\"} */\n\n  \n    \n\n    create or replace table `acme-probe`.`acme`.`crm_customer_segments`\n      \n    \n    \n\n    \n    OPTIONS()\n    as (\n      -- Each customer's spend band, for marketing to target. Added on day 6 of the\n-- fortnight (lab/scenario.yaml): before then the DAG leaves it out of the run.\nselect c.customer_id, c.email,\n       case when coalesce(sum(i.amount_eur), 0) >= 100 then 'high' else 'standard' end\n           as spend_band\nfrom `acme-probe`.`acme`.`crm_customers` c\nleft join `acme-probe`.`acme`.`billing_invoices` i using (customer_id)\ngroup by c.customer_id, c.email\n    );\n  ",
+    "referenced_tables": [
+      {
+        "project_id": "acme-probe",
+        "dataset_id": "acme",
+        "table_id": "crm_customers"
+      },
+      {
+        "project_id": "acme-probe",
+        "dataset_id": "acme",
+        "table_id": "billing_invoices"
+      }
+    ],
+    "referenced_logical_views": [],
+    "destination_table": {
+      "project_id": "acme-probe",
+      "dataset_id": "acme",
+      "table_id": "crm_customer_segments"
+    },
+    "labels": [
+      {
+        "key": "dbt_invocation_id",
+        "value": "4346527c-f6cb-4ce9-9661-6a664d528eb4"
+      }
+    ],
+    "dml_statistics": null,
+    "parent_job_id": null,
+    "session_info": null,
+    "transaction_id": null,
+    "error_result": null
+  },
+  {
+    "job_id": "72eaee59-b651-49e8-9550-58e6bcafd47b",
+    "creation_time": "2026-12-14 19:05:51.668000+00:00",
+    "start_time": "2026-12-14 19:05:51.753000+00:00",
+    "end_time": "2026-12-14 19:05:51.814000+00:00",
+    "user_email": "qedro-probe@acme-probe.iam.gserviceaccount.com",
+    "principal_subject": "serviceAccount:qedro-probe@acme-probe.iam.gserviceaccount.com",
+    "job_type": "QUERY",
+    "statement_type": "CREATE_SCHEMA",
+    "priority": "INTERACTIVE",
+    "state": "DONE",
+    "cache_hit": false,
+    "query": "-- qedro#76 create_dataset\nCREATE SCHEMA IF NOT EXISTS `acme-probe.bi` OPTIONS (location = 'EU')",
+    "referenced_tables": [],
+    "referenced_logical_views": [],
+    "destination_table": null,
+    "labels": [
+      {
+        "key": "qedro_probe",
+        "value": "76"
+      },
+      {
+        "key": "statement",
+        "value": "create_dataset"
+      }
+    ],
+    "dml_statistics": null,
+    "parent_job_id": null,
+    "session_info": null,
+    "transaction_id": null,
+    "error_result": null
+  },
+  {
+    "job_id": "af6c8034-b615-4960-b2f3-4747eef12c9e",
+    "creation_time": "2026-12-14 19:05:52.060000+00:00",
+    "start_time": "2026-12-14 19:05:52.291000+00:00",
+    "end_time": "2026-12-14 19:05:53.132000+00:00",
+    "user_email": "qedro-probe@acme-probe.iam.gserviceaccount.com",
+    "principal_subject": "serviceAccount:qedro-probe@acme-probe.iam.gserviceaccount.com",
+    "job_type": "QUERY",
+    "statement_type": "CREATE_TABLE_AS_SELECT",
+    "priority": "INTERACTIVE",
+    "state": "DONE",
+    "cache_hit": false,
+    "query": "-- qedro#76 revenue_by_customer\nCREATE OR REPLACE TABLE `acme-probe.bi.revenue_by_customer` AS SELECT r.*, c.city FROM (SELECT customer_id, email, sum(amount_eur) AS revenue_eur, count(*) AS orders FROM `acme-probe.acme.billing_invoices` GROUP BY customer_id, email) r JOIN `acme-probe.acme.crm_customers` c USING (customer_id)",
+    "referenced_tables": [
+      {
+        "project_id": "acme-probe",
+        "dataset_id": "acme",
+        "table_id": "crm_customers"
+      },
+      {
+        "project_id": "acme-probe",
+        "dataset_id": "acme",
+        "table_id": "billing_invoices"
+      }
+    ],
+    "referenced_logical_views": [],
+    "destination_table": {
+      "project_id": "acme-probe",
+      "dataset_id": "bi",
+      "table_id": "revenue_by_customer"
+    },
+    "labels": [
+      {
+        "key": "qedro_probe",
+        "value": "76"
+      },
+      {
+        "key": "statement",
+        "value": "revenue_by_customer"
+      }
+    ],
+    "dml_statistics": null,
+    "parent_job_id": null,
+    "session_info": null,
+    "transaction_id": null,
+    "error_result": null
+  },
+  {
+    "job_id": "8f924b71-c589-4583-bbf4-32148999dfa0",
+    "creation_time": "2026-12-14 19:05:53.562000+00:00",
+    "start_time": "2026-12-14 19:05:54.164000+00:00",
+    "end_time": "2026-12-14 19:05:55.247000+00:00",
+    "user_email": "qedro-probe@acme-probe.iam.gserviceaccount.com",
+    "principal_subject": "serviceAccount:qedro-probe@acme-probe.iam.gserviceaccount.com",
+    "job_type": "QUERY",
+    "statement_type": "MERGE",
+    "priority": "INTERACTIVE",
+    "state": "DONE",
+    "cache_hit": false,
+    "query": "-- qedro#76 revenue_refresh\nMERGE `acme-probe.bi.revenue_by_customer` t USING (SELECT r.*, c.city FROM (SELECT customer_id, email, sum(amount_eur) AS revenue_eur, count(*) AS orders FROM `acme-probe.acme.billing_invoices` GROUP BY customer_id, email) r JOIN `acme-probe.acme.crm_customers` c USING (customer_id)) s ON t.customer_id = s.customer_id WHEN MATCHED THEN UPDATE SET email = s.email, revenue_eur = s.revenue_eur, orders = s.orders, city = s.city WHEN NOT MATCHED THEN INSERT (customer_id, email, revenue_eur, orders, city) VALUES (s.customer_id, s.email, s.revenue_eur, s.orders, s.city)",
+    "referenced_tables": [
+      {
+        "project_id": "acme-probe",
+        "dataset_id": "acme",
+        "table_id": "billing_invoices"
+      },
+      {
+        "project_id": "acme-probe",
+        "dataset_id": "bi",
+        "table_id": "revenue_by_customer"
+      },
+      {
+        "project_id": "acme-probe",
+        "dataset_id": "acme",
+        "table_id": "crm_customers"
+      }
+    ],
+    "referenced_logical_views": [],
+    "destination_table": {
+      "project_id": "acme-probe",
+      "dataset_id": "bi",
+      "table_id": "revenue_by_customer"
+    },
+    "labels": [
+      {
+        "key": "qedro_probe",
+        "value": "76"
+      },
+      {
+        "key": "statement",
+        "value": "revenue_refresh"
+      }
+    ],
+    "dml_statistics": {
+      "inserted_row_count": 0,
+      "deleted_row_count": 0,
+      "updated_row_count": 15
+    },
+    "parent_job_id": null,
+    "session_info": null,
+    "transaction_id": null,
+    "error_result": null
+  },
+  {
+    "job_id": "2b674da7-89d8-47b0-8370-9f61feb56481",
+    "creation_time": "2026-12-14 19:05:55.716000+00:00",
+    "start_time": "2026-12-14 19:05:55.996000+00:00",
+    "end_time": "2026-12-14 19:05:56.102000+00:00",
+    "user_email": "qedro-probe@acme-probe.iam.gserviceaccount.com",
+    "principal_subject": "serviceAccount:qedro-probe@acme-probe.iam.gserviceaccount.com",
+    "job_type": "QUERY",
+    "statement_type": "CREATE_VIEW",
+    "priority": "INTERACTIVE",
+    "state": "DONE",
+    "cache_hit": false,
+    "query": "-- qedro#76 top_customers\nCREATE OR REPLACE VIEW `acme-probe.bi.top_customers` AS SELECT customer_id, city, revenue_eur FROM `acme-probe.bi.revenue_by_customer` ORDER BY revenue_eur DESC LIMIT 10",
+    "referenced_tables": [
+      {
+        "project_id": "acme-probe",
+        "dataset_id": "bi",
+        "table_id": "revenue_by_customer"
+      }
+    ],
+    "referenced_logical_views": [],
+    "destination_table": {
+      "project_id": "acme-probe",
+      "dataset_id": "bi",
+      "table_id": "top_customers"
+    },
+    "labels": [
+      {
+        "key": "qedro_probe",
+        "value": "76"
+      },
+      {
+        "key": "statement",
+        "value": "top_customers"
+      }
+    ],
+    "dml_statistics": null,
+    "parent_job_id": null,
+    "session_info": null,
+    "transaction_id": null,
+    "error_result": null
+  },
+  {
+    "job_id": "ab7dcbc9-c490-4356-a9af-36e311d701ae",
+    "creation_time": "2026-12-14 19:05:56.519000+00:00",
+    "start_time": "2026-12-14 19:05:57.423000+00:00",
+    "end_time": "2026-12-14 19:05:57.571000+00:00",
+    "user_email": "qedro-probe@acme-probe.iam.gserviceaccount.com",
+    "principal_subject": "serviceAccount:qedro-probe@acme-probe.iam.gserviceaccount.com",
+    "job_type": "QUERY",
+    "statement_type": "SELECT",
+    "priority": "INTERACTIVE",
+    "state": "DONE",
+    "cache_hit": false,
+    "query": "-- qedro#76 dashboard_read\nSELECT * FROM `acme-probe.bi.top_customers`",
+    "referenced_tables": [
+      {
+        "project_id": "acme-probe",
+        "dataset_id": "bi",
+        "table_id": "revenue_by_customer"
+      }
+    ],
+    "referenced_logical_views": [
+      {
+        "project_id": "acme-probe",
+        "dataset_id": "bi",
+        "table_id": "top_customers"
+      }
+    ],
+    "destination_table": {
+      "project_id": "acme-probe",
+      "dataset_id": "_750011d477b73801db04449c8fc6b60a17905ab8",
+      "table_id": "anon1ad1ee6f8316828cafa613237784575d39dfcbc25627f2bfbba93c507310bc40"
+    },
+    "labels": [
+      {
+        "key": "qedro_probe",
+        "value": "76"
+      },
+      {
+        "key": "statement",
+        "value": "dashboard_read"
+      }
+    ],
+    "dml_statistics": null,
+    "parent_job_id": null,
+    "session_info": null,
+    "transaction_id": null,
+    "error_result": null
+  },
+  {
+    "job_id": "20c09ca6-8cad-428b-91d9-2895a34d59f9",
+    "creation_time": "2026-12-14 19:05:57.915000+00:00",
+    "start_time": "2026-12-14 19:05:57.982000+00:00",
+    "end_time": "2026-12-14 19:05:58.119000+00:00",
+    "user_email": "qedro-probe@acme-probe.iam.gserviceaccount.com",
+    "principal_subject": "serviceAccount:qedro-probe@acme-probe.iam.gserviceaccount.com",
+    "job_type": "QUERY",
+    "statement_type": "SELECT",
+    "priority": "INTERACTIVE",
+    "state": "DONE",
+    "cache_hit": false,
+    "query": "-- qedro#76 raw_count\nSELECT count(*) AS customers FROM `acme-probe.raw.customers`",
+    "referenced_tables": [
+      {
+        "project_id": "acme-probe",
+        "dataset_id": "raw",
+        "table_id": "customers"
+      }
+    ],
+    "referenced_logical_views": [],
+    "destination_table": {
+      "project_id": "acme-probe",
+      "dataset_id": "_750011d477b73801db04449c8fc6b60a17905ab8",
+      "table_id": "anon48ce5ca1cfa16a0f0371a1fd0c2caafe8962cfb25c9b7ab1839946f9e7411459"
+    },
+    "labels": [
+      {
+        "key": "qedro_probe",
+        "value": "76"
+      },
+      {
+        "key": "statement",
+        "value": "raw_count"
+      }
+    ],
+    "dml_statistics": null,
+    "parent_job_id": null,
+    "session_info": null,
+    "transaction_id": null,
+    "error_result": null
+  },
+  {
+    "job_id": "scheduled_query_6b2bef0f-0000-29a6-a885-883d24fe0cd8",
+    "creation_time": "2026-12-14 19:06:06.244000+00:00",
+    "start_time": "2026-12-14 19:06:06.603000+00:00",
+    "end_time": "2026-12-14 19:06:07.416000+00:00",
+    "user_email": "qedro-probe@acme-probe.iam.gserviceaccount.com",
+    "principal_subject": "serviceAccount:qedro-probe@acme-probe.iam.gserviceaccount.com",
+    "job_type": "QUERY",
+    "statement_type": "CREATE_TABLE_AS_SELECT",
+    "priority": "BATCH",
+    "state": "DONE",
+    "cache_hit": false,
+    "query": "-- qedro#76 scheduled_daily_revenue\nCREATE OR REPLACE TABLE `acme-probe.bi.daily_revenue` AS SELECT ordered_on, sum(amount_eur) AS revenue_eur, count(*) AS orders FROM `acme-probe.acme.billing_invoices` GROUP BY ordered_on",
+    "referenced_tables": [
+      {
+        "project_id": "acme-probe",
+        "dataset_id": "acme",
+        "table_id": "billing_invoices"
+      }
+    ],
+    "referenced_logical_views": [],
+    "destination_table": {
+      "project_id": "acme-probe",
+      "dataset_id": "bi",
+      "table_id": "daily_revenue"
+    },
+    "labels": [
+      {
+        "key": "goog-bq-feature-type",
+        "value": "data_transfer_service"
+      },
+      {
+        "key": "dts_config_id",
+        "value": "6b2eb6b5-0000-293f-ba65-3c286d46d56a"
+      },
+      {
+        "key": "dts_run_id",
+        "value": "6b2bef0f-0000-29a6-a885-883d24fe0cd8"
+      },
+      {
+        "key": "data_source_id",
+        "value": "scheduled_query"
+      }
+    ],
+    "dml_statistics": null,
+    "parent_job_id": null,
+    "session_info": null,
+    "transaction_id": null,
+    "error_result": null
+  },
+  {
+    "job_id": "scheduled_query_6b319557-0000-2c02-9e1b-14c14eeb4360",
+    "creation_time": "2026-12-14 19:07:23.107000+00:00",
+    "start_time": "2026-12-14 19:07:23.566000+00:00",
+    "end_time": "2026-12-14 19:07:24.450000+00:00",
+    "user_email": "qedro-probe@acme-probe.iam.gserviceaccount.com",
+    "principal_subject": "serviceAccount:qedro-probe@acme-probe.iam.gserviceaccount.com",
+    "job_type": "QUERY",
+    "statement_type": "SELECT",
+    "priority": "BATCH",
+    "state": "DONE",
+    "cache_hit": false,
+    "query": "-- qedro#76 scheduled_revenue_snapshot\nSELECT customer_id, revenue_eur FROM `acme-probe.bi.revenue_by_customer`",
+    "referenced_tables": [
+      {
+        "project_id": "acme-probe",
+        "dataset_id": "bi",
+        "table_id": "revenue_by_customer"
+      }
+    ],
+    "referenced_logical_views": [],
+    "destination_table": {
+      "project_id": "acme-probe",
+      "dataset_id": "bi",
+      "table_id": "revenue_snapshot"
+    },
+    "labels": [
+      {
+        "key": "goog-bq-feature-type",
+        "value": "data_transfer_service"
+      },
+      {
+        "key": "dts_config_id",
+        "value": "6b37c43a-0000-2964-bae0-c82add78cdc8"
+      },
+      {
+        "key": "dts_run_id",
+        "value": "6b319557-0000-2c02-9e1b-14c14eeb4360"
+      },
+      {
+        "key": "data_source_id",
+        "value": "scheduled_query"
+      }
+    ],
+    "dml_statistics": null,
+    "parent_job_id": null,
+    "session_info": null,
+    "transaction_id": null,
+    "error_result": null
+  },
+  {
+    "job_id": "60022207-b338-4d3e-8221-a89e0ac51cde",
+    "creation_time": "2026-12-14 19:08:42.874000+00:00",
+    "start_time": "2026-12-14 19:08:43.218000+00:00",
+    "end_time": "2026-12-14 19:08:44.155000+00:00",
+    "user_email": "qedro-probe@acme-probe.iam.gserviceaccount.com",
+    "principal_subject": "serviceAccount:qedro-probe@acme-probe.iam.gserviceaccount.com",
+    "job_type": "QUERY",
+    "statement_type": "DELETE",
+    "priority": "INTERACTIVE",
+    "state": "DONE",
+    "cache_hit": false,
+    "query": "-- qedro#76 erasure\nDELETE FROM `acme-probe.bi.revenue_by_customer` WHERE customer_id = 'C0001'",
+    "referenced_tables": [
+      {
+        "project_id": "acme-probe",
+        "dataset_id": "bi",
+        "table_id": "revenue_by_customer"
+      }
+    ],
+    "referenced_logical_views": [],
+    "destination_table": {
+      "project_id": "acme-probe",
+      "dataset_id": "bi",
+      "table_id": "revenue_by_customer"
+    },
+    "labels": [
+      {
+        "key": "qedro_probe",
+        "value": "76"
+      },
+      {
+        "key": "statement",
+        "value": "erasure"
+      }
+    ],
+    "dml_statistics": {
+      "inserted_row_count": null,
+      "deleted_row_count": 1,
+      "updated_row_count": null
+    },
+    "parent_job_id": null,
+    "session_info": null,
+    "transaction_id": null,
+    "error_result": null
+  }
+]

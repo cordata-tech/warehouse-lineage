@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- `warehouse-lineage bigquery` writes OpenLineage events from an export of
+  `INFORMATION_SCHEMA.JOBS_BY_PROJECT`: one run per finished job, tables named
+  `project.dataset.table` in namespace `bigquery` as `dbt-ol` gives them, a view read
+  through named beside its table, and a scheduled query's job named from its comment or
+  its configuration. With `--reported`, the models `dbt-ol` sent are left out by job id
+  and its tests by dbt invocation (qedro#76). A query's anonymous result table and a job
+  still running are left out and counted.
+
 ## 0.2.0 — 2026-12-12
 
 Snowflake.

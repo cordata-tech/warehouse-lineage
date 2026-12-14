@@ -1,0 +1,90 @@
+[
+  {
+    "table_catalog": "acme-probe",
+    "table_schema": "acme",
+    "table_name": "billing_invoices",
+    "table_type": "BASE TABLE",
+    "creation_time": "2026-12-14 19:05:46.721000+00:00",
+    "ddl": "CREATE TABLE `acme-probe.acme.billing_invoices`\n(\n  order_id STRING,\n  customer_id STRING,\n  name STRING,\n  email STRING,\n  amount_eur NUMERIC,\n  ordered_on DATE\n);"
+  },
+  {
+    "table_catalog": "acme-probe",
+    "table_schema": "acme",
+    "table_name": "crm_consent_state",
+    "table_type": "BASE TABLE",
+    "creation_time": "2026-12-14 19:05:41.831000+00:00",
+    "ddl": "CREATE TABLE `acme-probe.acme.crm_consent_state`\n(\n  customer_id STRING,\n  channel STRING,\n  granted BOOL,\n  recorded_on DATE\n);"
+  },
+  {
+    "table_catalog": "acme-probe",
+    "table_schema": "acme",
+    "table_name": "crm_customer_segments",
+    "table_type": "BASE TABLE",
+    "creation_time": "2026-12-14 19:05:48.723000+00:00",
+    "ddl": "CREATE TABLE `acme-probe.acme.crm_customer_segments`\n(\n  customer_id STRING,\n  email STRING,\n  spend_band STRING\n);"
+  },
+  {
+    "table_catalog": "acme-probe",
+    "table_schema": "acme",
+    "table_name": "crm_customers",
+    "table_type": "BASE TABLE",
+    "creation_time": "2026-12-14 19:05:44.163000+00:00",
+    "ddl": "CREATE TABLE `acme-probe.acme.crm_customers`\n(\n  customer_id STRING,\n  name STRING,\n  email STRING,\n  postcode STRING,\n  city STRING,\n  joined_on DATE\n);"
+  },
+  {
+    "table_catalog": "acme-probe",
+    "table_schema": "bi",
+    "table_name": "daily_revenue",
+    "table_type": "BASE TABLE",
+    "creation_time": "2026-12-14 19:06:07.362000+00:00",
+    "ddl": "CREATE TABLE `acme-probe.bi.daily_revenue`\n(\n  ordered_on DATE,\n  revenue_eur NUMERIC,\n  orders INT64\n);"
+  },
+  {
+    "table_catalog": "acme-probe",
+    "table_schema": "bi",
+    "table_name": "revenue_by_customer",
+    "table_type": "BASE TABLE",
+    "creation_time": "2026-12-14 19:05:53.078000+00:00",
+    "ddl": "CREATE TABLE `acme-probe.bi.revenue_by_customer`\n(\n  customer_id STRING,\n  email STRING,\n  revenue_eur NUMERIC,\n  orders INT64,\n  city STRING\n);"
+  },
+  {
+    "table_catalog": "acme-probe",
+    "table_schema": "bi",
+    "table_name": "revenue_snapshot",
+    "table_type": "BASE TABLE",
+    "creation_time": "2026-12-14 19:07:24.372000+00:00",
+    "ddl": "CREATE TABLE `acme-probe.bi.revenue_snapshot`\n(\n  customer_id STRING,\n  revenue_eur NUMERIC\n);"
+  },
+  {
+    "table_catalog": "acme-probe",
+    "table_schema": "bi",
+    "table_name": "top_customers",
+    "table_type": "VIEW",
+    "creation_time": "2026-12-14 19:05:56.072000+00:00",
+    "ddl": "CREATE VIEW `acme-probe.bi.top_customers`\nAS SELECT customer_id, city, revenue_eur FROM `acme-probe.bi.revenue_by_customer` ORDER BY revenue_eur DESC LIMIT 10;"
+  },
+  {
+    "table_catalog": "acme-probe",
+    "table_schema": "raw",
+    "table_name": "consent_events",
+    "table_type": "BASE TABLE",
+    "creation_time": "2026-12-14 19:04:59.775000+00:00",
+    "ddl": "CREATE TABLE `acme-probe.raw.consent_events`\n(\n  event_id STRING,\n  customer_id STRING,\n  channel STRING,\n  granted BOOL,\n  recorded_on DATE\n);"
+  },
+  {
+    "table_catalog": "acme-probe",
+    "table_schema": "raw",
+    "table_name": "customers",
+    "table_type": "BASE TABLE",
+    "creation_time": "2026-12-14 19:05:03.877000+00:00",
+    "ddl": "CREATE TABLE `acme-probe.raw.customers`\n(\n  customer_id STRING,\n  name STRING,\n  email STRING,\n  postcode STRING,\n  city STRING,\n  joined_on DATE\n);"
+  },
+  {
+    "table_catalog": "acme-probe",
+    "table_schema": "raw",
+    "table_name": "orders",
+    "table_type": "BASE TABLE",
+    "creation_time": "2026-12-14 19:05:07.412000+00:00",
+    "ddl": "CREATE TABLE `acme-probe.raw.orders`\n(\n  order_id STRING,\n  customer_id STRING,\n  amount_eur FLOAT64,\n  ordered_on DATE\n);"
+  }
+]

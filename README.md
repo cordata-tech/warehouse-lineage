@@ -8,7 +8,8 @@ them: Marquez, or [qedro](https://github.com/cordata-tech/qedro), which builds a
 Art. 30 record from lineage and is why this tool exists
 ([qedro#76](https://github.com/cordata-tech/qedro/issues/76)).
 
-It is pre-alpha, and reads Databricks' history and, since 0.2.0, Snowflake's.
+It is pre-alpha, and reads Databricks' history, Snowflake's since 0.2.0, and BigQuery's
+in the next release.
 
 ```console
 $ pipx install warehouse-lineage
@@ -111,6 +112,60 @@ $ warehouse-lineage snowflake access_history.json --account ACMEORG-AC00000 \
   count is printed.
 - Who ran a statement stays out of the events, and converting the same rows twice
   writes the same events, as for Databricks.
+
+## BigQuery
+
+The input is an export of `INFORMATION_SCHEMA.JOBS_BY_PROJECT` (the same view as `JOBS`)
+for the region the work ran in, as a JSON array or one row per line, with at least these
+columns:
+
+```sql
+SELECT job_id, creation_time, end_time, job_type, statement_type, state, query,
+       referenced_tables, referenced_logical_views, destination_table, labels, error_result
+FROM `region-eu`.INFORMATION_SCHEMA.JOBS_BY_PROJECT
+WHERE creation_time >= TIMESTAMP '2026-12-14'
+```
+
+Reading other users' jobs needs `bigquery.jobs.listAll`, in the BigQuery Resource Viewer
+role; the tool itself writes nothing to the project. The view keeps 180 days and is
+current within seconds. Listing the same jobs through the API (`jobs.list`) is no
+substitute: in the capture below it returned them without the tables they referenced.
+
+On the work captured for qedro#76, in `tests/fixtures/bigquery-jobs`, with the events
+`dbt-ol` wrote for its part:
+
+```console
+$ warehouse-lineage bigquery jobs.json --reported dbt-ol-events.jsonl --out events.jsonl
+11 runs written; 11 left out as already reported; 2 query results kept in an anonymous table left out; 0 unfinished jobs left out
+```
+
+- **One run per finished job.** Its inputs are the tables in `referenced_tables` and the
+  views in `referenced_logical_views`, so a read through a view names the view and the
+  table beneath it, and its output is the `destination_table` of a statement that writes
+  one: a `CREATE TABLE … AS SELECT`, a DML statement, a `CREATE VIEW`, a load or copy, and
+  a `SELECT` whose destination a scheduled query names. An `ALTER`, a `DROP` or a
+  `CREATE SCHEMA` adds no output. A `DELETE` or `MERGE` lists the table it writes among
+  the tables it referenced; that read is left out, as for Snowflake.
+- **Tables are named as `dbt-ol` names them on BigQuery:** `project.dataset.table` in
+  namespace `bigquery`, so a converted run and a `dbt-ol` run name the same dataset.
+- **A plain `SELECT` writes nothing.** BigQuery keeps its result in an anonymous table in
+  a hidden dataset, whose name begins with `_`; that destination adds no dataset, and the
+  count is printed.
+- **Each run's job carries the statement's type** (`MERGE`, `DELETE`, `LOAD` …) in the
+  standard `jobType` facet, and is named from the dbt node in the comment dbt starts every
+  statement with, else from a comment the query starts with, which BigQuery keeps, else,
+  for a scheduled query, from its configuration (`bigquery.scheduled_query.<config id>`,
+  from the `dts_config_id` label), else from the job id.
+- **`--reported` leaves out what `dbt-ol` already sent:** by the job id in
+  `externalQuery.externalQueryId`, which it gives every model on BigQuery as
+  `project:LOCATION.<job id>`, and for a dbt test by its invocation: dbt labels every job
+  `dbt_invocation_id`, and `dbt-ol` puts the same id in each test's `dbt_run` facet.
+  `dbt-ol` reports no seed, so a seed's load job stays in.
+- **A view says it is one**, in the standard `datasetType` facet: a view read through,
+  from `referenced_logical_views`, and one created, from its statement.
+- A job still running when the view was read is left out and counted, so a later export
+  converts it. Who ran a job stays out of the events, and converting the same rows twice
+  writes the same events.
 
 The history says what ran, and not why: a purpose or a legal basis still comes from
 whoever declares it.
